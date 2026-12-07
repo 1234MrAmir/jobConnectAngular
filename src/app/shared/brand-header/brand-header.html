@@ -1,0 +1,24 @@
+<header class="flex items-center justify-between px-5 pt-3 shadow-[0_6px_18px_rgba(79,70,229,0.12)] bg-white py-4 rounded-bl-[35px] rounded-br-[35px]">
+  <div class="flex items-center gap-1.5">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+      <defs>
+        <linearGradient id="rk" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#7c6cf5" /><stop offset="1" stop-color="#4338ca" />
+        </linearGradient>
+      </defs>
+      <path d="M19.5 2.5c-3.6.2-7 1.9-9.3 4.6L7.5 7 4.8 9.7l3.3.9-.4.6 3.7 3.7.6-.4.9 3.3 2.7-2.7-.1-2.7c2.7-2.3 4.4-5.7 4.6-9.3Z" fill="url(#rk)" />
+      <circle cx="15" cy="9" r="1.7" fill="#fff" />
+      <path d="M7 14.5c-1.6.2-3 1.5-3.2 4.8 3.3-.2 4.6-1.6 4.8-3.2L7 14.5Z" fill="#8b7df7" />
+    </svg>
+    <span class="text-[20px] font-bold tracking-tight text-brand">JobConnect</span>
+  </div>
+
+  @if (showBell()) {
+    <button type="button" aria-label="Notifications" class="text-brand">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9Z" fill="currentColor" fill-opacity=".12" />
+        <path d="M10 20a2.2 2.2 0 0 0 4 0" />
+      </svg>
+    </button>
+  }
+</header>

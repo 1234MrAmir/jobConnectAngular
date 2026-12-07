@@ -1,0 +1,59 @@
+<section class="relative h-full overflow-hidden bg-[linear-gradient(180deg,#e2e0fc_0%,#efeeff_30%,#f7f6ff_100%)]">
+  <div class="no-scrollbar h-full overflow-y-auto pb-[96px]">
+
+    <app-brand-header [showBell]="false" />
+
+    <!-- Search -->
+    <div class="mt-4 px-5">
+      <label class="flex h-[46px] items-center gap-3 rounded-xl border border-indigo-100 bg-white/80 px-4">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          type="text"
+          placeholder="Search jobs..."
+          class="w-full bg-transparent text-[14px] text-ink outline-none placeholder:text-slate-500"
+          [ngModel]="query()"
+          (ngModelChange)="query.set($event)"
+        />
+      </label>
+    </div>
+
+    <!-- Filters -->
+    <div class="mt-4 flex items-center gap-2.5 px-5">
+      @for (f of filters; track f) {
+        <button
+          type="button"
+          (click)="setFilter(f)"
+          class="h-9 rounded-full px-5 text-[13.5px] font-semibold transition"
+          [class]="activeFilter() === f
+            ? 'bg-brand text-white shadow-[0_4px_10px_rgba(79,70,229,0.35)]'
+            : 'border border-indigo-100 bg-white text-ink'"
+        >
+          {{ f }}
+        </button>
+      }
+
+      <button
+        type="button"
+        aria-label="Filters"
+        class="ml-auto flex h-9 w-10 items-center justify-center rounded-xl border-[1.5px] border-brand bg-white text-brand"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Cards -->
+    <div class="mt-4 flex flex-col gap-3.5 px-5">
+      @for (job of jobs(); track job.id) {
+        <app-job-card [job]="job" [saved]="savedIds().has(job.id)" (toggleSave)="toggleSave($event)" />
+      } @empty {
+        <p class="py-10 text-center text-[13px] text-slate-500">No jobs found.</p>
+      }
+    </div>
+  </div>
+
+  <app-bottom-nav active="jobs" />
+</section>
