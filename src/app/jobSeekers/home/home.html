@@ -2,8 +2,9 @@
   <div class="no-scrollbar h-full overflow-y-auto pb-[96px]">  
     <app-brand-header />
 
+    <div class="mt-24">
     <!-- Hero -->
-    <div class="relative mt-5 h-[262px] px-5">
+    <div class="relative h-[262px] px-5">
       <div class="relative z-10 w-[62%]">
         <h1 class="text-[35px] font-extrabold leading-[1.08] tracking-tight text-ink">
           Find Your<br />Dream Job
@@ -59,6 +60,8 @@
       </button>
     </div>
 
+
+
     <!-- Featured -->
     <div class="mt-6 flex items-center justify-between px-5">
       <h2 class="text-[18px] font-bold text-ink">Featured Jobs</h2>
@@ -68,8 +71,11 @@
       </a>
     </div>
 
+    </div>
+
     <div class="mt-3 px-5">
-      <app-featured-job-card [job]="featured" (apply)="onApply($event)" />
+      <app-featured-job-card  />
+      <!-- <app-featured-job-card [job]="featured" (apply)="onApply($event)" /> -->
     </div>
   </div>
 

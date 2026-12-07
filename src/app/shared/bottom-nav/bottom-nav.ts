@@ -22,7 +22,7 @@ export class BottomNav {
   // Only Home and Jobs exist in this build; the other tabs are visual only.
   readonly items: NavItem[] = [
     { key: 'home', label: 'Home', route: '/' },
-    { key: 'jobs', label: 'Jobs', route: '/jobs' },
+    { key: 'jobs', label: 'Jobs', route: '/job-list' },
     { key: 'saved', label: 'Saved', route: null },
     { key: 'applications', label: 'Applications', route: null },
     { key: 'profile', label: 'Profile', route: null },
