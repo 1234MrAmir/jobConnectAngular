@@ -1,31 +1,8 @@
-<!-- <article class="flex gap-3.5 rounded-[20px] bg-white p-4 shadow-[0_6px_22px_rgba(79,70,229,0.12)]">
-  <app-job-logo [logo]="job().logo" [size]="52" />
-
-  <div class="min-w-0 flex-1">
-    <h3 class="truncate text-[16px] font-bold leading-tight text-ink">{{ job().title }}</h3>
-    <p class="mt-0.5 text-[12.5px] text-slate-500">{{ job().company }}</p>
-
-    <p class="mt-1.5 flex items-center gap-1 text-[11.5px] text-slate-500">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" />
-      </svg>
-      {{ job().location }}
-    </p>
-
-    <div class="mt-2.5 flex items-center justify-between">
-      <span class="text-[15px] font-bold text-ink">{{ job().salary }}</span>
-      <button
-        type="button"
-        class="rounded-lg bg-brand px-4 py-1.5 text-[12.5px] bg-blue-500 font-semibold text-white shadow-[0_4px_10px_rgba(79,70,229,0.35)] active:scale-95"
-        (click)="apply.emit(job().id)"
-      >
-        Apply
-      </button>
-    </div>
-  </div>
-</article> -->
-
-@for(jobs of getjob(); track jobs.jobId){
+@if (getJob() === undefined || getJob() === null) {
+  <p class="flex flex-col items-center justify-center mt-4"> <mat-spinner class="!h-[36px] !w-[36px]"></mat-spinner>  <span class="mt-2 text-[16px] font-bold">Loading...</span></p>
+}
+@else {
+@for(jobs of getJob(); track jobs.jobId){
 <article class="flex gap-3.5 mb-2 rounded-[20px] bg-white p-4 shadow-[0_6px_22px_rgba(79,70,229,0.12)]">
 <img
   [src]="jobs.companyLogo || '/images/common-image.jpeg'"
@@ -56,4 +33,8 @@
     </div>
   </div>
 </article>
+}
+@empty {
+    <p class="text-center mt-5 text-[16px] font-bold">Jobs not avialbale..!</p>
+}
 }

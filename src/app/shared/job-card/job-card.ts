@@ -1,18 +1,23 @@
-import { Component, input, output, signal, WritableSignal } from '@angular/core';
+import { Component, computed, input, output, signal, WritableSignal } from '@angular/core';
 import { CommonService } from '../../services/common-service';
 import { Ijob } from '../../services/ICommonInterface';
+import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-job-card',
-  imports: [],
+  imports: [MatProgressSpinnerModule],
   templateUrl: './job-card.html',
   styleUrl: './job-card.css',
 })
 export class JobCard {
-  readonly saved = input(false);
   readonly toggleSave = output<number>();
+  readonly saved = input(false);
 
-  getjob: WritableSignal<Ijob[] | undefined> = signal<Ijob[] | undefined>(undefined);
+  readonly serchQuery = input('');
+
+
+
+  private allJobs: WritableSignal<Ijob[] | undefined> = signal<Ijob[] | undefined>(undefined);
 
   constructor(private service: CommonService) { }
 
@@ -20,9 +25,29 @@ export class JobCard {
     this.getJobs();
   }
 
+  getJob = computed(() => {
+
+    const jobs = this.allJobs();
+    const query = this.serchQuery().trim().toLowerCase();
+    if (!jobs) {
+      return undefined
+    }
+    if (!query) {
+      return jobs;
+    }
+
+    return jobs.filter(
+      (job) =>
+        job.jobTitle?.toLowerCase().includes(query) ||
+        job.companyName?.toLowerCase().includes(query) ||
+        job.location?.toLowerCase().includes(query) ||
+        job.jobType?.toLowerCase().includes(query)
+    );
+  });
+
   getJobs() {
     return this.service.getAllJob().subscribe((data) => {
-      return this.getjob.set(data);
+      return this.allJobs.set(data);
     })
   }
 

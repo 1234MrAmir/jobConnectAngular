@@ -1,5 +1,10 @@
 
-@for(jobs of getjob(); track jobs.jobId)
+
+@if (getJob() === undefined || getJob() === null) {
+  <p class="flex flex-col items-center justify-center mt-4"> <mat-spinner class="!h-[36px] !w-[36px]"></mat-spinner>  <span class="mt-2 text-[16px] font-bold">Loading...</span></p>
+}
+@else {
+@for(jobs of getJob(); track jobs.jobId)
 {
 <article class="relative mb-2 flex gap-3.5 rounded-[20px] bg-white p-4 shadow-[0_6px_20px_rgba(79,70,229,0.10)]">
   <img
@@ -35,4 +40,7 @@
     </svg>
   </button>
 </article>
+}@empty {
+    <p class="text-center mt-5 text-[16px] font-bold">Jobs not avialbale..!</p>
+}
 }

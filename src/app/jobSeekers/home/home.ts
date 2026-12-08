@@ -1,6 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-// import { FEATURED_JOB } from '../../core/job.model';
 import { BottomNav } from '../../shared/bottom-nav/bottom-nav';
 import { BrandHeader } from '../../shared/brand-header/brand-header';
 import { FeaturedJobCard } from '../../shared/featured-job-card/featured-job-card';
@@ -12,9 +11,19 @@ import { FeaturedJobCard } from '../../shared/featured-job-card/featured-job-car
   styleUrl: './home.css',
 })
 export class Home {
-  // readonly featured = FEATURED_JOB;
+  constructor(private readonly router: Router) { }
+  readonly query = signal('');
 
-  constructor(private readonly router: Router) {}
+  /// New data comment....!
+
+  // Set and Get Methhod done ohk
+  searchText = signal('');
+
+  onSearchInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.searchText.set(input.value);
+
+  }
 
   openSearch(): void {
     this.router.navigateByUrl('/jobs');

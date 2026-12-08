@@ -1,11 +1,11 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, signal, WritableSignal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { JOBS, JobCategory } from '../../core/job.model';
 import { BottomNav } from '../../shared/bottom-nav/bottom-nav';
 import { BrandHeader } from '../../shared/brand-header/brand-header';
 import { JobCard } from '../../shared/job-card/job-card';
+import { Ijob } from '../../services/ICommonInterface';
+import { CommonService } from '../../services/common-service';
 
-type Filter = 'All' | JobCategory;
 
 @Component({
   selector: 'app-job-listing',
@@ -14,25 +14,9 @@ type Filter = 'All' | JobCategory;
   styleUrl: './job-listing.css',
 })
 export class JobListing {
-  readonly filters: Filter[] = ['All', 'Frontend', 'Backend'];
-
-  readonly activeFilter = signal<Filter>('All');
+  constructor(private service: CommonService) { }
   readonly query = signal('');
   readonly savedIds = signal<ReadonlySet<number>>(new Set());
-
-  readonly jobs = computed(() => {
-    const f = this.activeFilter();
-    const q = this.query().trim().toLowerCase();
-    return JOBS.filter(
-      (j) =>
-        (f === 'All' || j.category === f) &&
-        (!q || `${j.title} ${j.company} ${j.location}`.toLowerCase().includes(q)),
-    );
-  });
-
-  setFilter(f: Filter): void {
-    this.activeFilter.set(f);
-  }
 
   toggleSave(id: number): void {
     this.savedIds.update((s) => {
@@ -40,5 +24,44 @@ export class JobListing {
       next.has(id) ? next.delete(id) : next.add(id);
       return next;
     });
+  }
+
+  ngOnInit() {
+    this.getJobCategory();
+  }
+
+  /// New data comment....!
+  // Set and Get Methhod done ohk
+  searchText = signal('');
+  onSearchInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.searchText.set(input.value);
+  }
+
+
+  // Filter Category only
+
+  categories = computed(() => {
+    const jobs = this.jobCategory() ?? [];
+    const uniqueNames = Array.from(
+      new Set(
+        jobs
+          .map((j) => j.categoryName?.trim())
+          .filter((name): name is string => Boolean(name))
+      )
+    );
+    return ['All', ...uniqueNames];
+  });
+
+  activeCategory = signal<string>('All');
+  jobCategory: WritableSignal<Ijob[] | undefined> = signal<Ijob[] | undefined>(undefined);
+  getJobCategory(): void {
+    this.service.getAllJob().subscribe((jobs)=>{
+      return this.jobCategory.set(jobs)
+    });
+  }
+
+  setFilter(category: string): void {
+    this.activeCategory.set(category);
   }
 }
