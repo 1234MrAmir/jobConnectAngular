@@ -1,0 +1,97 @@
+<main class="mx-auto flex min-h-screen w-full max-w-md flex-col overflow-x-hidden bg-gradient-to-b from-[#ebe9fd] via-[#f4f3ff] to-white px-5 font-sans text-[#1b1a3a]">
+
+  <!-- Back -->
+  <header class="pt-6">
+    <a href="/register" aria-label="Back" class="inline-block text-[#1b1a3a]">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
+    </a>
+  </header>
+
+  <!-- Illustration -->
+  <div class="mt-8 flex justify-center">
+   <svg class="otp-anim" width="190" height="150" viewBox="0 0 190 150" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="otp-env" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b7df7" /><stop offset="1" stop-color="#5b50ea" />
+    </linearGradient>
+    <linearGradient id="otp-flap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a99ffa" /><stop offset="1" stop-color="#7b6cf5" />
+    </linearGradient>
+    <clipPath id="otp-clip"><rect x="22" y="52" width="140" height="86" rx="12" /></clipPath>
+  </defs>
+
+  <ellipse class="otp-shadow" cx="92" cy="140" rx="60" ry="6" fill="#8f86ee" opacity=".2" />
+
+  <!-- sparkles -->
+  <g transform="translate(26 30)"><path class="otp-twinkle" style="animation-delay:0s" d="M0-6 1.500-1.500 6 0 1.500 1.500 0 6-1.500 1.500-6 0-1.500-1.500Z" fill="#8b7df7" /></g>
+  <g transform="translate(170 34)"><path class="otp-twinkle" style="animation-delay:.8s" d="M0-5 1.200-1.200 5 0 1.200 1.200 0 5-1.200 1.200-5 0-1.200-1.200Z" fill="#a89cf7" /></g>
+  <g transform="translate(96 6)"><path class="otp-twinkle" style="animation-delay:1.500s" d="M0-4 1-1 4 0 1 1 0 4-1 1-4 0-1-1Z" fill="#8b7df7" /></g>
+
+  <!-- floating dots -->
+  <circle class="otp-dot" style="animation-delay:0s"  cx="14"  cy="104" r="2.500" fill="#a89cf7" />
+  <circle class="otp-dot" style="animation-delay:1.300s" cx="178" cy="92" r="2" fill="#8b7df7" />
+  <circle class="otp-dot" style="animation-delay:2.400s" cx="8"   cy="80"  r="1.800" fill="#c4bdfa" />
+
+  <g class="otp-enter">
+    <g class="otp-float">
+      <!-- envelope back flap (open) -->
+      <path d="M26 56 92 8l66 48Z" fill="url(#otp-flap)" />
+
+      <!-- letter (+ text lines that only show while it is raised) -->
+      <g class="otp-letter">
+        <rect x="44" y="28" width="96" height="60" rx="6" fill="#f4f2ff" />
+        <g class="otp-lines">
+          <rect x="56" y="36" width="36" height="5" rx="2.500" fill="#cfc9fb" />
+          <rect x="56" y="45" width="68" height="4" rx="2" fill="#e2defc" />
+        </g>
+      </g>
+
+      <!-- body -->
+      <rect x="22" y="52" width="140" height="86" rx="12" fill="url(#otp-env)" />
+      <path d="M26 58 92 108l66-50" stroke="#cfc9fb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M26 134 78 92M158 134 106 92" stroke="#6a5ff0" stroke-width="3" stroke-linecap="round" opacity=".7" />
+
+      <!-- shine sweep -->
+      <g clip-path="url(#otp-clip)">
+        <rect class="otp-shine" x="-40" y="46" width="22" height="100" fill="#fff" opacity=".28" />
+      </g>
+
+      <!-- check badge -->
+      <circle class="otp-ripple" cx="152" cy="104" r="22" stroke="#14b8a6" stroke-width="2" />
+      <circle class="otp-ripple otp-ripple-b" cx="152" cy="104" r="22" stroke="#14b8a6" stroke-width="2" />
+      <g class="otp-badge-in">
+        <g class="otp-badge-pulse">
+          <circle cx="152" cy="104" r="22" fill="#fff" />
+          <circle cx="152" cy="104" r="18" fill="#14b8a6" />
+          <path class="otp-check" d="m143 104 7 7 12-14" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
+  </div>
+
+  <!-- Text -->
+  <h1 class="mt-8 text-center text-[24px] font-extrabold tracking-tight">Verify Your Email</h1>
+  <p class="mx-auto mt-3 max-w-[270px] text-center text-[14px] leading-snug text-slate-700">
+    We have sent a 6-digit OTP to your email address.
+  </p>
+
+  <!-- OTP boxes (value attributes only reproduce the screenshot; remove them for real use) -->
+  <form class="mt-8" novalidate>
+    <div class="flex items-center justify-between gap-2" role="group" aria-label="One-time password">
+      <input type="text" inputmode="numeric" maxlength="1" value="1" aria-label="Digit 1" class="h-[50px] w-[44px] rounded-xl border border-indigo-100 bg-white text-center text-[20px] font-semibold shadow-[0_4px_12px_rgba(79,70,229,0.1)] outline-none focus:border-[#4f46e5]" />
+      <input type="text" inputmode="numeric" maxlength="1" value="2" aria-label="Digit 2" class="h-[50px] w-[44px] rounded-xl border border-indigo-100 bg-white text-center text-[20px] font-semibold shadow-[0_4px_12px_rgba(79,70,229,0.1)] outline-none focus:border-[#4f46e5]" />
+      <input type="text" inputmode="numeric" maxlength="1" value="3" aria-label="Digit 3" class="h-[50px] w-[44px] rounded-xl border border-indigo-100 bg-white text-center text-[20px] font-semibold shadow-[0_4px_12px_rgba(79,70,229,0.1)] outline-none focus:border-[#4f46e5]" />
+      <input type="text" inputmode="numeric" maxlength="1" value="4" aria-label="Digit 4" class="h-[50px] w-[44px] rounded-xl border border-indigo-100 bg-white text-center text-[20px] font-semibold shadow-[0_4px_12px_rgba(79,70,229,0.1)] outline-none focus:border-[#4f46e5]" />
+      <input type="text" inputmode="numeric" maxlength="1" value="5" aria-label="Digit 5" class="h-[50px] w-[44px] rounded-xl border border-indigo-100 bg-white text-center text-[20px] font-semibold shadow-[0_4px_12px_rgba(79,70,229,0.1)] outline-none focus:border-[#4f46e5]" />
+      <input type="text" inputmode="numeric" maxlength="1" value="6" aria-label="Digit 6" class="h-[50px] w-[44px] rounded-xl border-[1.5px] border-[#4f46e5] bg-white text-center text-[20px] font-semibold shadow-[0_4px_12px_rgba(79,70,229,0.18)] outline-none" />
+    </div>
+
+    <button type="submit" class="mt-8 h-[50px] w-full rounded-xl bg-gradient-to-b from-[#5b50ea] to-[#4338ca] text-[16px] font-bold text-white shadow-[0_8px_18px_rgba(79,70,229,0.38)] transition active:scale-[0.98]">
+      Verify OTP
+    </button>
+  </form>
+
+  <p class="mt-5 text-center text-[12.5px] font-medium text-[#4f46e5]">Resend OTP in 00:45</p>
+</main>

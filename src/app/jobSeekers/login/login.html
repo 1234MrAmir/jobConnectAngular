@@ -1,0 +1,129 @@
+<main class="relative mx-auto flex min-h-screen w-full max-w-md flex-col overflow-x-hidden bg-gradient-to-b from-[#ebe9fd] via-[#f4f3ff] to-white px-5 font-sans text-[#1b1a3a]">
+
+  <!-- Decorative waves -->
+ <svg class="lg-waves pointer-events-none absolute inset-x-0 top-[56px] h-[250px] w-full" viewBox="0 0 400 250" preserveAspectRatio="none" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg-wa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#aea6f0" />
+      <stop offset=".3" stop-color="#bdb6f3" stop-opacity=".92" />
+      <stop offset=".6" stop-color="#dcd8fa" stop-opacity=".6" />
+      <stop offset="1" stop-color="#f4f3ff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lg-wb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9c3f6" stop-opacity=".95" />
+      <stop offset=".55" stop-color="#e2dffb" stop-opacity=".55" />
+      <stop offset="1" stop-color="#f4f3ff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lg-wc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="lg-orb" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff" stop-opacity=".85" /><stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- glow orbs -->
+  <circle class="lg-orb" cx="330" cy="40" r="38" fill="url(#lg-orb)" />
+  <circle class="lg-orb lg-orb-b" cx="70" cy="120" r="28" fill="url(#lg-orb)" />
+
+  <!-- main ribbon -->
+  <g class="lg-bob">
+    <g class="lg-wave-a">
+      <path d="M-386 70 Q-296 10 -206 70 T-26 70 T154 70 T334 70 T514 70 T694 70 T874 70 V320 H-386 Z" fill="url(#lg-wa)" />
+      <path d="M-386 70 Q-296 10 -206 70 T-26 70 T154 70 T334 70 T514 70 T694 70 T874 70" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" />
+    </g>
+  </g>
+
+  <!-- second ribbon (offset phase) -->
+  <g class="lg-bob lg-bob-b">
+    <g class="lg-wave-b">
+      <path d="M-300 96 Q-210 48 -120 96 T60 96 T240 96 T420 96 T600 96 T780 96 V320 H-300 Z" fill="url(#lg-wb)" />
+      <path d="M-300 96 Q-210 48 -120 96 T60 96 T240 96 T420 96 T600 96 T780 96" stroke="#fff" stroke-opacity=".4" stroke-width="1.5" />
+    </g>
+  </g>
+
+  <!-- front pale ribbon -->
+  <g class="lg-bob lg-bob-c">
+    <g class="lg-wave-c">
+      <path d="M-420 124 Q-330 88 -240 124 T-60 124 T120 124 T300 124 T480 124 T660 124 T840 124 T1020 124 V320 H-420 Z" fill="url(#lg-wc)" />
+    </g>
+  </g>
+
+  <!-- sparkles -->
+  <path class="lg-twinkle" style="animation-delay:0s"   d="M150 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" fill="#fff" />
+  <path class="lg-twinkle" style="animation-delay:1s"   d="M280 18l1.600 4 4 1.600-4 1.600-1.600 4-1.600-4-4-1.600 4-1.600 1.600-4Z" fill="#fff" />
+  <path class="lg-twinkle" style="animation-delay:1.8s" d="M372 92l1.400 3.400 3.400 1.400-3.400 1.400-1.400 3.400-1.400-3.400-3.400-1.400 3.400-1.400 1.400-3.400Z" fill="#fff" />
+</svg>
+
+  <!-- Brand -->
+  <header class="relative z-10 flex items-center gap-1.5 pt-8">
+    <app-brand-logo/>
+    <!-- <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="lg-rk" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#7c6cf5" /><stop offset="1" stop-color="#4338ca" />
+        </linearGradient>
+      </defs>
+      <path d="M19.5 2.5c-3.6.2-7 1.9-9.3 4.6L7.5 7 4.8 9.7l3.3.9-.4.6 3.7 3.7.6-.4.9 3.3 2.7-2.7-.1-2.7c2.7-2.3 4.4-5.7 4.6-9.3Z" fill="url(#lg-rk)" />
+      <circle cx="15" cy="9" r="1.7" fill="#fff" />
+      <path d="M7 14.5c-1.6.2-3 1.5-3.2 4.8 3.3-.2 4.6-1.6 4.8-3.2L7 14.5Z" fill="#8b7df7" />
+    </svg>
+    <span class="text-[21px] font-bold tracking-tight text-[#4f46e5]">JobConnect</span> -->
+  </header>
+
+  <!-- Heading -->
+  <div class="relative z-10 mt-[118px]">
+    <h1 class="text-[32px] font-extrabold leading-tight tracking-tight">Welcome Back!</h1>
+    <p class="mt-1 text-[15px] text-slate-700">Login to continue</p>
+  </div>
+
+  <!-- Form -->
+  <form class="relative z-10 mt-8 flex flex-col" novalidate>
+    <label class="flex h-[54px] items-center gap-3 rounded-xl border border-indigo-50 bg-white px-4 shadow-[0_4px_14px_rgba(79,70,229,0.09)] focus-within:border-[#4f46e5]">
+      <svg class="shrink-0 text-slate-800" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.500c.8-3.7 3.9-5.5 7.5-5.500s6.7 1.8 7.5 5.5" /></svg>
+      <input type="email" name="email" placeholder="Email Address" autocomplete="email" class="w-full bg-transparent text-[14px] outline-none placeholder:text-slate-500" />
+    </label>
+
+    <label class="mt-3.5 flex h-[54px] items-center gap-3 rounded-xl border border-indigo-50 bg-white px-4 shadow-[0_4px_14px_rgba(79,70,229,0.09)] focus-within:border-[#4f46e5]">
+      <svg class="shrink-0 text-slate-800" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5" /><path d="m12.5 12.5 7 7M16 16l2.5-2.500M18 18l2-2" /></svg>
+      <input type="password" name="password" placeholder="Password" autocomplete="current-password" class="w-full bg-transparent text-[14px] outline-none placeholder:text-slate-500" />
+      <svg class="shrink-0 text-slate-800" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></svg>
+    </label>
+
+    <a routerLink="/forgot-password" class="mt-4 self-end text-[12.5px] font-bold text-[#4f46e5]">Forgot Password?</a>
+
+    <button type="submit" class="mt-5 h-[52px] w-full rounded-xl bg-gradient-to-b from-[#5b50ea] to-[#4338ca] text-[16px] font-bold text-white shadow-[0_8px_18px_rgba(79,70,229,0.38)] transition active:scale-[0.98]">
+      Login
+    </button>
+  </form>
+
+  <!-- Divider -->
+  <div class="relative z-10 mt-6 flex items-center gap-3 text-[12.5px] text-slate-700">
+    <span class="h-px flex-1 bg-slate-300"></span>
+    <span>or login with</span>
+    <span class="h-px flex-1 bg-slate-300"></span>
+  </div>
+
+  <!-- Social -->
+  <div class="relative z-10 mt-4 flex justify-center gap-4">
+    <button type="button" aria-label="Login with Google" class="flex h-[52px] w-[82px] items-center justify-center rounded-xl border border-indigo-50 bg-white shadow-[0_4px_14px_rgba(79,70,229,0.1)] transition active:scale-95">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#4285F4" d="M22.56 12.250c0-.780-.070-1.53-.200-2.250H12v4.260h5.920a5.06 5.06 0 0 1-2.2 3.320v2.770h3.570c2.08-1.92 3.27-4.74 3.27-8.100z" />
+        <path fill="#34A853" d="M12 23c2.97 0 5.46-.980 7.28-2.660l-3.57-2.770c-.980.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.530H2.180v2.840A11 11 0 0 0 12 23z" />
+        <path fill="#FBBC05" d="M5.84 14.090a6.6 6.6 0 0 1 0-4.180V7.070H2.180a11 11 0 0 0 0 9.860l3.66-2.840z" />
+        <path fill="#EA4335" d="M12 5.380c1.62 0 3.06.560 4.21 1.640l3.15-3.150C17.45 2.09 14.97 1 12 1A11 11 0 0 0 2.18 7.070l3.66 2.840C6.71 7.31 9.14 5.38 12 5.380z" />
+      </svg>
+    </button>
+    <button type="button" aria-label="Login with Apple" class="flex h-[52px] w-[82px] items-center justify-center rounded-xl border border-indigo-50 bg-white text-black shadow-[0_4px_14px_rgba(79,70,229,0.1)] transition active:scale-95">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M16.37 12.630c-.020-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.73-1.36-.140-2.65.800-3.34.800-.690 0-1.75-.780-2.88-.760-1.48.020-2.85.860-3.61 2.19-1.54 2.67-.390 6.62 1.1 8.79.730 1.06 1.6 2.25 2.74 2.21 1.1-.040 1.52-.710 2.85-.710 1.33 0 1.7.710 2.87.690 1.19-.020 1.94-1.08 2.66-2.15.840-1.23 1.19-2.42 1.21-2.48-.030-.010-2.32-.890-2.29-3.540zM14.18 6.150c.600-.730 1.01-1.75.900-2.76-.870.04-1.92.580-2.54 1.31-.560.65-1.05 1.69-.920 2.68.970.08 1.96-.490 2.56-1.230z" />
+      </svg>
+    </button>
+  </div>
+
+  <p class="relative z-10 mt-auto pb-8 pt-6 text-center text-[13px] text-slate-700">
+    Don't have an account?
+    <a href="/registration" class="font-bold text-[#4f46e5]">Register</a>
+  </p>
+</main>

@@ -1,0 +1,91 @@
+.rg-hero * { transform-box: fill-box; transform-origin: center; }
+
+/* floating cards */
+.rg-float   { animation: rg-float 4s ease-in-out infinite; }
+.rg-float-b { animation-duration: 5s; animation-delay: -1.5s; }
+@keyframes rg-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-7px); }
+}
+.rg-badge { animation: rg-pulse 2s ease-in-out infinite; }
+@keyframes rg-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.18); }
+}
+
+/* glow */
+.rg-glow { animation: rg-glow 5s ease-in-out infinite; }
+@keyframes rg-glow {
+  0%, 100% { transform: scale(1);    opacity: .9; }
+  50%      { transform: scale(1.05); opacity: .7; }
+}
+
+/* breathing + head */
+.rg-breathe { transform-origin: bottom center; animation: rg-breathe 3.5s ease-in-out infinite; }
+@keyframes rg-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50%      { transform: scaleY(1.02); }
+}
+.rg-head { transform-origin: 50% 90%; animation: rg-head 4s ease-in-out infinite; }
+@keyframes rg-head {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30%      { transform: translateY(-1.500px) rotate(1.500deg); }
+  65%      { transform: translateY(0.500px) rotate(-1deg); }
+}
+
+/* blink */
+.rg-eyes { animation: rg-blink 4s infinite; }
+@keyframes rg-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(.1); }
+}
+
+/* typing hands */
+.rg-hand   { animation: rg-type .5s ease-in-out infinite; }
+.rg-hand-b { animation-delay: .25s; }
+@keyframes rg-type {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-2.500px); }
+}
+
+/* form filling on the laptop screen */
+.rg-fill { transform-origin: left center; animation: rg-fill 6s ease-in-out infinite; }
+@keyframes rg-fill {
+  0%, 6%    { transform: scaleX(0); }
+  22%, 86%  { transform: scaleX(1); }
+  96%, 100% { transform: scaleX(0); }
+}
+.rg-btn { animation: rg-btn 6s ease-in-out infinite; }
+@keyframes rg-btn {
+  0%, 40%   { opacity: .4; }
+  50%, 88%  { opacity: 1; }
+  100%      { opacity: .4; }
+}
+.rg-check { animation: rg-check 6s ease-out infinite; }
+@keyframes rg-check {
+  0%, 48%  { transform: scale(0); opacity: 0; }
+  56%      { transform: scale(1.3); opacity: 1; }
+  62%      { transform: scale(1); }
+  88%      { transform: scale(1); opacity: 1; }
+  96%, 100%{ transform: scale(0); opacity: 0; }
+}
+
+/* sparkles */
+.rg-twinkle { animation: rg-twinkle 2.4s ease-in-out infinite; }
+@keyframes rg-twinkle {
+  0%, 100% { transform: scale(.4); opacity: .2; }
+  50%      { transform: scale(1);  opacity: 1; }
+}
+
+/* steam */
+.rg-steam { animation: rg-steam 2.4s ease-in-out infinite; }
+.rg-steam-b { animation-delay: .8s; }
+@keyframes rg-steam {
+  0%   { transform: translateY(4px);  opacity: 0; }
+  40%  { opacity: .9; }
+  100% { transform: translateY(-8px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-hero * { animation: none !important; }
+}

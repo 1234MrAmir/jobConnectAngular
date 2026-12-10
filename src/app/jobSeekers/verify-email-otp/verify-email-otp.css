@@ -1,0 +1,106 @@
+.otp-anim { overflow: visible; }
+.otp-anim * { transform-box: fill-box; transform-origin: center; }
+
+/* ---- entrance (once) ---- */
+.otp-enter {
+  opacity: 0;
+  animation: otp-enter .9s cubic-bezier(.34, 1.56, .64, 1) forwards;
+}
+@keyframes otp-enter {
+  0%   { opacity: 0; transform: translateY(26px) scale(.8); }
+  60%  { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---- float + slight tilt ---- */
+.otp-float { animation: otp-float 4.5s ease-in-out 1s infinite; }
+@keyframes otp-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-7px) rotate(1.500deg); }
+}
+.otp-shadow { animation: otp-shadow 4.5s ease-in-out 1s infinite; }
+@keyframes otp-shadow {
+  0%, 100% { transform: scaleX(1);   opacity: .2; }
+  50%      { transform: scaleX(.82); opacity: .11; }
+}
+
+/* ---- letter: rise, hold, return (6s loop) ---- */
+.otp-letter { animation: otp-letter 6s ease-in-out 1.2s infinite; }
+@keyframes otp-letter {
+  0%, 12%   { transform: translateY(0) rotate(0deg); animation-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
+  30%       { transform: translateY(-20px) rotate(-2deg); }
+  46%       { transform: translateY(-18px) rotate(1deg); }
+  62%       { transform: translateY(-20px) rotate(-1deg); animation-timing-function: ease-in; }
+  80%, 100% { transform: translateY(0) rotate(0deg); }
+}
+.otp-lines { animation: otp-lines 6s ease-in-out 1.2s infinite; }
+@keyframes otp-lines {
+  0%, 20%   { opacity: 0; }
+  32%, 62%  { opacity: 1; }
+  74%, 100% { opacity: 0; }
+}
+
+/* ---- shine sweep over the envelope ---- */
+.otp-shine { animation: otp-shine 6s ease-in-out 1.2s infinite; transform: skewX(-20deg) translateX(0); }
+@keyframes otp-shine {
+  0%, 52%   { transform: skewX(-20deg) translateX(0); opacity: 0; }
+  56%       { opacity: .28; }
+  72%       { transform: skewX(-20deg) translateX(230px); opacity: .28; }
+  74%, 100% { transform: skewX(-20deg) translateX(230px); opacity: 0; }
+}
+
+/* ---- badge: pop once, then soft pulse ---- */
+.otp-badge-in {
+  transform: scale(0);
+  animation: otp-pop .7s cubic-bezier(.34, 1.56, .64, 1) .6s forwards;
+}
+@keyframes otp-pop { to { transform: scale(1); } }
+.otp-badge-pulse { animation: otp-pulse 2.4s ease-in-out 1.5s infinite; }
+@keyframes otp-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.07); }
+}
+
+/* ---- ripple rings ---- */
+.otp-ripple {
+  opacity: 0;
+  animation: otp-ripple 2.4s ease-out 1.3s infinite;
+}
+.otp-ripple-b { animation-delay: 2.5s; }
+@keyframes otp-ripple {
+  0%   { transform: scale(.9);  opacity: .55; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+/* ---- tick draws itself on every loop ---- */
+.otp-check {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: otp-draw 6s ease-in-out 1.2s infinite;
+}
+@keyframes otp-draw {
+  0%, 4%    { stroke-dashoffset: 30; }
+  18%, 88%  { stroke-dashoffset: 0; }
+  100%      { stroke-dashoffset: 30; }
+}
+
+/* ---- sparkles + dots ---- */
+.otp-twinkle { animation: otp-twinkle 2.6s ease-in-out infinite; }
+@keyframes otp-twinkle {
+  0%, 100% { transform: scale(.3) rotate(0deg);  opacity: .2; }
+  50%      { transform: scale(1)  rotate(45deg); opacity: 1; }
+}
+.otp-dot { animation: otp-dot 4s ease-in-out infinite; }
+@keyframes otp-dot {
+  0%   { transform: translateY(8px);   opacity: 0; }
+  30%  { opacity: .9; }
+  100% { transform: translateY(-26px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .otp-anim * { animation: none !important; }
+  .otp-enter { opacity: 1; }
+  .otp-badge-in { transform: none; }
+  .otp-check { stroke-dashoffset: 0; }
+  .otp-ripple, .otp-lines { opacity: 0; }
+}
