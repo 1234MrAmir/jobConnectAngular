@@ -25,6 +25,6 @@ export class BottomNav {
     { key: 'jobs', label: 'Jobs', route: '/job-list' },
     { key: 'saved', label: 'Saved', route: null },
     { key: 'applications', label: 'Applications', route: null },
-    { key: 'profile', label: 'Profile', route: null },
+    { key: 'profile', label: 'Profile', route: 'profile' },
   ];
 }
