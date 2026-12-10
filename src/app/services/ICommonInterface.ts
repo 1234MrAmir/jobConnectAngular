@@ -21,3 +21,29 @@ export interface IjobCategory{
   categoryId : number;
   categoryName: string
 }
+
+export interface IjobDetails {
+  jobId: number;
+  companyId: number;
+  categoryId: number;
+  postedByUserId: number;
+  jobTitle: string;
+  description: string;
+  location?: string | null;
+  jobType?: string | null;
+  experienceRequired?: string | null;
+  minSalary?: number | null;
+  maxSalary?: number | null;
+  closingDate: string;
+  createdAt: string;
+  companyName: string;
+  industry?: string | null;
+  companyLogo?: string | null;
+  websiteUrl?: string | null;
+  country?: string | null;
+  state?: string | null;
+  city?: string | null;
+  officeAddress?: string | null;
+  linkedInUrl?: string | null;
+  categoryName: string;
+}

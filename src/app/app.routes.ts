@@ -7,5 +7,5 @@ export const routes: Routes = [
 
   { path: '', component: Home },
   { path: 'job-list', component: JobListing },
-  { path: 'job-details', component: JobDetails }
+  { path: 'job-details/:id', component: JobDetails }
 ];

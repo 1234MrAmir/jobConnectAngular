@@ -1,1 +1,64 @@
 :host { display: block; }
+
+
+.logo-rocket { overflow: visible; }
+.logo-rocket * { transform-box: fill-box; transform-origin: center; }
+
+/* ---- main launch loop (4s) ---- */
+.logo-rocket-body { animation: rocket-launch 4s ease-in-out infinite; }
+
+@keyframes rocket-launch {
+  /* idle hover */
+  0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  15%      { transform: translate(0, -1px) rotate(0deg); }
+  30%      { transform: translate(0, 0) rotate(0deg); }
+
+  /* engine shake before takeoff */
+  32%      { transform: translate(-.6px, .4px) rotate(-1.5deg); }
+  34%      { transform: translate(.6px, -.4px) rotate(1.5deg); }
+  36%      { transform: translate(-.6px, .4px) rotate(-1.5deg); }
+  38%      { transform: translate(.6px, -.4px) rotate(1.5deg); }
+  40%      { transform: translate(0, 0) rotate(0deg); opacity: 1; animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
+
+  /* blast off, up and to the right */
+  56%      { transform: translate(15px, -15px) scale(.85); opacity: 0; }
+
+  /* jump to the opposite corner, invisible */
+  57%      { transform: translate(-15px, 15px) scale(.85); opacity: 0; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+
+  /* glide back in with a small overshoot */
+  74%      { transform: translate(1.5px, -1.5px) scale(1); opacity: 1; }
+  82%      { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* ---- flame: only while moving ---- */
+.logo-rocket-flame {
+  transform-origin: top right;
+  opacity: 0;
+  animation: rocket-flame 4s ease-in-out infinite;
+}
+@keyframes rocket-flame {
+  0%, 37%  { opacity: 0; transform: scale(.4); }
+  40%      { opacity: 1; transform: scale(1); }
+  44%      { transform: scale(1.35); }
+  48%      { transform: scale(.95); }
+  52%      { transform: scale(1.4); }
+  56%      { opacity: 1; transform: scale(1.1); }
+  57%      { opacity: 0; }
+  60%      { opacity: 0; transform: scale(.6); }
+  64%      { opacity: 1; transform: scale(1.3); }
+  70%      { transform: scale(1); }
+  76%      { opacity: .6; transform: scale(.6); }
+  82%, 100%{ opacity: 0; transform: scale(.3); }
+}
+
+/* window glow */
+.logo-rocket-window { animation: rocket-window 2s ease-in-out infinite; }
+@keyframes rocket-window {
+  0%, 100% { transform: scale(1);   opacity: 1; }
+  50%      { transform: scale(1.2); opacity: .75; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-rocket, .logo-rocket * { animation: none !important; }
+}

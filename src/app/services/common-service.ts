@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, isDevMode } from '@angular/core';
-import { Ijob, IjobCategory } from './ICommonInterface';
+import { Ijob, IjobCategory, IjobDetails } from './ICommonInterface';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -26,6 +26,11 @@ export class CommonService {
 
     // Get Jobs categories
     getJobCategory(): Observable<IjobCategory[]> {
-        return this.http.get<IjobCategory[]>(`${this.apiUrl}/Jobs/job-category`)
+        return this.http.get<any>(`${this.apiUrl}/Jobs/job-category`)
+    }
+
+    // Get Job Details By Id
+    getJobDetails(id: number) {
+        return this.http.get<IjobDetails>(`${this.apiUrl}/Jobs/job-details/${id}`);
     }
 }

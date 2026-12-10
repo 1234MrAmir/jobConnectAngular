@@ -5,7 +5,7 @@
 
 
     <div
-      class="mt-10 sticky top-[52px] z-[99] bg-[linear-gradient(180deg,#d9d6fb_0%,#e9e7ff_38%,#f6f5ff_58%,#ffffff_72%)] pt-[13px] pb-[10px] px-0">
+      class="mt-12 sticky top-[60px] z-[99] bg-[linear-gradient(180deg,#d9d6fb_0%,#e9e7ff_38%,#f6f5ff_58%,#ffffff_72%)] pt-[13px] pb-[10px] px-0">
       <!-- Search -->
       <div class="px-5">
         <label class="flex h-[46px] items-center gap-3 rounded-xl border border-indigo-100 bg-white/80 px-4">
@@ -22,19 +22,17 @@
       <!-- Filters -->
       <div class="flex items-center gap-3 mx-5">
         <div class="mt-4 pb-2 flex items-center gap-2.5 overflow-scroll">
-        @for (category of jobCategory(); track $index) {
-    @let catName = typeof category === 'string' ? category : category.categoryName;
-    @let isSelected = (selectedCategory() || 'All').trim().toLowerCase() === (catName || 'All').trim().toLowerCase();
+          @for (category of jobCategory(); track $index) {
+          @let catName = typeof category === 'string' ? category : category.categoryName;
+          @let isSelected = (selectedCategory() || 'All').trim().toLowerCase() === (catName ||
+          'All').trim().toLowerCase();
 
-  <button
-      type="button"
-      (click)="onCategoryClick(category)"
-      [class.border]="isSelected"
-      [class.border-black]="isSelected"
-      class="h-9 shrink-0 rounded-full px-5 shadow-[0_4px_10px_rgba(79,70,229,0.35)] text-[13.5px] font-semibold transition">
-      {{ catName }}
-    </button>
-  }
+          <button type="button" (click)="onCategoryClick(category)" [class.border]="isSelected"
+            [class.border-black]="isSelected"
+            class="h-9 shrink-0 rounded-full px-5 shadow-[0_4px_10px_rgba(79,70,229,0.35)] text-[13.5px] font-semibold transition">
+            {{ catName }}
+          </button>
+          }
           <!-- @for (category of jobCategory(); track $index) {
             
           <button type="button"

@@ -1,93 +1,120 @@
-<section class="relative h-full overflow-hidden bg-[linear-gradient(180deg,#d9d6fb_0%,#e9e7ff_38%,#f6f5ff_58%,#ffffff_72%)]">
-  <div class="no-scrollbar h-full overflow-y-auto pb-[96px]">  
+<section
+  class="relative h-full overflow-hidden bg-[linear-gradient(180deg,#d9d6fb_0%,#e9e7ff_38%,#f6f5ff_58%,#ffffff_72%)]">
+  <div class="no-scrollbar h-full overflow-y-auto pb-[96px]">
     <app-brand-header />
 
-    <div class="mt-10 sticky top-[51px] bg-[linear-gradient(180deg,#d9d6fb_0%,#e9e7ff_38%,#f6f5ff_58%,#ffffff_72%)] py-[20px] px-0">
-    <!-- Hero -->
-    <div class="relative h-[262px] px-5">
-      <div class="relative z-10 w-[62%]">
-        <h1 class="text-[35px] font-extrabold leading-[1.08] tracking-tight text-ink">
-          Find Your<br />Dream Job
-        </h1>
-        <p class="mt-3 w-[78%] text-[13px] leading-snug text-slate-600">
-          Build your career with thousands of opportunities
-        </p>
+    <div
+      class="mt-10 sticky top-[51px] bg-[linear-gradient(180deg,#d9d6fb_0%,#e9e7ff_38%,#f6f5ff_58%,#ffffff_72%)] py-[20px] px-0">
+      <!-- Hero -->
+      <div class="relative h-[262px] px-5">
+        <div class="relative z-10 w-[62%]">
+          <h1 class="text-[35px] pt-4 font-extrabold leading-[1.08] tracking-tight text-ink">
+            Find Your<br />Dream Job
+          </h1>
+          <p class="mt-3 w-[78%] text-[13px] leading-snug text-slate-600">
+           Build your career with thousands of opportunities across top companies and roles.
+          </p>
+        </div>
+
+        <!-- paper plane -->
+        <svg class="absolute right-[78px] top-6 opacity-70" width="34" height="26" viewBox="0 0 34 26" fill="none">
+          <path d="M1 12 33 1 21 25l-5-9-15-4Z" fill="#b8b2f5" />
+          <path d="M16 16 33 1" stroke="#fff" stroke-width="1.2" />
+        </svg>
+
+        <!-- illustration -->
+       <svg class="hero-anim absolute bottom-0 right-1 h-[205px] w-[185px]" viewBox="0 0 185 205" fill="none" aria-hidden="true">
+  <!-- soft background blob -->
+  <circle cx="92" cy="108" r="72" fill="#ddd9fb" opacity=".75" />
+  <circle cx="92" cy="108" r="52" fill="#cfcaf8" opacity=".55" />
+
+  <!-- ground shadow -->
+  <ellipse class="hero-shadow" cx="92" cy="186" rx="62" ry="6" fill="#6c5ce7" opacity=".22" />
+
+  <!-- laptop -->
+  <g class="hero-laptop">
+    <rect x="36" y="76" width="112" height="72" rx="8" fill="#2b2766" />
+    <rect x="42" y="82" width="100" height="60" rx="4" fill="#1b1847" />
+    <!-- window dots -->
+    <circle cx="48" cy="88" r="1.6" fill="#ff6b6b" />
+    <circle cx="54" cy="88" r="1.6" fill="#ffc94d" />
+    <circle cx="60" cy="88" r="1.6" fill="#3ddc97" />
+    <!-- typing code lines -->
+    <rect class="hero-type" style="animation-delay:0s"    x="48" y="97"  width="52" height="5" rx="2.5" fill="#8b7df7" />
+    <rect class="hero-type" style="animation-delay:.35s"  x="56" y="107" width="68" height="5" rx="2.5" fill="#61dafb" />
+    <rect class="hero-type" style="animation-delay:.7s"   x="56" y="117" width="44" height="5" rx="2.5" fill="#ffc94d" />
+    <rect class="hero-type" style="animation-delay:1.05s" x="48" y="127" width="60" height="5" rx="2.5" fill="#3ddc97" />
+    <rect class="hero-cursor" x="112" y="126" width="3" height="7" rx="1" fill="#fff" />
+    <!-- base -->
+    <path d="M24 150h136l-9 11a4 4 0 0 1-3 1.500H36a4 4 0 0 1-3-1.500L24 150Z" fill="#c9cbe8" />
+    <rect x="76" y="150" width="32" height="4" rx="2" fill="#a7aad6" />
+  </g>
+
+  <!-- floating card: job -->
+  <g class="hero-float">
+    <rect x="6" y="34" width="38" height="38" rx="11" fill="#fff" />
+    <rect x="15" y="46" width="20" height="14" rx="3.500" stroke="#4f46e5" stroke-width="2" />
+    <path d="M21 46v-2.500a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2V46M15 53h20" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  <!-- floating card: check -->
+  <g class="hero-float hero-float-b">
+    <rect x="140" y="56" width="38" height="38" rx="11" fill="#fff" />
+    <circle cx="159" cy="75" r="11" fill="#22c55e" />
+    <path d="m153.500 75 4 4 7-8" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- floating card: search -->
+  <g class="hero-float hero-float-c">
+    <rect x="126" y="8" width="32" height="32" rx="10" fill="#fff" />
+    <circle cx="140" cy="22" r="6" stroke="#4f46e5" stroke-width="2.200" />
+    <path d="m145 27 5 5" stroke="#4f46e5" stroke-width="2.200" stroke-linecap="round" />
+  </g>
+
+  <!-- paper plane -->
+  <g class="hero-plane">
+    <path d="M52 14 80 4 68 28l-5-10-11-4Z" fill="#8b7df7" />
+    <path d="M63 18 80 4" stroke="#fff" stroke-width="1.200" />
+  </g>
+
+  <!-- sparkles -->
+  <path class="hero-twinkle" style="animation-delay:0s"   d="M24 100l2.500 6 6 2.500-6 2.500L24 117l-2.500-6-6-2.500 6-2.500L24 100Z" fill="#8b7df7" />
+  <path class="hero-twinkle" style="animation-delay:.8s"  d="M168 124l2 4.500 4.500 2-4.500 2-2 4.500-2-4.500-4.500-2 4.500-2 2-4.500Z" fill="#a89cf7" />
+  <path class="hero-twinkle" style="animation-delay:1.5s" d="M96 36l1.600 3.600 3.600 1.600-3.600 1.600L96 46.400l-1.600-3.600-3.600-1.600 3.600-1.600L96 36Z" fill="#8b7df7" />
+</svg>
       </div>
 
-      <!-- paper plane -->
-      <svg class="absolute right-[78px] top-6 opacity-70" width="34" height="26" viewBox="0 0 34 26" fill="none">
-        <path d="M1 12 33 1 21 25l-5-9-15-4Z" fill="#b8b2f5" />
-        <path d="M16 16 33 1" stroke="#fff" stroke-width="1.2" />
-      </svg>
+    
 
-      <!-- illustration -->
-      <svg class="absolute bottom-0 right-1 h-[205px] w-[185px]" viewBox="0 0 185 205" fill="none">
-        <ellipse cx="96" cy="196" rx="76" ry="8" fill="#8f86ee" opacity=".25" />
-        <!-- legs -->
-        <path d="M60 150c10 20 30 34 52 36l4 8h-30c-24-4-38-20-42-42l16-2Z" fill="#3b3a9c" />
-        <path d="M118 120c16 6 30 24 32 56l6 14h-26l-2-14-14-42 4-14Z" fill="#4b49b8" />
-        <!-- torso -->
-        <path d="M70 70c14-10 38-10 52 2l14 56c-14 14-52 14-74 2l8-60Z" fill="#6c5ce7" />
-        <path d="M84 72c8 6 20 6 28 0l4 12c-10 6-26 6-36 0l4-12Z" fill="#8a7df2" />
-        <!-- arms -->
-        <path d="M74 80c-14 14-18 36-8 54l32 10 4-14-22-6c2-12 6-22 12-30L74 80Z" fill="#7b6cf0" />
-        <path d="M116 78c14 10 20 28 14 46l-20 14-6-10 12-10c0-10-4-18-10-24l10-16Z" fill="#6c5ce7" />
-        <!-- head -->
-        <rect x="90" y="52" width="14" height="14" rx="5" fill="#e8b48f" />
-        <circle cx="97" cy="40" r="19" fill="#f2c4a0" />
-        <path d="M78 38c-2-14 8-24 21-23 12 0 20 8 18 20-5-6-10-8-17-8-9 0-17 4-22 11Z" fill="#2a2347" />
-        <circle cx="105" cy="42" r="1.6" fill="#2a2347" /><circle cx="92" cy="42" r="1.6" fill="#2a2347" />
-        <path d="M95 50c3 2 6 2 9 0" stroke="#b86b4b" stroke-width="1.6" stroke-linecap="round" />
-        <!-- laptop -->
-        <path d="M54 134l62-6 8 40-66 6-4-40Z" fill="#c9cbe8" />
-        <path d="M58 138l54-5 6 30-56 5-4-30Z" fill="#eef0ff" />
-        <path d="M46 172l78-6 4 8-80 6-2-8Z" fill="#9a9dc9" />
-        <circle cx="85" cy="150" r="4" fill="#b8b2f5" />
-      </svg>
-    </div>
+      <!-- Search -->
+      <div class="px-5">
+        <label class="flex h-[46px] items-center gap-3 rounded-xl border border-indigo-100 bg-white/80 px-4">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f2937" stroke-width="2"
+            stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input type="text" [value]="searchText()" (input)="onSearchInput($event)" placeholder="Search jobs..."
+            class="w-full bg-transparent text-[14px] text-ink outline-none placeholder:text-slate-500" />
+        </label>
+      </div>
 
-    <!-- Search -->
-    <!-- <div class="px-5">
-      <button
-        type="button"
-        (click)="openSearch()"
-        class="flex h-[50px] w-full items-center gap-3 rounded-2xl bg-white px-4 text-left shadow-[0_6px_18px_rgba(79,70,229,0.12)]"
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round">
-          <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
-        </svg>
-        <span class="text-[14px] text-slate-500">Search jobs...</span>
-      </button>
-    </div> -->
-
-     <!-- Search -->
-    <div class="px-5">
-      <label class="flex h-[46px] items-center gap-3 rounded-xl border border-indigo-100 bg-white/80 px-4">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f2937" stroke-width="2"
-          stroke-linecap="round">
-          <circle cx="11" cy="11" r="7" />
-          <path d="m20 20-3.5-3.5" />
-        </svg>
-        <input type="text" [value]="searchText()" (input)="onSearchInput($event)" placeholder="Search jobs..."
-          class="w-full bg-transparent text-[14px] text-ink outline-none placeholder:text-slate-500"  />
-      </label>
-    </div>
-
-    <!-- Featured -->
-    <div class="mt-6 flex items-center justify-between px-5">
-      <h2 class="text-[18px] font-bold text-ink">Featured Jobs</h2>
-      <a routerLink="/job-list" class="flex items-center gap-1 text-[12.5px] font-semibold text-brand">
-        View All
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-      </a>
-    </div>
-
+      <!-- Featured -->
+      <div class="mt-6 flex items-center justify-between px-5">
+        <h2 class="text-[18px] font-bold text-ink">Featured Jobs</h2>
+        <a routerLink="/job-list" class="flex items-center gap-1 text-[12.5px] font-semibold text-brand">
+          View All
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+      </div>
     </div>
 
     <div class="mt-3 px-5">
-      <app-featured-job-card  [serchQuery]="searchText()" />
+      <app-featured-job-card [serchQuery]="searchText()" />
     </div>
   </div>
-
   <app-bottom-nav active="home" />
 </section>

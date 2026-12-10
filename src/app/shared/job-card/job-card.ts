@@ -2,6 +2,7 @@ import { Component, computed, input, output, signal, WritableSignal } from '@ang
 import { CommonService } from '../../services/common-service';
 import { Ijob } from '../../services/ICommonInterface';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-job-card',
@@ -56,7 +57,7 @@ export class JobCard {
 
   private allJobs: WritableSignal<Ijob[] | undefined> = signal<Ijob[] | undefined>(undefined);
 
-  constructor(private service: CommonService) { }
+  constructor(private service: CommonService, private router: Router) { }
 
   ngOnInit() {
     this.getJobs();
@@ -96,6 +97,9 @@ export class JobCard {
     );
   });
 
-
+// Nabigate the another page by the id
+  FindJobDetails(id: number) {
+    this.router.navigate([`job-details/${id}`])
+  }
 
 }
