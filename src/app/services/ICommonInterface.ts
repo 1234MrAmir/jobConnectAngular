@@ -16,3 +16,8 @@ export interface Ijob {
   categoryName: string;
   isActive: boolean;
 }
+
+export interface IjobCategory{
+  categoryId : number;
+  categoryName: string
+}
