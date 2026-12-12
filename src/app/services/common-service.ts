@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, isDevMode } from '@angular/core';
-import { Ijob, IjobCategory, IjobDetails } from './ICommonInterface';
+import { Ijob, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IUserRegister, VerifyEmailOtpDto } from './ICommonInterface';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -32,5 +32,20 @@ export class CommonService {
     // Get Job Details By Id
     getJobDetails(id: number) {
         return this.http.get<IjobDetails>(`${this.apiUrl}/Jobs/job-details/${id}`);
+    }
+
+    // User Registrataion
+    userRegistrataion(user: IUserRegister) {
+        return this.http.post<IUserRegister>(`${this.apiUrl}/Auth/register`, user);
+    }
+
+    // User Email and OTP Verification
+    userEmailOTP_Verification(emailOTP: VerifyEmailOtpDto) {
+        return this.http.post<VerifyEmailOtpDto>(`${this.apiUrl}/Auth/email-otp-verification`, emailOTP);
+    }
+
+    //User Login
+    userLogin(data: ILoginDto): Observable<ILoginResponse> {
+        return this.http.post<ILoginResponse>(`${this.apiUrl}/Auth/login`, data);
     }
 }

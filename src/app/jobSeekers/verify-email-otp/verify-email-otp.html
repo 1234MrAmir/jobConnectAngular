@@ -72,26 +72,43 @@
   </div>
 
   <!-- Text -->
-  <h1 class="mt-8 text-center text-[24px] font-extrabold tracking-tight">Verify Your Email</h1>
-  <p class="mx-auto mt-3 max-w-[270px] text-center text-[14px] leading-snug text-slate-700">
-    We have sent a 6-digit OTP to your email address.
-  </p>
+ <h1 class="mt-8 text-center text-[24px] font-extrabold tracking-tight">Verify Your Email</h1>
+<p class="mx-auto mt-3 max-w-[270px] mb-4 text-center text-[14px] leading-snug text-slate-700">
+  We have sent a 6-digit OTP to
+  @if (email) {
+    <strong class="font-semibold text-slate-900">{{ email }}</strong>.
+  } @else {
+    your email address.
+  }
+</p>
 
   <!-- OTP boxes (value attributes only reproduce the screenshot; remove them for real use) -->
-  <form class="mt-8" novalidate>
-    <div class="flex items-center justify-between gap-2" role="group" aria-label="One-time password">
-      <input type="text" inputmode="numeric" maxlength="1" value="1" aria-label="Digit 1" class="h-[50px] w-[44px] rounded-xl border border-indigo-100 bg-white text-center text-[20px] font-semibold shadow-[0_4px_12px_rgba(79,70,229,0.1)] outline-none focus:border-[#4f46e5]" />
-      <input type="text" inputmode="numeric" maxlength="1" value="2" aria-label="Digit 2" class="h-[50px] w-[44px] rounded-xl border border-indigo-100 bg-white text-center text-[20px] font-semibold shadow-[0_4px_12px_rgba(79,70,229,0.1)] outline-none focus:border-[#4f46e5]" />
-      <input type="text" inputmode="numeric" maxlength="1" value="3" aria-label="Digit 3" class="h-[50px] w-[44px] rounded-xl border border-indigo-100 bg-white text-center text-[20px] font-semibold shadow-[0_4px_12px_rgba(79,70,229,0.1)] outline-none focus:border-[#4f46e5]" />
-      <input type="text" inputmode="numeric" maxlength="1" value="4" aria-label="Digit 4" class="h-[50px] w-[44px] rounded-xl border border-indigo-100 bg-white text-center text-[20px] font-semibold shadow-[0_4px_12px_rgba(79,70,229,0.1)] outline-none focus:border-[#4f46e5]" />
-      <input type="text" inputmode="numeric" maxlength="1" value="5" aria-label="Digit 5" class="h-[50px] w-[44px] rounded-xl border border-indigo-100 bg-white text-center text-[20px] font-semibold shadow-[0_4px_12px_rgba(79,70,229,0.1)] outline-none focus:border-[#4f46e5]" />
-      <input type="text" inputmode="numeric" maxlength="1" value="6" aria-label="Digit 6" class="h-[50px] w-[44px] rounded-xl border-[1.5px] border-[#4f46e5] bg-white text-center text-[20px] font-semibold shadow-[0_4px_12px_rgba(79,70,229,0.18)] outline-none" />
-    </div>
+  <form [formGroup]="verifyOtp" (ngSubmit)="otpSubmit()" novalidate>
+  <div #otpGroup class="flex items-center justify-between gap-2" role="group" aria-label="One-time password">
+  <input type="text" inputmode="numeric" maxlength="1" (input)="onOtpInput($event, 0, otpGroup)" aria-label="Digit 1" class="h-[50px] w-[44px] rounded-xl border border-indigo-100 bg-white text-center text-[20px] font-semibold shadow-[0_4px_12px_rgba(79,70,229,0.1)] outline-none focus:border-[#4f46e5]" />
+  <input type="text" inputmode="numeric" maxlength="1" (input)="onOtpInput($event, 1, otpGroup)" aria-label="Digit 2" class="h-[50px] w-[44px] rounded-xl border border-indigo-100 bg-white text-center text-[20px] font-semibold shadow-[0_4px_12px_rgba(79,70,229,0.1)] outline-none focus:border-[#4f46e5]" />
+  <input type="text" inputmode="numeric" maxlength="1" (input)="onOtpInput($event, 2, otpGroup)" aria-label="Digit 3" class="h-[50px] w-[44px] rounded-xl border border-indigo-100 bg-white text-center text-[20px] font-semibold shadow-[0_4px_12px_rgba(79,70,229,0.1)] outline-none focus:border-[#4f46e5]" />
+  <input type="text" inputmode="numeric" maxlength="1" (input)="onOtpInput($event, 3, otpGroup)" aria-label="Digit 4" class="h-[50px] w-[44px] rounded-xl border border-indigo-100 bg-white text-center text-[20px] font-semibold shadow-[0_4px_12px_rgba(79,70,229,0.1)] outline-none focus:border-[#4f46e5]" />
+  <input type="text" inputmode="numeric" maxlength="1" (input)="onOtpInput($event, 4, otpGroup)" aria-label="Digit 5" class="h-[50px] w-[44px] rounded-xl border border-indigo-100 bg-white text-center text-[20px] font-semibold shadow-[0_4px_12px_rgba(79,70,229,0.1)] outline-none focus:border-[#4f46e5]" />
+  <input type="text" inputmode="numeric" maxlength="1" (input)="onOtpInput($event, 5, otpGroup)" aria-label="Digit 6" class="h-[50px] w-[44px] rounded-xl border-[1.5px] border-[#4f46e5] bg-white text-center text-[20px] font-semibold shadow-[0_4px_12px_rgba(79,70,229,0.18)] outline-none" />
+</div>
 
-    <button type="submit" class="mt-8 h-[50px] w-full rounded-xl bg-gradient-to-b from-[#5b50ea] to-[#4338ca] text-[16px] font-bold text-white shadow-[0_8px_18px_rgba(79,70,229,0.38)] transition active:scale-[0.98]">
-      Verify OTP
-    </button>
-  </form>
+  @if (validotp?.touched && validotp?.hasError('required')) {
+    <span class="block text-red-600">Enter Valid Otp</span>
+  }
+  @if (validotp?.touched && validotp?.hasError('minlength')) {
+    <span class="block text-red-600">Enter 6 digit Otp</span>
+  }
 
-  <p class="mt-5 text-center text-[12.5px] font-medium text-[#4f46e5]">Resend OTP in 00:45</p>
+  <!-- <button type="submit" class="mt-8 h-[50px] w-full rounded-xl bg-gradient-to-b from-[#5b50ea] to-[#4338ca] text-[16px] font-bold text-white shadow-[0_8px_18px_rgba(79,70,229,0.38)] transition active:scale-[0.98]">
+    Verify OTP
+  </button> -->
+
+  <button type="submit" [disabled]="isVerifying"
+  class="mt-8 h-[50px] w-full rounded-xl bg-gradient-to-b from-[#5b50ea] to-[#4338ca] text-[16px] font-bold text-white shadow-[0_8px_18px_rgba(79,70,229,0.38)] transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70">
+  {{ isVerifying ? 'Please wait...' : 'Verify OTP' }}
+</button>
+</form>
+
+  <p class="mt-5 text-center text-[12.5px] font-medium text-[#4f46e5]">Resend OTP in 00:{{time}}</p>
 </main>

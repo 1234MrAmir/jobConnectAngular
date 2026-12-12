@@ -17,8 +17,8 @@ export interface Ijob {
   isActive: boolean;
 }
 
-export interface IjobCategory{
-  categoryId : number;
+export interface IjobCategory {
+  categoryId: number;
   categoryName: string
 }
 
@@ -46,4 +46,27 @@ export interface IjobDetails {
   officeAddress?: string | null;
   linkedInUrl?: string | null;
   categoryName: string;
+}
+
+export interface IUserRegister {
+  fullName: string;
+  email: string;
+  passwordHash: string;
+  phoneNumber: string;
+  roleName: string;
+}
+
+export interface VerifyEmailOtpDto {
+  email: string;
+  otpHash: string
+}
+
+export interface ILoginDto {
+  email: string,
+  passwordHash: string
+}
+
+export interface ILoginResponse {
+  message: string;
+  jwtToken: string;
 }

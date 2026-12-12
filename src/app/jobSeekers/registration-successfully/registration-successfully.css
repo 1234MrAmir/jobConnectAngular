@@ -1,0 +1,81 @@
+/* ---------- entrance ---------- */
+  .rise { opacity: 0; animation: ok-rise .7s cubic-bezier(.22, 1, .36, 1) forwards; }
+  @keyframes ok-rise {
+    from { opacity: 0; transform: translateY(22px) scale(.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ---------- badge ---------- */
+  .pop { animation: ok-pop .8s cubic-bezier(.34, 1.56, .64, 1) .25s both; }
+  @keyframes ok-pop {
+    from { transform: scale(0) rotate(-40deg); }
+    to   { transform: scale(1) rotate(0deg); }
+  }
+  .bob { animation: ok-pop .8s cubic-bezier(.34, 1.56, .64, 1) .25s both, ok-bob 3.6s ease-in-out 1.2s infinite; }
+  @keyframes ok-bob {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -6px; }
+  }
+
+  .tick { stroke-dasharray: 46; stroke-dashoffset: 46; animation: ok-draw .6s ease-out .95s forwards; }
+  @keyframes ok-draw { to { stroke-dashoffset: 0; } }
+
+  .ripple { opacity: 0; animation: ok-ripple 3s ease-out 1s infinite; }
+  .ripple-b { animation-delay: 1.8s; }
+  .ripple-c { animation-delay: 2.6s; }
+  @keyframes ok-ripple {
+    0%   { transform: scale(1);   opacity: .55; }
+    100% { transform: scale(1.55); opacity: 0; }
+  }
+
+  .orbit { opacity: 0; animation: ok-fade .6s ease-out 1s forwards, ok-spin 14s linear 1s infinite; }
+  @keyframes ok-fade { to { opacity: 1; } }
+  @keyframes ok-spin { to { transform: rotate(360deg); } }
+
+  /* ---------- confetti burst ---------- */
+  .cf {
+    position: absolute; left: 0; top: 0; display: block; opacity: 0;
+    width: var(--w); height: var(--h); border-radius: var(--rad); background: var(--c);
+    animation: ok-confetti 9s cubic-bezier(.2, .7, .3, 1) infinite;
+    animation-delay: calc(.9s + var(--dl));
+  }
+  @keyframes ok-confetti {
+    0%   { opacity: 0; transform: translate(0, 0) scale(.3) rotate(0deg); }
+    2%   { opacity: 1; }
+    10%  { opacity: 1; transform: translate(var(--tx), var(--ty)) scale(1) rotate(calc(var(--r) * .4)); }
+    32%  { opacity: 1; transform: translate(calc(var(--tx) * 1.15), calc(var(--ty) + 330px)) scale(1) rotate(var(--r)); }
+    40%, 100% { opacity: 0; transform: translate(calc(var(--tx) * 1.2), calc(var(--ty) + 420px)) scale(.9) rotate(var(--r)); }
+  }
+
+  /* ---------- background ---------- */
+  .blob { animation: ok-blob 9s ease-in-out infinite; }
+  .blob-b { animation-duration: 11s; animation-delay: -3s; }
+  .blob-c { animation-duration: 13s; animation-delay: -6s; }
+  @keyframes ok-blob {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50%      { transform: translate(26px, -30px) scale(1.12); }
+  }
+
+  /* ---------- text + button ---------- */
+  .shimmer-text { animation: ok-gradient 4s ease-in-out infinite; }
+  @keyframes ok-gradient {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+  }
+  .shine { animation: ok-shine 3.2s ease-in-out 2.4s infinite; }
+  @keyframes ok-shine {
+    0%        { transform: translateX(0) skewX(-12deg); }
+    45%, 100% { transform: translateX(520%) skewX(-12deg); }
+  }
+  .nudge { animation: ok-nudge 1.4s ease-in-out infinite; }
+  @keyframes ok-nudge {
+    0%, 100% { transform: translateX(0); }
+    50%      { transform: translateX(4px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise, .pop, .bob, .tick, .ripple, .orbit, .cf, .blob, .shimmer-text, .shine, .nudge {
+      animation: none !important; opacity: 1; stroke-dashoffset: 0;
+    }
+    .ripple, .cf { opacity: 0; }
+  }

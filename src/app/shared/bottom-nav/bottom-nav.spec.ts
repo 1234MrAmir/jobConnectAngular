@@ -13,7 +13,7 @@ describe('BottomNav', () => {
   it('fills the profile icon only when profile is active', async () => {
     await TestBed.configureTestingModule({ imports: [BottomNav], providers: [provideRouter([])] }).compileComponents();
     const fixture = TestBed.createComponent(BottomNav);
-    fixture.componentRef.setInput('active', 'profile');
+    fixture.componentRef.setInput('active', 'login');
     fixture.detectChanges();
 
     const profileIcon = fixture.nativeElement.querySelector('a[href="/profile"] svg');
