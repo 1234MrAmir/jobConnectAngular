@@ -743,9 +743,9 @@
           class="rounded-full border border-slate-200 px-4 py-2 text-[13.5px] font-semibold text-slate-700 transition hover:bg-slate-50">
           Cancel
         </button>
-        <button type="submit"
+        <button type="submit" [disabled]="isSaving()" [attr.disabled]="isSaving() ? '' : null"
           class="rounded-full bg-[#4f46e5] px-5 py-2 text-[13.5px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
-          Save changes
+          {{ isSaving() ? 'Please wait...' : 'Update' }}
         </button>
       </div>
     </form>

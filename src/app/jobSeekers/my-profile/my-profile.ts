@@ -107,6 +107,7 @@ export class MyProfile {
 
   // Image Upload Code
   selectedPhotoFile: File | null = null;
+  isSaving = signal(false);
 
   onPhotoSelected(event: Event) {
     const input = event.target as HTMLInputElement;
@@ -128,6 +129,7 @@ getPhotoUrl(url?: string | null): string {
     if (this.ValidateProfile.invalid) {
       return;
     }
+    this.isSaving.set(true); 
 
     const Value = this.ValidateProfile.value;
     const id = Number(this.profile()?.candidateProfileId);
@@ -154,6 +156,7 @@ getPhotoUrl(url?: string | null): string {
     this.service.updateProfile(id, formData).subscribe({
       next: (res) => {
         if (res) {
+          this.isSaving.set(false);
           this.closeProfileSheet();
           this.ValidateProfile.reset();
           this.selectedPhotoFile = null;
