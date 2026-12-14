@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/uploadfile/:path*",
+      "destination": "http://find-job.runasp.net/uploadfile/:path*"
+    },
+    {
       "source": "/api/:path*",
       "destination": "http://find-job.runasp.net/api/:path*"
     },
