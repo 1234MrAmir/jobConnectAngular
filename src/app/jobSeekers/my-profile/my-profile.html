@@ -105,6 +105,7 @@
         </p>
 
         <button type="button"
+        (click)="openPreferenceSheet()"
           class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
             stroke-linecap="round" stroke-linejoin="round">
@@ -249,7 +250,7 @@
           Upload your latest resume so recruiters can review your profile faster.
         </p>
 
-        <button type="button" /* (click)="openResumeUpload()" */
+        <button type="button" (click)="openResumeSheet()"
           class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
             stroke-linecap="round" stroke-linejoin="round">
@@ -349,7 +350,7 @@
           Add your key technical or core skills so recruiters can easily find your profile.
         </p>
 
-        <button type="button" /* (click)="openSkillsForm()" */
+        <button type="button" (click)="openSkillsSheet()"
           class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
             stroke-linecap="round" stroke-linejoin="round">
@@ -436,7 +437,7 @@
           Add your work experience, company name, and role to highlight your background.
         </p>
 
-        <button type="button" /* (click)="openExperienceForm()" */
+        <button type="button" (click)="openEmploymentSheet()"
           class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
             stroke-linecap="round" stroke-linejoin="round">
@@ -505,7 +506,7 @@
           Add your degree, college, and graduation year to strengthen your profile.
         </p>
 
-        <button type="button" /* (click)="openEducationForm()" */
+        <button type="button" (click)="openEducationSheet()"
           class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
             stroke-linecap="round" stroke-linejoin="round">
@@ -612,7 +613,7 @@
       </div>
 
       <!-- Scrollable Form Body -->
-      <form (ngSubmit)="saveProfile()" class="flex-1 space-y-4 overflow-y-auto px-5 pt-4">
+      <form (submit)="$event.preventDefault(); closeProfileSheet()" class="flex-1 space-y-4 overflow-y-auto px-5 pt-4">
 
         <!-- Row 1: Job title | Mobile number -->
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -621,7 +622,6 @@
             <input
               type="text"
               name="jobTitle"
-              [(ngModel)]="profileForm.jobTitle"
               placeholder="e.g. Frontend Developer"
               class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
           </div>
@@ -631,7 +631,6 @@
             <input
               type="tel"
               name="mobileNumber"
-              [(ngModel)]="profileForm.mobileNumber"
               placeholder="e.g. 9876543210"
               class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
           </div>
@@ -646,7 +645,6 @@
               step="0.5"
               min="0"
               name="totalExperience"
-              [(ngModel)]="profileForm.totalExperience"
               placeholder="e.g. 3"
               class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
           </div>
@@ -655,9 +653,8 @@
             <label class="block text-[12.5px] font-semibold text-slate-700">Gender</label>
             <select
               name="gender"
-              [(ngModel)]="profileForm.gender"
               class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white">
-              <option [ngValue]="null">Select gender</option>
+              <option value="">Select gender</option>
               <option value="Male">Male</option>
               <option value="Female">Female</option>
               <option value="Other">Other</option>
@@ -672,7 +669,6 @@
             <input
               type="date"
               name="dateOfBirth"
-              [(ngModel)]="profileForm.dateOfBirth"
               class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
           </div>
 
@@ -681,7 +677,6 @@
             <input
               type="text"
               name="city"
-              [(ngModel)]="profileForm.city"
               placeholder="City"
               class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
           </div>
@@ -694,7 +689,6 @@
             <input
               type="text"
               name="state"
-              [(ngModel)]="profileForm.state"
               placeholder="State"
               class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
           </div>
@@ -704,7 +698,6 @@
             <input
               type="text"
               name="country"
-              [(ngModel)]="profileForm.country"
               placeholder="Country"
               class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
           </div>
@@ -717,7 +710,6 @@
             <input
               type="text"
               name="address"
-              [(ngModel)]="profileForm.address"
               placeholder="Street / locality / address"
               class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
           </div>
@@ -738,7 +730,6 @@
           <textarea
             rows="3"
             name="summary"
-            [(ngModel)]="profileForm.summary"
             placeholder="Write a short summary about your experience and skills..."
             class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white"></textarea>
         </div>
@@ -748,6 +739,494 @@
           <button
             type="button"
             (click)="closeProfileSheet()"
+            class="rounded-full border border-slate-200 px-4 py-2 text-[13.5px] font-semibold text-slate-700 transition hover:bg-slate-50">
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="rounded-full bg-[#4f46e5] px-5 py-2 text-[13.5px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+            Save changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+
+
+<!-- Your career preferences Form -->
+@if (isPreferenceSheetOpen) {
+  <!-- Backdrop -->
+  <div
+    (click)="closePreferenceSheet()"
+    class="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 backdrop-blur-[2px] sm:items-center">
+
+    <!-- Bottom Sheet Container -->
+    <div
+      (click)="$event.stopPropagation()"
+      class="flex max-h-[88vh] w-full max-w-lg flex-col rounded-t-[28px] bg-white shadow-[0_-10px_40px_rgba(27,26,58,0.2)] sm:rounded-[24px]">
+
+      <!-- Drag Handle + Header -->
+      <div class="sticky top-0 z-10 rounded-t-[28px] bg-white px-5 pt-3 pb-4 border-b border-slate-100 sm:rounded-t-[24px]">
+        <div class="mx-auto mb-3 h-1.5 w-11 rounded-full bg-slate-200 sm:hidden"></div>
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-[18px] font-bold text-slate-900">Your career preferences</h2>
+            <p class="text-[12px] text-slate-500">Set your preferred role, location, salary, and work mode</p>
+          </div>
+          <button
+            type="button"
+            (click)="closePreferenceSheet()"
+            aria-label="Close"
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition hover:bg-slate-200">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Form Body -->
+      <form (submit)="$event.preventDefault(); closePreferenceSheet()" class="flex-1 space-y-4 overflow-y-auto px-5 py-4">
+
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700">Preferred job role</label>
+          <input
+            type="text"
+            name="preferredJobRole"
+            placeholder="e.g. Frontend Developer"
+            class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        </div>
+
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700">Preferred location</label>
+          <input
+            type="text"
+            name="preferredLocation"
+            placeholder="e.g. Noida / Delhi"
+            class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        </div>
+
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700">Job type</label>
+          <select
+            name="jobType"
+            class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white">
+            <option value="">Select job type</option>
+            <option value="Full-Time">Full-Time</option>
+            <option value="Part-Time">Part-Time</option>
+            <option value="Contract">Contract</option>
+            <option value="Internship">Internship</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700">Expected salary</label>
+          <input
+            type="text"
+            name="expectedSalary"
+            placeholder="e.g. 6 LPA"
+            class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        </div>
+
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700">Work mode</label>
+          <select
+            name="workMode"
+            class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white">
+            <option value="">Select work mode</option>
+            <option value="On-site">On-site</option>
+            <option value="Hybrid">Hybrid</option>
+            <option value="Remote">Remote</option>
+          </select>
+        </div>
+
+        <!-- Sticky Footer Buttons -->
+        <div class="sticky bottom-0 flex items-center justify-end gap-3 border-t border-slate-100 bg-white pt-3 pb-1">
+          <button
+            type="button"
+            (click)="closePreferenceSheet()"
+            class="rounded-full border border-slate-200 px-4 py-2 text-[13.5px] font-semibold text-slate-700 transition hover:bg-slate-50">
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="rounded-full bg-[#4f46e5] px-5 py-2 text-[13.5px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+            Save changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+
+
+<!-- Education Form -->
+@if (isEducationSheetOpen) {
+  <!-- Backdrop -->
+  <div
+    (click)="closeEducationSheet()"
+    class="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 backdrop-blur-[2px] sm:items-center">
+
+    <!-- Bottom Sheet Container -->
+    <div
+      (click)="$event.stopPropagation()"
+      class="flex max-h-[88vh] w-full max-w-lg flex-col rounded-t-[28px] bg-white shadow-[0_-10px_40px_rgba(27,26,58,0.2)] sm:rounded-[24px]">
+
+      <!-- Drag Handle + Header -->
+      <div class="sticky top-0 z-10 rounded-t-[28px] bg-white px-5 pt-3 pb-4 border-b border-slate-100 sm:rounded-t-[24px]">
+        <div class="mx-auto mb-3 h-1.5 w-11 rounded-full bg-slate-200 sm:hidden"></div>
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-[18px] font-bold text-slate-900">Education Details</h2>
+            <p class="text-[12px] text-slate-500">Add your qualification, course, institution, and years</p>
+          </div>
+          <button
+            type="button"
+            (click)="closeEducationSheet()"
+            aria-label="Close"
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition hover:bg-slate-200">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Form Body -->
+      <form (submit)="$event.preventDefault(); closeEducationSheet()" class="flex-1 space-y-4 overflow-y-auto px-5 py-4">
+
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700">Qualification</label>
+          <input
+            type="text"
+            name="qualification"
+            placeholder="e.g. Bachelor's Degree / B.Tech"
+            class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        </div>
+
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700">Course</label>
+          <input
+            type="text"
+            name="course"
+            placeholder="e.g. Computer Science Engineering"
+            class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        </div>
+
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700">Institution</label>
+          <input
+            type="text"
+            name="institution"
+            placeholder="e.g. University / College name"
+            class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        </div>
+
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700">Start year</label>
+          <input
+            type="number"
+            name="startYear"
+            placeholder="e.g. 2019"
+            class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        </div>
+
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700">Passing year</label>
+          <input
+            type="number"
+            name="passingYear"
+            placeholder="e.g. 2023"
+            class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        </div>
+
+        <!-- Sticky Footer Buttons -->
+        <div class="sticky bottom-0 flex items-center justify-end gap-3 border-t border-slate-100 bg-white pt-3 pb-1">
+          <button
+            type="button"
+            (click)="closeEducationSheet()"
+            class="rounded-full border border-slate-200 px-4 py-2 text-[13.5px] font-semibold text-slate-700 transition hover:bg-slate-50">
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="rounded-full bg-[#4f46e5] px-5 py-2 text-[13.5px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+            Save changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+
+
+
+<!-- Employment Form -->
+@if (isEmploymentSheetOpen) {
+  <!-- Backdrop -->
+  <div
+    (click)="closeEmploymentSheet()"
+    class="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 backdrop-blur-[2px] sm:items-center">
+
+    <!-- Bottom Sheet Container -->
+    <div
+      (click)="$event.stopPropagation()"
+      class="flex max-h-[88vh] w-full max-w-lg flex-col rounded-t-[28px] bg-white shadow-[0_-10px_40px_rgba(27,26,58,0.2)] sm:rounded-[24px]">
+
+      <!-- Drag Handle + Header -->
+      <div class="sticky top-0 z-10 rounded-t-[28px] bg-white px-5 pt-3 pb-4 border-b border-slate-100 sm:rounded-t-[24px]">
+        <div class="mx-auto mb-3 h-1.5 w-11 rounded-full bg-slate-200 sm:hidden"></div>
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-[18px] font-bold text-slate-900">Employment Details</h2>
+            <p class="text-[12px] text-slate-500">Add your company, role, duration, and work description</p>
+          </div>
+          <button
+            type="button"
+            (click)="closeEmploymentSheet()"
+            aria-label="Close"
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition hover:bg-slate-200">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Form Body -->
+      <form (submit)="$event.preventDefault(); closeEmploymentSheet()" class="flex-1 space-y-4 overflow-y-auto px-5 py-4">
+
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700">Company name</label>
+          <input
+            type="text"
+            name="companyName"
+            placeholder="e.g. Efox Technologies"
+            class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        </div>
+
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700">Job title</label>
+          <input
+            type="text"
+            name="jobTitle"
+            placeholder="e.g. Frontend Developer"
+            class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        </div>
+
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700">Start date</label>
+          <input
+            type="date"
+            name="startDate"
+            class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        </div>
+
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700">End date</label>
+          <input
+            type="date"
+            name="endDate"
+            class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        </div>
+
+        <div class="flex items-center gap-2.5 pt-1">
+          <input
+            id="currentlyWorking"
+            type="checkbox"
+            name="currentlyWorking"
+            class="h-4 w-4 rounded border-slate-300 text-[#4f46e5] focus:ring-[#4f46e5]" />
+          <label for="currentlyWorking" class="text-[13.5px] font-medium text-slate-700">
+            I am currently working here
+          </label>
+        </div>
+
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700">Description</label>
+          <textarea
+            rows="3"
+            name="description"
+            placeholder="Describe your responsibilities, projects, and tech stack..."
+            class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white"></textarea>
+        </div>
+
+        <!-- Sticky Footer Buttons -->
+        <div class="sticky bottom-0 flex items-center justify-end gap-3 border-t border-slate-100 bg-white pt-3 pb-1">
+          <button
+            type="button"
+            (click)="closeEmploymentSheet()"
+            class="rounded-full border border-slate-200 px-4 py-2 text-[13.5px] font-semibold text-slate-700 transition hover:bg-slate-50">
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="rounded-full bg-[#4f46e5] px-5 py-2 text-[13.5px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+            Save changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+
+<!-- Key Skills Form -->
+@if (isSkillsSheetOpen) {
+  <!-- Backdrop -->
+  <div
+    (click)="closeSkillsSheet()"
+    class="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 backdrop-blur-[2px] sm:items-center">
+
+    <!-- Bottom Sheet Container -->
+    <div
+      (click)="$event.stopPropagation()"
+      class="flex max-h-[88vh] w-full max-w-lg flex-col rounded-t-[28px] bg-white shadow-[0_-10px_40px_rgba(27,26,58,0.2)] sm:rounded-[24px]">
+
+      <!-- Drag Handle + Header -->
+      <div class="sticky top-0 z-10 rounded-t-[28px] bg-white px-5 pt-3 pb-4 border-b border-slate-100 sm:rounded-t-[24px]">
+        <div class="mx-auto mb-3 h-1.5 w-11 rounded-full bg-slate-200 sm:hidden"></div>
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-[18px] font-bold text-slate-900">Key Skills</h2>
+            <p class="text-[12px] text-slate-500">Type a skill and click Add to see it below</p>
+          </div>
+          <button
+            type="button"
+            (click)="closeSkillsSheet()"
+            aria-label="Close"
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition hover:bg-slate-200">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Form Body -->
+      <form (submit)="$event.preventDefault(); closeSkillsSheet()" class="flex-1 space-y-4 overflow-y-auto px-5 py-4">
+
+        <!-- Skill Input + Add Button -->
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700">Skill name</label>
+          <div class="mt-1.5 flex items-center gap-2">
+            <input
+              type="text"
+              name="skillName"
+              [(ngModel)]="skillInput"
+              (keydown.enter)="$event.preventDefault(); addSkill()"
+              placeholder="e.g. Angular, TypeScript, C#, SQL"
+              class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+            <button
+              type="button"
+              (click)="addSkill()"
+              class="shrink-0 rounded-xl bg-indigo-50 px-4 py-2.5 text-[13.5px] font-semibold text-[#4f46e5] transition hover:bg-indigo-100">
+              + Add
+            </button>
+          </div>
+        </div>
+
+        <!-- Added Skills Chips Preview -->
+        <div>
+          <div class="mb-2 flex items-center justify-between">
+            <span class="text-[12.5px] font-semibold text-slate-700">Added skills</span>
+            <span class="text-[11.5px] font-medium text-slate-400">{{ skillsList.length }} skills</span>
+          </div>
+
+          @if (skillsList.length > 0) {
+            <div class="flex flex-wrap gap-2 rounded-2xl border border-slate-100 bg-slate-50/70 p-3">
+              @for (skill of skillsList; track skill; let i = $index) {
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1.5 text-[12.5px] font-semibold text-[#4f46e5]">
+                  {{ skill }}
+                  <button
+                    type="button"
+                    (click)="removeSkill(i)"
+                    aria-label="Remove skill"
+                    class="ml-0.5 flex h-4 w-4 items-center justify-center rounded-full text-[11px] text-[#4f46e5] transition hover:bg-indigo-200/70">
+                    ✕
+                  </button>
+                </span>
+              }
+            </div>
+          } @else {
+            <div class="rounded-2xl border border-dashed border-slate-200 bg-slate-50/50 p-4 text-center text-[12.5px] text-slate-400">
+              No skills added yet
+            </div>
+          }
+        </div>
+
+        <!-- Sticky Footer Buttons -->
+        <div class="sticky bottom-0 flex items-center justify-end gap-3 border-t border-slate-100 bg-white pt-3 pb-1">
+          <button
+            type="button"
+            (click)="closeSkillsSheet()"
+            class="rounded-full border border-slate-200 px-4 py-2 text-[13.5px] font-semibold text-slate-700 transition hover:bg-slate-50">
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="rounded-full bg-[#4f46e5] px-5 py-2 text-[13.5px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+            Save changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+
+
+<!-- Resume Form -->
+@if (isResumeSheetOpen) {
+  <!-- Backdrop -->
+  <div
+    (click)="closeResumeSheet()"
+    class="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 backdrop-blur-[2px] sm:items-center">
+
+    <!-- Bottom Sheet Container -->
+    <div
+      (click)="$event.stopPropagation()"
+      class="flex max-h-[88vh] w-full max-w-lg flex-col rounded-t-[28px] bg-white shadow-[0_-10px_40px_rgba(27,26,58,0.2)] sm:rounded-[24px]">
+
+      <!-- Drag Handle + Header -->
+      <div class="sticky top-0 z-10 rounded-t-[28px] bg-white px-5 pt-3 pb-4 border-b border-slate-100 sm:rounded-t-[24px]">
+        <div class="mx-auto mb-3 h-1.5 w-11 rounded-full bg-slate-200 sm:hidden"></div>
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-[18px] font-bold text-slate-900">Resume Details</h2>
+            <p class="text-[12px] text-slate-500">Enter file name and upload your resume</p>
+          </div>
+          <button
+            type="button"
+            (click)="closeResumeSheet()"
+            aria-label="Close"
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition hover:bg-slate-200">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Form Body -->
+      <form (submit)="$event.preventDefault(); closeResumeSheet()" class="flex-1 space-y-4 overflow-y-auto px-5 py-4">
+
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700">File name</label>
+          <input
+            type="text"
+            name="fileName"
+            placeholder="e.g. Amir_Resume.pdf"
+            class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        </div>
+
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700">Upload file</label>
+          <input
+            type="file"
+            name="resumeFile"
+            accept=".pdf,.doc,.docx"
+            class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-[13px] text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-3 file:py-1.5 file:text-[12px] file:font-semibold file:text-[#4f46e5] hover:file:bg-indigo-100" />
+        </div>
+
+        <!-- Sticky Footer Buttons -->
+        <div class="sticky bottom-0 flex items-center justify-end gap-3 border-t border-slate-100 bg-white pt-3 pb-1">
+          <button
+            type="button"
+            (click)="closeResumeSheet()"
             class="rounded-full border border-slate-200 px-4 py-2 text-[13.5px] font-semibold text-slate-700 transition hover:bg-slate-50">
             Cancel
           </button>
