@@ -56,6 +56,13 @@ export interface IUserRegister {
   roleName: string;
 }
 
+export interface IJwtUserData {
+  userId: string;
+  username: string;
+  role: string;
+  email: string;
+}
+
 export interface VerifyEmailOtpDto {
   email: string;
   otpHash: string
@@ -70,3 +77,4 @@ export interface ILoginResponse {
   message: string;
   jwtToken: string;
 }
+

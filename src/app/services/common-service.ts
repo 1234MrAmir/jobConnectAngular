@@ -48,4 +48,9 @@ export class CommonService {
     userLogin(data: ILoginDto): Observable<ILoginResponse> {
         return this.http.post<ILoginResponse>(`${this.apiUrl}/Auth/login`, data);
     }
+
+    //User Profile Data Fetch by user Id
+    getProfileByUserId(userId: string): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/CandidateDashboard/by-user/${userId}`);
+  }
 }

@@ -1,49 +1,75 @@
-
-<section class="relative h-full overflow-hidden bg-[linear-gradient(180deg,#d9d6fb_0%,#e9e7ff_22%,#f4f3ff_42%,#f7f6ff_100%)] font-sans text-[#1b1a3a]">
+<section
+  class="relative h-full overflow-hidden bg-[linear-gradient(180deg,#d9d6fb_0%,#e9e7ff_22%,#f4f3ff_42%,#f7f6ff_100%)] font-sans text-[#1b1a3a]">
   <div class="no-scrollbar mx-auto h-full max-w-md overflow-y-auto px-4 pb-[100px] pt-5">
 
     <!-- Top bar -->
     <div class="flex items-center justify-between">
-        <app-sidebar-button/>
+      <app-sidebar-button />
       <!-- <button type="button" aria-label="Open sidebar"
         class="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#4f46e5] shadow">
         ☰
       </button> -->
-      <button type="button" aria-label="Edit profile"
+      <!-- <button type="button" aria-label="Edit profile"
         class="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#4f46e5] shadow-[0_4px_12px_rgba(27,26,58,0.15)]">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 20h9"/>
-          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z" />
         </svg>
-      </button>
+      </button> -->
     </div>
 
     <!-- Header -->
     <header class="mt-2 flex flex-col items-center text-center">
-      <div class="rounded-full bg-gradient-to-br from-[#8b7df7] to-[#4338ca] p-[3px] shadow-[0_10px_24px_rgba(79,70,229,0.3)]">
-        <div class="flex h-[100px] w-[100px] items-center justify-center rounded-full border-4 border-white bg-[#ebe9ff] text-[36px] font-extrabold text-[#4f46e5]">
-          A
+      <div
+        class="rounded-full relative bg-gradient-to-br from-[#8b7df7] to-[#4338ca] p-[3px] shadow-[0_10px_24px_rgba(79,70,229,0.3)]">
+         <button type="button" aria-label="Edit profile"
+        class="flex h-9 w-9 absolute right-0 items-center justify-center rounded-full bg-white/90 text-[#4f46e5] shadow-[0_4px_12px_rgba(27,26,58,0.15)]">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z" />
+        </svg>
+      </button>
+        <div
+          class="flex h-[100px] w-[100px] items-center justify-center rounded-full border-4 border-white bg-white text-[36px] font-extrabold text-[#4f46e5]">
+          @if (profile?.profilePhoto) {
+          <img [src]="profile.profilePhoto" [alt]="uName || 'Profile photo'"
+            class="h-full w-full rounded-full object-cover" />
+          } @else {
+          <span>{{ uName.charAt(0) }}</span>
+          }
         </div>
       </div>
-      <h1 class="mt-3 text-[24px] font-extrabold tracking-tight">Mr Amir</h1>
-      <p class="mt-1 text-[14.5px] font-medium text-slate-700">Full Stack Developer</p>
+      <h1 class="mt-3 text-[24px] font-extrabold tracking-tight">{{uName}}</h1>
+      <p class="mt-1 text-[14.5px] font-medium text-slate-700">{{ profile?.jobTitle || '' }}</p>
+      @if(profile?.city != null){
       <p class="mt-1 flex items-center gap-1 text-[12.5px] text-slate-500">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/>
-          <circle cx="12" cy="9.5" r="2.5"/>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
+          <circle cx="12" cy="9.5" r="2.5" />
         </svg>
-        Bareilly, UP
+        <!-- Bareilly, UP -->
+
+        {{profile?.city || '_'}}
       </p>
+      }
+      @else{
+
+      }
     </header>
 
     <!-- Career preferences -->
+    @if (profile?.candidateJobPreferences?.[0]; as pref) {
     <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
         <h2 class="text-[17px] font-bold">Your career preferences</h2>
         <button type="button" aria-label="Edit preferences" class="text-[#4f46e5]">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20h9"/>
-            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z" />
           </svg>
         </button>
       </div>
@@ -51,145 +77,464 @@
       <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-4">
         <div class="min-w-0">
           <dt class="text-[12px] text-slate-500">Preferred location</dt>
-          <dd class="mt-0.5 truncate text-[14px] font-semibold">Mumbai</dd>
+          <dd class="mt-0.5 truncate text-[14px] font-semibold">{{ pref.preferredLocation || '-' }}</dd>
         </div>
         <div class="min-w-0">
           <dt class="text-[12px] text-slate-500">Preferred role</dt>
-          <dd class="mt-0.5 truncate text-[14px] font-semibold">Frontend Developer</dd>
+          <dd class="mt-0.5 truncate text-[14px] font-semibold">{{ pref.preferredJobRole || '-' }}</dd>
         </div>
         <div class="min-w-0">
           <dt class="text-[12px] text-slate-500">Expected salary</dt>
-          <dd class="mt-0.5 text-[14px] font-semibold">6L/yr</dd>
+          <dd class="mt-0.5 text-[14px] font-semibold">{{ pref.expectedSalary ?? '-' }}</dd>
         </div>
         <div class="min-w-0">
           <dt class="text-[12px] text-slate-500">Work mode</dt>
-          <dd class="mt-0.5 truncate text-[14px] font-semibold">Hybrid</dd>
+          <dd class="mt-0.5 truncate text-[14px] font-semibold">{{ pref.workMode || '-' }}</dd>
         </div>
         <div class="col-span-2 min-w-0">
           <dt class="text-[12px] text-slate-500">Job type</dt>
-          <dd class="mt-0.5 truncate text-[14px] font-semibold">Full-Time</dd>
+          <dd class="mt-0.5 truncate text-[14px] font-semibold">{{ pref.jobType || '-' }}</dd>
         </div>
       </dl>
     </article>
+    } @else {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Your career preferences</h2>
+      </div>
+
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
+        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#4f46e5] shadow-sm">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+          </svg>
+        </div>
+
+        <p class="mt-3 text-[14px] font-semibold text-slate-800">No preferences added</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Add your preferred role, location, salary, and work mode to get relevant jobs.
+        </p>
+
+        <button type="button"
+          class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14" />
+            <path d="M5 12h14" />
+          </svg>
+          <span>Add preference</span>
+        </button>
+      </div>
+    </article>
+    }
 
     <!-- Basic details -->
+
+    @if ((profile?.totalExperience !== null && profile?.totalExperience !== undefined && profile?.totalExperience !==
+    '') || profile?.city || profile?.state || profile?.country ) {
     <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
         <h2 class="text-[17px] font-bold">Basic details</h2>
-        <button type="button" aria-label="Edit basic details" class="text-[#4f46e5]">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20h9"/>
-            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/>
+        <button type="button" /* (click)="openBasicDetailsForm()" */ aria-label="Edit basic details"
+          class="text-[#4f46e5]">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z" />
           </svg>
         </button>
       </div>
 
       <ul class="mt-4 flex flex-col gap-3.5 text-[14.5px]">
+        @if (profile?.totalExperience !== null && profile?.totalExperience !== undefined && profile?.totalExperience !==
+        '') {
         <li class="flex items-center gap-3">
           <span class="text-slate-600">💼</span>
-          2 Years Experience
+          {{ profile?.totalExperience }} Years Experience
         </li>
+        }
+        @if (profile?.city || profile?.state || profile?.country) {
         <li class="flex items-center gap-3">
           <span class="text-slate-600">📍</span>
-          Mumbai, Maharashtra, India
+          <span class="min-w-0 truncate">
+            {{ [profile?.city, profile?.state, profile?.country].join(', ') }}
+          </span>
         </li>
+        }
+        @if (profile?.mobileNumber) {
         <li class="flex items-center gap-3">
           <span class="text-slate-600">📞</span>
-          +91 9876543210
+          {{ profile?.mobileNumber }}
         </li>
-        <li class="flex items-center gap-3">
-          <span class="text-slate-600">✉️</span>
-          <span class="min-w-0 truncate">alex@example.com</span>
-        </li>
+        }
       </ul>
     </article>
+    } @else {
+    <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Basic details</h2>
+      </div>
+
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
+        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#4f46e5] shadow-sm">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </div>
+
+        <p class="mt-3 text-[14px] font-semibold text-slate-800">No basic details added yet</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Add your experience, location, and mobile number to complete your basic details.
+        </p>
+
+        <button type="button" /* (click)="openBasicDetailsForm()" */
+          class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14" />
+            <path d="M5 12h14" />
+          </svg>
+          <span>Add basic details</span>
+        </button>
+      </div>
+    </article>
+    }
+
 
     <!-- Resume -->
+
+    @if (profile?.candidateResumes?.[0]; as resume) {
     <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
         <h2 class="text-[17px] font-bold">Resume</h2>
-        <button type="button" class="text-[14px] font-semibold text-[#4f46e5]">Update</button>
+        <button type="button" /* (click)="openResumeUpload()" */
+          class="text-[14px] font-semibold text-[#4f46e5]">Update</button>
       </div>
 
       <div class="mt-4 flex items-center gap-3.5">
-        <span class="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl bg-[#ebe9ff] text-[#4f46e5]">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/>
-            <path d="M14 3v5h5M8.5 13h7M8.5 17h5"/>
+        <span
+          class="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl bg-[#ebe9ff] text-[#4f46e5]">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" />
+            <path d="M14 3v5h5M8.5 13h7M8.5 17h5" />
           </svg>
         </span>
         <div class="min-w-0 leading-tight">
-          <a href="#" class="block truncate text-[14.5px] font-semibold text-[#1b1a3a]">Alex_Resume.pdf</a>
-          <p class="mt-1 text-[12.5px] text-slate-500">Uploaded Dec 05, 2026</p>
+          <a [href]="resume.fileUrl || '#'" target="_blank" rel="noopener noreferrer"
+            class="block truncate text-[14.5px] font-semibold text-[#1b1a3a] hover:underline">
+            {{ resume.fileName || 'Resume.pdf' }}
+          </a>
+          <p class="mt-1 text-[12.5px] text-slate-500">
+            @if (resume.uploadedAt) {
+            Uploaded {{ resume.uploadedAt }}
+            } @else {
+            Uploaded recently
+            }
+          </p>
         </div>
       </div>
     </article>
+    } @else {
+    <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Resume</h2>
+      </div>
+
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
+        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#4f46e5] shadow-sm">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+        </div>
+
+        <p class="mt-3 text-[14px] font-semibold text-slate-800">No resume uploaded yet</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Upload your latest resume so recruiters can review your profile faster.
+        </p>
+
+        <button type="button" /* (click)="openResumeUpload()" */
+          class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14" />
+            <path d="M5 12h14" />
+          </svg>
+          <span>Upload resume</span>
+        </button>
+      </div>
+    </article>
+    }
+
 
     <!-- Profile summary -->
+    @if (profile?.summary) {
     <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
         <h2 class="text-[17px] font-bold">Profile summary</h2>
-        <button type="button" aria-label="Edit summary" class="text-[#4f46e5]">
+        <button type="button" /* (click)="openSummaryForm()" */ aria-label="Edit summary" class="text-[#4f46e5]">
           ✎
         </button>
       </div>
       <p class="mt-3 text-[14px] leading-[1.55] text-slate-700">
-        Passionate Frontend Developer with experience in building responsive web applications using HTML, CSS, JavaScript and Angular.
+        {{ profile?.summary }}
       </p>
     </article>
+    } @else {
+    <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Profile summary</h2>
+      </div>
+
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
+        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#4f46e5] shadow-sm">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+        </div>
+
+        <p class="mt-3 text-[14px] font-semibold text-slate-800">No profile summary added yet</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Write a brief summary about your role, experience, and key strengths.
+        </p>
+
+        <button type="button" /* (click)="openSummaryForm()" */
+          class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14" />
+            <path d="M5 12h14" />
+          </svg>
+          <span>Add summary</span>
+        </button>
+      </div>
+    </article>
+    }
 
     <!-- Key skills -->
+
+    @if (profile?.skills?.length) {
     <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
         <h2 class="text-[17px] font-bold">Key skills</h2>
         <button type="button" aria-label="Edit skills" class="text-[#4f46e5]">✎</button>
       </div>
+
       <ul class="mt-3.5 flex flex-wrap gap-2.5">
-        <li class="rounded-full border border-indigo-200 bg-white px-4 py-2 text-[13.5px] text-slate-800">HTML</li>
-        <li class="rounded-full border border-indigo-200 bg-white px-4 py-2 text-[13.5px] text-slate-800">CSS</li>
-        <li class="rounded-full border border-indigo-200 bg-white px-4 py-2 text-[13.5px] text-slate-800">JavaScript</li>
-        <li class="rounded-full border border-indigo-200 bg-white px-4 py-2 text-[13.5px] text-slate-800">Angular</li>
-        <li class="rounded-full border border-indigo-200 bg-white px-4 py-2 text-[13.5px] text-slate-800">Tailwind CSS</li>
+        @for (skill of profile?.skills; track skill.skillId ?? $index) {
+        <li class="rounded-full border border-indigo-200 bg-white px-4 py-2 text-[13.5px] text-slate-800">
+          {{ skill.skillName }}
+        </li>
+        }
       </ul>
     </article>
+    } @else {
+    <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Key skills</h2>
+      </div>
+
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
+        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#4f46e5] shadow-sm">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l2.4 7.4L22 12l-7.6 2.6L12 22l-2.4-7.4L2 12l7.6-2.6z" />
+          </svg>
+        </div>
+
+        <p class="mt-3 text-[14px] font-semibold text-slate-800">No skills added yet</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Add your key technical or core skills so recruiters can easily find your profile.
+        </p>
+
+        <button type="button" /* (click)="openSkillsForm()" */
+          class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14" />
+            <path d="M5 12h14" />
+          </svg>
+          <span>Add skills</span>
+        </button>
+      </div>
+    </article>
+    }
+
 
     <!-- Employment -->
+
+    @if (profile?.candidateExperiences?.length) {
     <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
         <h2 class="text-[17px] font-bold">Employment</h2>
-        <button type="button" class="text-[14px] font-semibold text-[#4f46e5]">Add</button>
+        <button type="button" /* (click)="openExperienceForm()" */
+          class="text-[14px] font-semibold text-[#4f46e5]">Add</button>
       </div>
 
-      <div class="mt-4">
-        <div class="flex gap-3.5">
-          <span class="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl bg-[#ebe9ff] text-[20px] font-extrabold text-[#4f46e5]">T</span>
-          <div class="min-w-0 leading-tight">
-            <h3 class="text-[15px] font-bold">Frontend Developer</h3>
-            <p class="mt-1 text-[13.5px] text-slate-700">Tech Solutions</p>
-            <p class="mt-1 text-[12px] text-slate-500">Jan 2024 - Present</p>
+      <div class="mt-4 divide-y divide-slate-100">
+        @for (exp of profile?.candidateExperiences; track exp.experienceId ?? $index) {
+        <div class="py-3.5 first:pt-0 last:pb-0">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex min-w-0 gap-3.5">
+              <span
+                class="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl bg-[#ebe9ff] text-[20px] font-extrabold text-[#4f46e5]">
+                {{ exp.companyName?.trim()?.charAt(0)?.toUpperCase() || 'E' }}
+              </span>
+              <div class="min-w-0 leading-tight">
+                <h3 class="text-[15px] font-bold">{{ exp.jobTitle || '-' }}</h3>
+                <p class="mt-1 truncate text-[13.5px] text-slate-700">{{ exp.companyName || '-' }}</p>
+                <p class="mt-1 text-[12px] text-slate-500">
+                  {{ exp.startDate || '-' }} -
+                  @if (exp.currentlyWorking) {
+                  Present
+                  } @else {
+                  {{ exp.endDate || '-' }}
+                  }
+                </p>
+              </div>
+            </div>
+
+            <button type="button" /* (click)="editExperience(exp)" */ aria-label="Edit employment"
+              class="shrink-0 text-[#4f46e5]">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z" />
+              </svg>
+            </button>
           </div>
+
+          @if (exp.description) {
+          <p class="mt-3 text-[13.5px] leading-[1.5] text-slate-700">
+            {{ exp.description }}
+          </p>
+          }
         </div>
-        <p class="mt-3 text-[13.5px] leading-[1.5] text-slate-700">
-          Developing and maintaining responsive web applications.
-        </p>
+        }
       </div>
     </article>
+    } @else {
+    <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Employment</h2>
+      </div>
+
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
+        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#4f46e5] shadow-sm">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+          </svg>
+        </div>
+
+        <p class="mt-3 text-[14px] font-semibold text-slate-800">No employment added yet</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Add your work experience, company name, and role to highlight your background.
+        </p>
+
+        <button type="button" /* (click)="openExperienceForm()" */
+          class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14" />
+            <path d="M5 12h14" />
+          </svg>
+          <span>Add employment</span>
+        </button>
+      </div>
+    </article>
+    }
+
 
     <!-- Education -->
+
+    @if (profile?.candidateEducations?.length) {
     <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
         <h2 class="text-[17px] font-bold">Education</h2>
-        <button type="button" class="text-[14px] font-semibold text-[#4f46e5]">Add</button>
+        <button type="button" /* (click)="openEducationForm()" */
+          class="text-[14px] font-semibold text-[#4f46e5]">Add</button>
       </div>
 
-      <div class="mt-4">
-        <h3 class="text-[15px] font-bold">Bachelor of Technology - Computer Science</h3>
-        <p class="mt-1 text-[13.5px] text-slate-700">Mumbai University</p>
-        <p class="mt-1 text-[12px] text-slate-500">2020 - 2024</p>
+      <div class="mt-4 divide-y divide-slate-100">
+        @for (edu of profile?.candidateEducations; track edu.educationId ?? $index) {
+        <div class="py-3 first:pt-0 last:pb-0">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-[15px] font-bold">
+              {{ edu.degree }}@if (edu.fieldOfStudy) { - {{ edu.fieldOfStudy }} }
+            </h3>
+            <button type="button" /* (click)="editEducation(edu)" */ aria-label="Edit education"
+              class="shrink-0 text-[#4f46e5]">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z" />
+              </svg>
+            </button>
+          </div>
+          <p class="mt-1 text-[13.5px] text-slate-700">{{ edu.institutionName || '-' }}</p>
+          <p class="mt-1 text-[12px] text-slate-500">
+            {{ edu.startYear }} - {{ edu.endYear || 'Present' }}
+          </p>
+        </div>
+        }
       </div>
     </article>
+    } @else {
+    <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Education</h2>
+      </div>
+
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
+        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#4f46e5] shadow-sm">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          </svg>
+        </div>
+
+        <p class="mt-3 text-[14px] font-semibold text-slate-800">No education added yet</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Add your degree, college, and graduation year to strengthen your profile.
+        </p>
+
+        <button type="button" /* (click)="openEducationForm()" */
+          class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14" />
+            <path d="M5 12h14" />
+          </svg>
+          <span>Add education</span>
+        </button>
+      </div>
+    </article>
+    }
+
 
     <!-- Personal details -->
+    @if (profile?.gender || profile?.dateOfBirth || profile?.address) {
     <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
         <h2 class="text-[17px] font-bold">Personal details</h2>
@@ -199,20 +544,52 @@
       <dl class="mt-4 flex flex-col gap-4">
         <div>
           <dt class="text-[12px] text-slate-500">Gender</dt>
-          <dd class="mt-0.5 text-[14.5px] font-semibold">Male</dd>
+          <dd class="mt-0.5 text-[14.5px] font-semibold">{{ profile?.gender || '-' }}</dd>
         </div>
         <div>
           <dt class="text-[12px] text-slate-500">Date of birth</dt>
-          <dd class="mt-0.5 text-[14.5px] font-semibold">15 Jan 2001</dd>
+          <dd class="mt-0.5 text-[14.5px] font-semibold">{{ profile?.dateOfBirth || '-' }}</dd>
         </div>
         <div>
           <dt class="text-[12px] text-slate-500">Address</dt>
-          <dd class="mt-0.5 text-[14.5px] font-semibold">Mumbai, Maharashtra, India</dd>
+          <dd class="mt-0.5 text-[14.5px] font-semibold">{{ profile?.address || '-' }}</dd>
         </div>
       </dl>
     </article>
+    } @else {
+    <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Personal details</h2>
+      </div>
 
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
+        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#4f46e5] shadow-sm">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </div>
+
+        <p class="mt-3 text-[14px] font-semibold text-slate-800">No personal details added yet</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Add your gender, date of birth, and address to complete your personal details.
+        </p>
+
+        <button type="button" /* (click)="openPersonalDetailsForm()" */
+          class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14" />
+            <path d="M5 12h14" />
+          </svg>
+          <span>Add Personal details</span>
+        </button>
+      </div>
+    </article>
+    }
   </div>
-
-  <!-- Bottom navigation -->
-  <app-bottom-nav active="login" />
+</section>
+<!-- Bottom navigation -->
+<app-bottom-nav active="login" />
