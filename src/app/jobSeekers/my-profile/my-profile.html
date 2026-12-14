@@ -22,7 +22,7 @@
         <div
           class="flex h-[100px] w-[100px] items-center justify-center rounded-full border-4 border-white bg-white text-[36px] font-extrabold text-[#4f46e5]">
           @if (profile()?.profilePhoto) {
-          <img [src]="profile()?.profilePhoto" [alt]="uName || 'Profile photo'"
+          <img [src]="getPhotoUrl(profile()?.profilePhoto)" [alt]="uName || 'Profile photo'"
             class="h-full w-full rounded-full object-cover" />
           } @else {
           <span>{{ uName.charAt(0) }}</span>

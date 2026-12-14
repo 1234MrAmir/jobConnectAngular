@@ -117,6 +117,12 @@ export class MyProfile {
     }
   }
 
+getPhotoUrl(url?: string | null): string {
+  if (!url) return '';
+  if (url.startsWith('data:') || url.startsWith('blob:')) return url;
+  return url.replace(/^https?:\/\/find-job\.runasp\.net/i, '');
+}
+
   saveProfile() {
     this.isSubmitted = true;
     if (this.ValidateProfile.invalid) {
