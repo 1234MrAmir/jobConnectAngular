@@ -78,3 +78,111 @@ export interface ILoginResponse {
   jwtToken: string;
 }
 
+// New Interface added
+export interface CandidateEducation {
+  educationId?: number;
+  candidateProfileId?: number;
+  qualification?: string | null;
+  course?: string | null;
+  institution?: string | null;
+  startYear?: number | null;
+  passingYear?: number | null;
+}
+
+export interface CandidateExperience {
+  experienceId?: number;
+  candidateProfileId?: number;
+  companyName?: string | null;
+  jobTitle?: string | null;
+  startDate?: string | null;
+  endDate?: string | null;
+  currentlyWorking?: boolean;
+  description?: string | null;
+}
+
+export interface CandidateJobPreference {
+  preferenceId?: number;
+  candidateProfileId?: number;
+  preferredJobRole?: string | null;
+  preferredLocation?: string | null;
+  jobType?: string | null;
+  expectedSalary?: string | null;
+  workMode?: string | null;
+}
+
+export interface CandidateResume {
+  resumeId?: number;
+  candidateProfileId?: number;
+  fileName?: string | null;
+  fileUrl?: string | null;
+  uploadedAt?: string | null;
+  isDefault?: boolean;
+}
+
+export interface JobApplication {
+  jobApplicationId?: number;
+  jobId?: number;
+  candidateProfileId?: number;
+  appliedDate?: string | null;
+  status?: string | null;
+}
+
+export interface SavedJob {
+  savedJobId?: number;
+  jobId?: number;
+  candidateProfileId?: number;
+  savedDate?: string | null;
+}
+
+export interface User {
+  userId: number;
+  userName?: string | null;
+  email?: string | null;
+}
+
+export interface Skill {
+  skillId?: number;
+  skillName: string;
+}
+
+export interface CandidateProfile {
+  candidateProfileId: number;
+  userId: number;
+  profilePhoto?: string | null;
+  mobileNumber?: string | null;
+  dateOfBirth?: string | null;
+  gender?: string | null;
+  country?: string | null;
+  state?: string | null;
+  city?: string | null;
+  address?: string | null;
+  jobTitle?: string | null;
+  summary?: string | null;
+  totalExperience?: number | null;
+
+  candidateEducations?: CandidateEducation[];
+  candidateExperiences?: CandidateExperience[];
+  candidateJobPreferences?: CandidateJobPreference[];
+  candidateResumes?: CandidateResume[];
+  jobApplications?: JobApplication[];
+  savedJobs?: SavedJob[];
+  user?: User | null;
+  skills?: Skill[];
+}
+
+export interface CandidateProfileNew {
+  candidateProfileId: number;
+  userId: string | null | Number;
+  profilePhoto?: string | null;
+  mobileNumber?: string | null;
+  dateOfBirth?: string | null;
+  gender?: string | null;
+  country?: string | null;
+  state?: string | null;
+  city?: string | null;
+  address?: string | null;
+  jobTitle?: string | null;
+  summary?: string | null;
+  totalExperience?: number | null;
+}
+

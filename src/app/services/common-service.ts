@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, isDevMode } from '@angular/core';
-import { Ijob, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IUserRegister, VerifyEmailOtpDto } from './ICommonInterface';
+import { CandidateProfile, CandidateProfileNew, Ijob, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IUserRegister, VerifyEmailOtpDto } from './ICommonInterface';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -50,7 +50,12 @@ export class CommonService {
     }
 
     //User Profile Data Fetch by user Id
-    getProfileByUserId(userId: string): Observable<any> {
-    return this.http.get<any>(`${this.apiUrl}/CandidateDashboard/by-user/${userId}`);
+    getProfileByUserId(userId: string): Observable<CandidateProfile> {
+        return this.http.get<CandidateProfile>(`${this.apiUrl}/CandidateDashboard/by-user/${userId}`);
+    }
+
+    //Candidate Post API
+    updateProfile(id: number, payload: Partial<CandidateProfileNew | FormData>): Observable<CandidateProfile> {
+    return this.http.put<CandidateProfile>(`${this.apiUrl}/CandidateDashboard/candidate-profile/${id}`, payload);
   }
 }
