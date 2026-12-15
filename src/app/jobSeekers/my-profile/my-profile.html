@@ -88,7 +88,6 @@
       <div class="flex items-center justify-between">
         <h2 class="text-[17px] font-bold">Your career preferences</h2>
       </div>
-
       <div
         class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
         <div class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#4f46e5] shadow-sm">
@@ -214,10 +213,27 @@
           </svg>
         </span>
         <div class="min-w-0 leading-tight">
-          <a [href]="resume.fileUrl || '#'" target="_blank" rel="noopener noreferrer"
+          <div class="flex items-center justify-between gap-3">
+            <a [href]="getPhotoUrl(resume.fileUrl) || '#'" target="_blank" rel="noopener noreferrer"
+              class="truncate text-[14.5px] font-semibold text-[#1b1a3a] hover:underline">
+              {{ resume.fileName || 'Resume.pdf' }}
+            </a>
+
+            <a [href]="getPhotoUrl(resume.fileUrl) || '#'" [attr.download]="resume.fileName || 'Resume.pdf'"
+              target="_blank" rel="noopener noreferrer" aria-label="Download Resume"
+              class="shrink-0 rounded-lg p-1.5 text-[#4f46e5] transition hover:bg-[#4f46e5]/10">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+            </a>
+          </div>
+          <!-- <a [href]="resume.fileUrl || '#'" target="_blank" rel="noopener noreferrer"
             class="block truncate text-[14.5px] font-semibold text-[#1b1a3a] hover:underline">
-            {{ resume.fileName || 'Resume.pdf' }}
-          </a>
+           <span></span> {{ resume.fileName || 'Resume.pdf' }} 
+          </a> -->
           <p class="mt-1 text-[12.5px] text-slate-500">
             @if (resume.uploadedAt) {
             Uploaded {{ resume.uploadedAt }}
@@ -324,7 +340,7 @@
 
       <ul class="mt-3.5 flex flex-wrap gap-2.5">
         @for (skill of profile()?.skills; track skill.skillId ?? $index) {
-        <li class="rounded-full border border-indigo-200 bg-white px-4 py-2 text-[13.5px] text-slate-800">
+        <li class="rounded-full border border-[#4f46e5] bg-[#4f46e5] px-4 py-2 text-[13.5px] text-white">
           {{ skill.skillName }}
         </li>
         }
@@ -370,8 +386,8 @@
     <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
         <h2 class="text-[17px] font-bold">Employment</h2>
-        <button type="button" /* (click)="openExperienceForm()" */
-          class="text-[14px] font-semibold text-[#4f46e5]">Add</button>
+        <button type="button" (click)="openEmploymentSheet()"
+          class="text-[14px] cursor-pointer font-semibold text-[#4f46e5]">Add</button>
       </div>
 
       <div class="mt-4 divide-y divide-slate-100">
@@ -457,8 +473,8 @@
     <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
         <h2 class="text-[17px] font-bold">Education</h2>
-        <button type="button" /* (click)="openEducationForm()" */
-          class="text-[14px] font-semibold text-[#4f46e5]">Add</button>
+        <button type="button" (click)="openEducationSheet()"
+          class="text-[14px] font-semibold cursor-pointer text-[#4f46e5]">Add More</button>
       </div>
 
       <div class="mt-4 divide-y divide-slate-100">
@@ -466,7 +482,7 @@
         <div class="py-3 first:pt-0 last:pb-0">
           <div class="flex items-start justify-between gap-2">
             <h3 class="text-[15px] font-bold">
-              {{ edu?.qualification }}@if (edu.course) { - {{ edu.qualification }} }
+              {{ edu?.qualification }} - {{edu?.course}}
             </h3>
             <button type="button" /* (click)="editEducation(edu)" */ aria-label="Edit education"
               class="shrink-0 text-[#4f46e5]">
@@ -782,23 +798,30 @@
     </div>
 
     <!-- Scrollable Form Body -->
-    <form (submit)="$event.preventDefault(); closePreferenceSheet()" class="flex-1 space-y-4 overflow-y-auto px-5 py-4">
+    <form [formGroup]="JobExperienceForm" (ngSubmit)="JobExperienceFormSubmit()"
+      class="flex-1 space-y-4 overflow-y-auto px-5 py-4">
 
       <div>
         <label class="block text-[12.5px] font-semibold text-slate-700">Preferred job role</label>
-        <input type="text" name="preferredJobRole" placeholder="e.g. Frontend Developer"
+        <input type="text" formControlName="preferredJobRole" placeholder="e.g. Frontend Developer"
           class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        @if ((isJobExperienceForm() || preferredJobRole?.touched) && preferredJobRole?.hasError('required')) {
+        <div class="mt-1 text-xs text-red-600">Job role is required</div>
+        }
       </div>
 
       <div>
         <label class="block text-[12.5px] font-semibold text-slate-700">Preferred location</label>
-        <input type="text" name="preferredLocation" placeholder="e.g. Noida / Delhi"
+        <input type="text" formControlName="preferredLocation" placeholder="e.g. Noida / Delhi"
           class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        @if ((isJobExperienceForm() || preferredLocation?.touched) && preferredLocation?.hasError('required')) {
+        <div class="mt-1 text-xs text-red-600">Job location is required</div>
+        }
       </div>
 
       <div>
         <label class="block text-[12.5px] font-semibold text-slate-700">Job type</label>
-        <select name="jobType"
+        <select formControlName="jobType"
           class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white">
           <option value="">Select job type</option>
           <option value="Full-Time">Full-Time</option>
@@ -806,23 +829,32 @@
           <option value="Contract">Contract</option>
           <option value="Internship">Internship</option>
         </select>
+        @if ((isJobExperienceForm() || jobType?.touched) && jobType?.hasError('required')) {
+        <div class="mt-1 text-xs text-red-600">Job type is required</div>
+        }
       </div>
 
       <div>
         <label class="block text-[12.5px] font-semibold text-slate-700">Expected salary</label>
-        <input type="text" name="expectedSalary" placeholder="e.g. 6 LPA"
+        <input type="text" formControlName="expectedSalary" placeholder="e.g. 6 LPA"
           class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        @if ((isJobExperienceForm() || expectedSalary?.touched) && expectedSalary?.hasError('required')) {
+        <div class="mt-1 text-xs text-red-600">Expected salary is required</div>
+        }
       </div>
 
       <div>
         <label class="block text-[12.5px] font-semibold text-slate-700">Work mode</label>
-        <select name="workMode"
+        <select formControlName="workMode"
           class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white">
           <option value="">Select work mode</option>
           <option value="On-site">On-site</option>
           <option value="Hybrid">Hybrid</option>
           <option value="Remote">Remote</option>
         </select>
+        @if ((isJobExperienceForm() || workMode?.touched) && workMode?.hasError('required')) {
+        <div class="mt-1 text-xs text-red-600">Work mode is required</div>
+        }
       </div>
 
       <!-- Sticky Footer Buttons -->
@@ -870,36 +902,52 @@
     </div>
 
     <!-- Scrollable Form Body -->
-    <form (submit)="$event.preventDefault(); closeEducationSheet()" class="flex-1 space-y-4 overflow-y-auto px-5 py-4">
+    <form [formGroup]="EducataionForm" (ngSubmit)="EducataionFormSubmit()"
+      class="flex-1 space-y-4 overflow-y-auto px-5 py-4">
 
       <div>
         <label class="block text-[12.5px] font-semibold text-slate-700">Qualification</label>
-        <input type="text" name="qualification" placeholder="e.g. Bachelor's Degree / B.Tech"
+        <input type="text" formControlName="qualification" placeholder="e.g. Bachelor's Degree / B.Tech"
           class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        @if ((isSubmittedEducationForm() || qualification?.touched) && qualification?.hasError('required')) {
+        <div class="mt-1 text-xs text-red-600">Qualification is required</div>
+        }
       </div>
 
       <div>
         <label class="block text-[12.5px] font-semibold text-slate-700">Course</label>
-        <input type="text" name="course" placeholder="e.g. Computer Science Engineering"
+        <input type="text" formControlName="course" placeholder="e.g. Computer Science Engineering"
           class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        @if ((isSubmittedEducationForm() || course?.touched) && course?.hasError('required')) {
+        <div class="mt-1 text-xs text-red-600">Course is required</div>
+        }
       </div>
 
       <div>
         <label class="block text-[12.5px] font-semibold text-slate-700">Institution</label>
-        <input type="text" name="institution" placeholder="e.g. University / College name"
+        <input type="text" formControlName="institution" placeholder="e.g. University / College name"
           class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        @if ((isSubmittedEducationForm() || institution?.touched) && institution?.hasError('required')) {
+        <div class="mt-1 text-xs text-red-600">Institution is required</div>
+        }
       </div>
 
       <div>
         <label class="block text-[12.5px] font-semibold text-slate-700">Start year</label>
-        <input type="number" name="startYear" placeholder="e.g. 2019"
+        <input type="number" formControlName="startYear" placeholder="e.g. 2019"
           class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        @if ((isSubmittedEducationForm() || startYear?.touched) && startYear?.hasError('required')) {
+        <div class="mt-1 text-xs text-red-600">start Year is required</div>
+        }
       </div>
 
       <div>
         <label class="block text-[12.5px] font-semibold text-slate-700">Passing year</label>
-        <input type="number" name="passingYear" placeholder="e.g. 2023"
+        <input type="number" formControlName="passingYear" placeholder="e.g. 2023"
           class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        @if ((isSubmittedEducationForm() || passingYear?.touched) && passingYear?.hasError('required')) {
+        <div class="mt-1 text-xs text-red-600">passing Year is required</div>
+        }
       </div>
 
       <!-- Sticky Footer Buttons -->
@@ -948,44 +996,66 @@
     </div>
 
     <!-- Scrollable Form Body -->
-    <form (submit)="$event.preventDefault(); closeEmploymentSheet()" class="flex-1 space-y-4 overflow-y-auto px-5 py-4">
+    <form [formGroup]="employmentForm" (ngSubmit)="employmentFormSubmit()"
+      class="flex-1 space-y-4 overflow-y-auto px-5 py-4">
 
       <div>
         <label class="block text-[12.5px] font-semibold text-slate-700">Company name</label>
-        <input type="text" name="companyName" placeholder="e.g. Efox Technologies"
+        <input type="text" formControlName="companyName" placeholder="e.g. Efox Technologies"
           class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        @if ((isSubmittedEmploymentForm() || companyName?.touched) && companyName?.hasError('required')) {
+        <div class="mt-1 text-xs text-red-600">Company name is required</div>
+        }
       </div>
 
       <div>
         <label class="block text-[12.5px] font-semibold text-slate-700">Job title</label>
-        <input type="text" name="jobTitle" placeholder="e.g. Frontend Developer"
+        <input type="text" formControlName="jobTitles" placeholder="e.g. Frontend Developer"
           class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        @if ((isSubmittedEmploymentForm() || jobTitles?.touched) && jobTitles?.hasError('required')) {
+        <div class="mt-1 text-xs text-red-600">Job titles is required</div>
+        }
       </div>
 
       <div>
         <label class="block text-[12.5px] font-semibold text-slate-700">Start date</label>
-        <input type="date" name="startDate"
+        <input type="date" formControlName="startDate"
           class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        @if ((isSubmittedEmploymentForm() || startDate?.touched) && startDate?.hasError('required')) {
+        <div class="mt-1 text-xs text-red-600">Start date is required</div>
+        }
       </div>
 
       <div>
         <label class="block text-[12.5px] font-semibold text-slate-700">End date</label>
-        <input type="date" name="endDate"
+        <input type="date" formControlName="endDate"
           class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        @if ((isSubmittedEmploymentForm() || endDate?.touched) && endDate?.hasError('required')) {
+        <div class="mt-1 text-xs text-red-600">End date is required</div>
+        }
       </div>
 
-      <div class="flex items-center gap-2.5 pt-1">
-        <input id="currentlyWorking" type="checkbox" name="currentlyWorking"
-          class="h-4 w-4 rounded border-slate-300 text-[#4f46e5] focus:ring-[#4f46e5]" />
-        <label for="currentlyWorking" class="text-[13.5px] font-medium text-slate-700">
-          I am currently working here
-        </label>
+      <div class="flex flex-col gap-2.5 pt-1">
+        <div>
+          <input id="currentlyWorking" type="checkbox" formControlName="currentlyWorking"
+            class="h-4 w-4 rounded border-slate-300 text-[#4f46e5] focus:ring-[#4f46e5]" />
+          <label for="currentlyWorking" class="text-[13.5px] font-medium text-slate-700">
+            I am currently working here
+          </label>
+        </div>
+        <!-- @if ((isSubmittedEmploymentForm() || currentlyWorking?.touched) && currentlyWorking?.hasError('required')) {
+        <div class="mt-1 text-xs block text-red-600">Currently working is required</div>
+        } -->
       </div>
 
       <div>
         <label class="block text-[12.5px] font-semibold text-slate-700">Description</label>
-        <textarea rows="3" name="description" placeholder="Describe your responsibilities, projects, and tech stack..."
+        <textarea rows="3" formControlName="description"
+          placeholder="Describe your responsibilities, projects, and tech stack..."
           class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white"></textarea>
+        @if ((isSubmittedEmploymentForm() || description?.touched) && description?.hasError('required')) {
+        <div class="mt-1 text-xs block text-red-600">Description is required</div>
+        }
       </div>
 
       <!-- Sticky Footer Buttons -->
@@ -1032,14 +1102,20 @@
     </div>
 
     <!-- Scrollable Form Body -->
-    <form (submit)="$event.preventDefault(); closeSkillsSheet()" class="flex-1 space-y-4 overflow-y-auto px-5 py-4">
+    <form [formGroup]="SkillsForm" (ngSubmit)="SkillsFormSubmit()" class="flex-1 space-y-4 overflow-y-auto px-5 py-4">
 
       <!-- Skill Input + Add Button -->
       <div>
         <label class="block text-[12.5px] font-semibold text-slate-700">Skill name</label>
         <div class="mt-1.5 flex items-center gap-2">
-          <input type="text" name="skillName" placeholder="e.g. Angular, TypeScript, C#, SQL"
-            class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+          <span class="w-full">
+            <input type="text" formControlName="skillName" (keydown.enter)="$event.preventDefault(); addSkill()"
+              placeholder="e.g. Angular, TypeScript, C#, SQL"
+              class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+            @if ((isSkillsFormSubmitted() || skillName?.touched) && skillsList.length === 0 && !skillName?.value) {
+            <div class="mt-1 text-xs text-red-600">Add at least one skill</div>
+            }
+          </span>
           <button type="button" (click)="addSkill()"
             class="shrink-0 rounded-xl bg-indigo-50 px-4 py-2.5 text-[13.5px] font-semibold text-[#4f46e5] transition hover:bg-indigo-100">
             + Add
@@ -1120,18 +1196,24 @@
     </div>
 
     <!-- Scrollable Form Body -->
-    <form (submit)="$event.preventDefault(); closeResumeSheet()" class="flex-1 space-y-4 overflow-y-auto px-5 py-4">
+    <form [formGroup]="ResumeForm" (ngSubmit)="ResumeFormSubmit()" class="flex-1 space-y-4 overflow-y-auto px-5 py-4">
 
       <div>
         <label class="block text-[12.5px] font-semibold text-slate-700">File name</label>
-        <input type="text" name="fileName" placeholder="e.g. Amir_Resume.pdf"
+        <input type="text" formControlName="fileName" placeholder="e.g. Amir_Resume.pdf"
           class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        @if ((isResumeFormSubmitted() || fileName?.touched) && fileName?.hasError('required')) {
+        <div class="mt-1 text-xs block text-red-600">File name is required</div>
+        }
       </div>
 
       <div>
         <label class="block text-[12.5px] font-semibold text-slate-700">Upload file</label>
-        <input type="file" name="resumeFile" accept=".pdf,.doc,.docx"
+        <input type="file" formControlName="fileUrl" (change)="onResumeSelected($event)" accept=".pdf,.doc,.docx"
           class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-[13px] text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-3 file:py-1.5 file:text-[12px] file:font-semibold file:text-[#4f46e5] hover:file:bg-indigo-100" />
+        @if ((isResumeFormSubmitted() || fileUrl?.touched) && fileUrl?.hasError('required')) {
+        <div class="mt-1 text-xs block text-red-600">Resume file is required</div>
+        }
       </div>
 
       <!-- Sticky Footer Buttons -->

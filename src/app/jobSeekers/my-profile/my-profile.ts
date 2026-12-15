@@ -4,7 +4,8 @@ import { SidebarButton } from '../../shared/sidebar-button/sidebar-button';
 import { CommonService } from '../../services/common-service';
 import { JwtService } from '../../services/jwt-service';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { CandidateProfile, CandidateProfileNew } from '../../services/ICommonInterface';
+import { CandidateEducation, CandidateExperience, CandidateJobPreference, CandidateProfile } from '../../services/ICommonInterface';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [BottomNav, SidebarButton, ReactiveFormsModule],
@@ -27,7 +28,7 @@ export class MyProfile {
   userProfile(id: string) {
     this.service.getProfileByUserId(id).subscribe({
       next: (res) => {
-        console.log(res);
+        // console.log(res);
         // this.profile = res;
         this.profile.set(res)
       },
@@ -118,18 +119,18 @@ export class MyProfile {
     }
   }
 
-getPhotoUrl(url?: string | null): string {
-  if (!url) return '';
-  if (url.startsWith('data:') || url.startsWith('blob:')) return url;
-  return url.replace(/^https?:\/\/find-job\.runasp\.net/i, '');
-}
+  getPhotoUrl(url?: string | null): string {
+    if (!url) return '';
+    if (url.startsWith('data:') || url.startsWith('blob:')) return url;
+    return url.replace(/^https?:\/\/find-job\.runasp\.net/i, '');
+  }
 
   saveProfile() {
     this.isSubmitted = true;
     if (this.ValidateProfile.invalid) {
       return;
     }
-    this.isSaving.set(true); 
+    this.isSaving.set(true);
 
     const Value = this.ValidateProfile.value;
     const id = Number(this.profile()?.candidateProfileId);
@@ -151,7 +152,7 @@ getPhotoUrl(url?: string | null): string {
 
     if (this.selectedPhotoFile) {
       formData.append('ProfilePhoto', this.selectedPhotoFile, this.selectedPhotoFile.name);
-    } 
+    }
 
     this.service.updateProfile(id, formData).subscribe({
       next: (res) => {
@@ -172,7 +173,7 @@ getPhotoUrl(url?: string | null): string {
     });
   }
 
-  
+
 
 
   // Your career preferences Form
@@ -183,6 +184,50 @@ getPhotoUrl(url?: string | null): string {
   closePreferenceSheet() {
     this.isPreferenceSheetOpen = false;
   }
+  isJobExperienceForm = signal(false);
+  JobExperienceForm = new FormGroup({
+    preferredJobRole: new FormControl('', [Validators.required]),
+    preferredLocation: new FormControl('', [Validators.required]),
+    jobType: new FormControl('', [Validators.required]),
+    expectedSalary: new FormControl('', [Validators.required]),
+    workMode: new FormControl('', [Validators.required]),
+  });
+
+  get preferredJobRole() { return this.JobExperienceForm.get('preferredJobRole') }
+  get preferredLocation() { return this.JobExperienceForm.get('preferredLocation') }
+  get jobType() { return this.JobExperienceForm.get('jobType') }
+  get expectedSalary() { return this.JobExperienceForm.get('expectedSalary') }
+  get workMode() { return this.JobExperienceForm.get('workMode') }
+
+  JobExperienceFormSubmit() {
+    this.isJobExperienceForm.set(true);
+    if (this.JobExperienceForm.invalid) {
+      return
+    }
+    const id = Number(this.profile()?.candidateProfileId);
+    const jobFormValue = this.JobExperienceForm.value;
+    const jobData: CandidateJobPreference = {
+      candidateProfileId: id,
+      preferredJobRole: jobFormValue.preferredJobRole ?? '',
+      preferredLocation: jobFormValue.preferredLocation ?? '',
+      jobType: jobFormValue.jobType ?? '',
+      expectedSalary: jobFormValue.expectedSalary ?? '',
+      workMode: jobFormValue.workMode ?? ''
+    };
+
+    this.service.jobPreferences(jobData).subscribe({
+      next: (res) => {
+        if (res) {
+          // console.log(res);
+          this.closePreferenceSheet();
+          this.JobExperienceForm.reset();
+        }
+      },
+      error: (err) => {
+        console.error("Job preferences error:", err);
+      }
+    })
+  };
 
   // Education Form
   isEducationSheetOpen = false;
@@ -192,9 +237,60 @@ getPhotoUrl(url?: string | null): string {
   closeEducationSheet() {
     this.isEducationSheetOpen = false;
   }
+  isSubmittedEducationForm = signal(false);
+  EducataionForm = new FormGroup({
+    qualification: new FormControl('', [Validators.required]),
+    course: new FormControl('', [Validators.required]),
+    institution: new FormControl('', [Validators.required]),
+    startYear: new FormControl('', [Validators.required]),
+    passingYear: new FormControl('', [Validators.required]),
+  })
+
+
+  get qualification() { return this.EducataionForm.get('qualification') }
+  get course() { return this.EducataionForm.get('course') }
+  get institution() { return this.EducataionForm.get('institution') }
+  get startYear() { return this.EducataionForm.get('startYear') }
+  get passingYear() { return this.EducataionForm.get('passingYear') }
+
+
+  EducataionFormSubmit() {
+    this.isSubmittedEducationForm.set(true)
+    if (this.EducataionForm.invalid) {
+      return;
+    }
+
+    const id = Number(this.profile()?.candidateProfileId);
+    const EducataionFormValue = this.EducataionForm.value;
+    const educationData: CandidateEducation = {
+      candidateProfileId: id,
+      qualification: EducataionFormValue.qualification ?? '',
+      course: EducataionFormValue.course ?? '',
+      institution: EducataionFormValue.institution ?? '',
+      startYear: Number(EducataionFormValue.startYear ?? ''),
+      passingYear: Number(EducataionFormValue.passingYear ?? '')
+    };
+
+    this.service.candidateEducation(educationData).subscribe({
+      next: (res) => {
+        if (res) {
+          // console.log(res);
+          this.closeEducationSheet();
+          this.EducataionForm.reset();
+          window.location.reload();
+        }
+      },
+      error: (err) => {
+        console.error("Job preferences error:", err);
+      }
+    });
+
+  }
+
 
   // Employment Form
   isEmploymentSheetOpen = false;
+  isSubmittedEmploymentForm = signal(false);
   openEmploymentSheet() {
     this.isEmploymentSheetOpen = true;
   }
@@ -202,36 +298,218 @@ getPhotoUrl(url?: string | null): string {
     this.isEmploymentSheetOpen = false;
   }
 
-  //  Key Skills
+  employmentForm = new FormGroup({
+    companyName: new FormControl('', [Validators.required]),
+    jobTitles: new FormControl('', [Validators.required]),
+    startDate: new FormControl('', [Validators.required]),
+    endDate: new FormControl('', [Validators.required]),
+    currentlyWorking: new FormControl(''),
+    description: new FormControl('', [Validators.required]),
+  });
+
+  get companyName() { return this.employmentForm.get('companyName') };
+  get jobTitles() { return this.employmentForm.get('jobTitles') };
+  get startDate() { return this.employmentForm.get('startDate') };
+  get endDate() { return this.employmentForm.get('endDate') };
+  get currentlyWorking() { return this.employmentForm.get('currentlyWorking') }
+  get description() { return this.employmentForm.get('description') }
+
+  employmentFormSubmit() {
+    this.isSubmittedEmploymentForm.set(true)
+    if (this.employmentForm.invalid) {
+      return;
+    }
+
+    const id = Number(this.profile()?.candidateProfileId);
+    const employmentFormValue = this.employmentForm.value;
+
+    const candidateEmployment: CandidateExperience = {
+      candidateProfileId: id,
+      companyName: employmentFormValue.companyName ?? '',
+      jobTitle: employmentFormValue.jobTitles ?? '',
+      startDate: employmentFormValue.startDate ?? '',
+      endDate: employmentFormValue.endDate ?? '',
+      currentlyWorking: Boolean(employmentFormValue.currentlyWorking),
+      description: employmentFormValue.description
+    };
+    this.service.candidateEmployment(candidateEmployment).subscribe({
+      next: (res) => {
+        if (res) {
+          console.log(res);
+          this.closeEmploymentSheet();
+          this.employmentForm.reset();
+          window.location.reload();
+        }
+      },
+      error: (err) => {
+        console.error("Employment Form error:", err);
+      }
+    });
+
+  };
+
+
+  //===========================Key Skills=======================================//
   isSkillsSheetOpen = false;
-  skillInput = '';
   skillsList: string[] = [];
+  isSkillsFormSubmitted = signal(false);
+
+  SkillsForm = new FormGroup({
+    skillName: new FormControl('')
+  });
+
+  get skillName() {
+    return this.SkillsForm.get('skillName');
+  }
+
   openSkillsSheet() {
     this.isSkillsSheetOpen = true;
   }
+
   closeSkillsSheet() {
     this.isSkillsSheetOpen = false;
+    this.isSkillsFormSubmitted.set(false);
+    this.SkillsForm.reset();
+    this.skillsList = [];
   }
-  addSkill() {
-    const value = this.skillInput.trim();
-    if (!value) return;
 
-    if (!this.skillsList.some((s) => s.toLowerCase() === value.toLowerCase())) {
-      this.skillsList.push(value);
+  addSkill() {
+    const rawValue = String(this.skillName?.value ?? '').trim();
+    if (!rawValue) {
+      this.skillName?.markAsTouched();
+      return;
     }
-    this.skillInput = '';
+
+    // Agar user comma separated skills likhe (e.g. "Angular, C#, SQL") toh sab add ho jayengi
+    const items = rawValue
+      .split(',')
+      .map((item) => item.trim())
+      .filter((item) => item.length > 0);
+
+    for (const item of items) {
+      const exists = this.skillsList.some((s) => s.toLowerCase() === item.toLowerCase());
+      if (!exists) {
+        this.skillsList.push(item);
+      }
+    }
+
+    this.SkillsForm.patchValue({ skillName: '' });
+    this.skillName?.markAsPristine();
+    this.skillName?.markAsUntouched();
   }
+
   removeSkill(index: number) {
     this.skillsList.splice(index, 1);
   }
 
+  SkillsFormSubmit() {
+    this.isSkillsFormSubmitted.set(true);
+
+    // Agar input mein kuch likha hai aur + Add dabana bhool gaye toh pehle add kar lo
+    const pendingInput = String(this.skillName?.value ?? '').trim();
+    if (pendingInput) {
+      this.addSkill();
+    }
+
+    // Final submit tabhi roko jab skillsList bilkul khaali ho
+    if (this.skillsList.length === 0) {
+      this.skillName?.setValidators([Validators.required]);
+      this.skillName?.updateValueAndValidity();
+      return;
+    }
+
+    this.skillName?.clearValidators();
+    this.skillName?.updateValueAndValidity();
+
+    const id = Number(this.profile()?.candidateProfileId);
+    const userId = String(this.profile()?.userId ?? this.jwtService.getUserData()?.userId ?? '');
+
+    const payload = {
+      candidateProfileId: id,
+      skills: this.skillsList
+    };
+
+    this.service.addSkills(payload).subscribe({
+      next: (res) => {
+        console.log('Skills saved:', res);
+        this.closeSkillsSheet();
+        if (userId) {
+          this.userProfile(userId); // Profile refresh taaki nayi skills turant dikhen
+        }
+      },
+      error: (err) => {
+        console.error('Error saving skills:', err);
+      }
+    });
+  }
+  //===========================Key Skills=======================================//
+
   // Resume
   isResumeSheetOpen = false;
+  isResumeFormSubmitted = signal(false);
+  selectedResumeFile: File | null = null;
   openResumeSheet() {
     this.isResumeSheetOpen = true;
   }
   closeResumeSheet() {
     this.isResumeSheetOpen = false;
   }
+
+  ResumeForm = new FormGroup({
+    fileName: new FormControl('', Validators.required),
+    fileUrl: new FormControl('', Validators.required)
+  });
+  get fileName() { return this.ResumeForm.get('fileName') };
+  get fileUrl() { return this.ResumeForm.get('fileUrl') };
+
+  onResumeSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (!input.files || input.files.length === 0) return;
+
+    const file = input.files[0];
+    this.selectedResumeFile = file;
+  }
+
+  ResumeFormSubmit() {
+    this.isResumeFormSubmitted.set(true);
+    if (this.ResumeForm.invalid) {
+      return
+    }
+
+    const id = Number(this.profile()?.candidateProfileId);
+    const ResumeFormValue = this.ResumeForm.value;
+
+
+
+    const formResumeData = new FormData();
+    formResumeData.append('CandidateProfileId', String(id || ''));
+    formResumeData.append('FileName', ResumeFormValue.fileName ?? '');
+
+    if (this.selectedResumeFile) {
+      formResumeData.append('FileUrl', this.selectedResumeFile, this.selectedResumeFile.name);
+    } else if (ResumeFormValue.fileUrl) {
+      formResumeData.append('FileUrl', ResumeFormValue.fileUrl);
+    }
+
+    // const candidateResume: CandidateResume = {
+    //   candidateProfileId: id,
+    //   fileName: ResumeFormValue.fileName ?? '',
+    //   fileUrl: ResumeFormValue.fileUrl ?? '',
+    // };
+    this.service.uploadResume(formResumeData).subscribe({
+      next: (res) => {
+        if (res) {
+          console.log(res);
+          this.closeResumeSheet();
+          this.ResumeForm.reset();
+          // window.location.reload();
+        }
+      },
+      error: (err) => {
+        console.error("Employment Form error:", err);
+      }
+    });
+
+  };
 
 }

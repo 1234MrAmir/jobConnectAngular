@@ -56,10 +56,11 @@
   <!-- Profile -->
   <div class="mx-4 rounded-2xl bg-gradient-to-br from-[#5b50ea] to-[#4338ca] p-4 text-white shadow-[0_10px_22px_rgba(79,70,229,0.30)]">
     <div class="flex items-center gap-3">
-      <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/20 text-[17px] font-bold ring-2 ring-white/40">AK</span>
+      <app-user-image/>
+      <!-- <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/20 text-[17px] font-bold ring-2 ring-white/40">AK</span> -->
       <div class="min-w-0 leading-tight">
-        <p class="truncate text-[15.5px] font-bold">Mr. Amir</p>
-        <p class="mt-0.5 truncate text-[12px] text-indigo-100">amir@gmail.com</p>
+        <p class="truncate text-[15.5px] font-bold">{{userName()}}</p>
+        <p class="mt-0.5 truncate text-[12px] text-indigo-100">{{userEmail()}}</p>
       </div>
     </div>
   </div>

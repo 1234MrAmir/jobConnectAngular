@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, isDevMode } from '@angular/core';
-import { CandidateProfile, CandidateProfileNew, Ijob, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IUserRegister, VerifyEmailOtpDto } from './ICommonInterface';
+import { CandidateEducation, CandidateExperience, CandidateJobPreference, CandidateProfile, CandidateProfileNew, CandidateResume, Ijob, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IUserRegister, VerifyEmailOtpDto } from './ICommonInterface';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -56,6 +56,36 @@ export class CommonService {
 
     //Candidate Post API
     updateProfile(id: number, payload: Partial<CandidateProfileNew | FormData>): Observable<CandidateProfile> {
-    return this.http.put<CandidateProfile>(`${this.apiUrl}/CandidateDashboard/candidate-profile/${id}`, payload);
-  }
+        return this.http.put<CandidateProfile>(`${this.apiUrl}/CandidateDashboard/candidate-profile/${id}`, payload);
+    }
+
+    // Job Career Preferences post API
+    jobPreferences(jobData: CandidateJobPreference) {
+        return this.http.post<CandidateJobPreference>(`${this.apiUrl}/CandidateDashboard/career-preferences`, jobData);
+    }
+
+    // Candidate Education Preferences post API
+    candidateEducation(educatinData: CandidateEducation) {
+        return this.http.post<CandidateEducation>(`${this.apiUrl}/CandidateDashboard/add-education`, educatinData);
+    }
+
+    //  Candidate Experience post API
+    candidateEmployment(experienceData: CandidateExperience) {
+        return this.http.post<CandidateExperience>(`${this.apiUrl}/CandidateDashboard/candidate-experience`, experienceData);
+    }
+
+    //  Resumue Upload post API
+    uploadResume(resumeData: Partial<CandidateResume | FormData>) {
+        return this.http.post<CandidateResume>(`${this.apiUrl}/CandidateDashboard/upload-resume`, resumeData);
+    }
+
+    // Add Candidate Skills post API
+    addSkills(skillsData: { candidateProfileId: number; skills: string[] }) {
+        return this.http.post(`${this.apiUrl}/CandidateDashboard/add-skills`, skillsData);
+    }
+
+    // Get Candidadte Prodile Selected Entity Data By user Id 
+    candidateProfile(userId: Number): Observable<CandidateProfile> {
+        return this.http.get<CandidateProfile>(`${this.apiUrl}/CandidateDashboard/profile/${userId}`);
+    }
 }
