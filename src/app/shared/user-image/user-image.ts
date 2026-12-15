@@ -21,7 +21,14 @@ export class UserImage {
     this.userName.set(uName);
     const userId = Number(this.jwtService.getUserData()?.userId ?? '');
     this.getUserProfile(userId);
+  };
+   getPhotoUrl(url?: string | null): string {
+    if (!url) return '';
+    if (url.startsWith('data:') || url.startsWith('blob:')) return url;
+    return url.replace(/^https?:\/\/find-job\.runasp\.net/i, '');
   }
+
+
   getUserProfile(userId: Number) {
     this.service.candidateProfile(userId).subscribe({
       next: (res) => {
