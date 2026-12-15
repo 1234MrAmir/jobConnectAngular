@@ -29,7 +29,7 @@ export class MyProfile {
     this.service.getProfileByUserId(id).subscribe({
       next: (res) => {
         // console.log(res);
-        // this.profile = res;
+        // this.profile = res;        
         this.profile.set(res)
       },
       error: (err) => {
@@ -162,7 +162,8 @@ export class MyProfile {
           this.ValidateProfile.reset();
           this.selectedPhotoFile = null;
           this.userProfile(String(userId)); // Updated profile & photo refresh karne ke liye
-          console.log(res);
+          // console.log(res);
+          window.location.reload();
         } else {
           console.log('Server Error');
         }
@@ -221,6 +222,7 @@ export class MyProfile {
           // console.log(res);
           this.closePreferenceSheet();
           this.JobExperienceForm.reset();
+          window.location.reload();
         }
       },
       error: (err) => {
@@ -502,6 +504,7 @@ export class MyProfile {
           console.log(res);
           this.closeResumeSheet();
           this.ResumeForm.reset();
+          window.location.reload();
           // window.location.reload();
         }
       },
