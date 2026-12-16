@@ -15,6 +15,7 @@ export class ResetPassword {
   isSubmittedResetPasswordForm = signal(false);
   showPassword = false;
   error = signal('');
+  isLoading = signal(false);
 
   constructor(private service: CommonService,
     private jwtService: JwtService,
@@ -62,6 +63,7 @@ export class ResetPassword {
 
 
   resetPasswordFormSubmit() {
+    
     this.isSubmittedResetPasswordForm.set(true);
     if (this.resetPasswordForm.invalid) {
       return;
@@ -74,8 +76,10 @@ export class ResetPassword {
       NewPasswordHash: data.newPassword ?? ''
     };
 
+    this.isLoading.set(true);
     this.service.resetPassword(resetPassData).subscribe({
       next: (res: any) => {
+        this.isLoading.set(false);
         if (res) {
           this.jwtService.removeToken();
           this.router.navigate(['/login'])
@@ -92,6 +96,7 @@ export class ResetPassword {
           (typeof err?.error === 'string' ? err.error : null) ??
           'Failed to reset password';
         this.error?.set(msg);
+        this.isLoading.set(false);
       }
     });
   }
