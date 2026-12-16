@@ -17,7 +17,7 @@ export class UserImage {
 
   constructor(private jwtService: JwtService, private service: CommonService) { };
   ngOnInit() {
-    const uName = this.jwtService.getUserData()?.username ?? 'GU';
+    const uName = this.jwtService.getUserData()?.username ?? '';
     this.userName.set(uName);
     const userId = Number(this.jwtService.getUserData()?.userId ?? '');
     this.getUserProfile(userId);

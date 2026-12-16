@@ -1,14 +1,15 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { BottomNav } from '../../shared/bottom-nav/bottom-nav';
 import { SidebarButton } from '../../shared/sidebar-button/sidebar-button';
 import { CommonService } from '../../services/common-service';
 import { JwtService } from '../../services/jwt-service';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CandidateEducation, CandidateExperience, CandidateJobPreference, CandidateProfile } from '../../services/ICommonInterface';
-import { Router } from '@angular/router';
+import { RouterLink } from '@angular/router';
+import { IsLoading } from '../../shared/is-loading/is-loading';
 
 @Component({
-  imports: [BottomNav, SidebarButton, ReactiveFormsModule],
+  imports: [BottomNav, SidebarButton, ReactiveFormsModule, IsLoading, RouterLink],
   selector: 'app-my-profile',
   styleUrl: './my-profile.css',
   templateUrl: './my-profile.html',
@@ -16,25 +17,45 @@ import { Router } from '@angular/router';
 export class MyProfile {
   profile = signal<CandidateProfile | undefined>(undefined);
   uName = '';
+  isLoadingProfile = signal(false);
+  isNotLoggedIn = signal(false);
+
+  hasProfile = computed(() => {
+    const p = this.profile();
+    return Boolean(p && Number(p.candidateProfileId) > 0);
+  });
+
   constructor(private service: CommonService, private jwtService: JwtService) { };
   ngOnInit() {
     let id = this.jwtService.getUserData()?.userId ?? '';
     let userName = this.jwtService.getUserData()?.username ?? '';
     this.uName = userName;
+    if (!id) {
+      this.isNotLoggedIn.set(true);
+      return;
+    }
+
+    this.isNotLoggedIn.set(false);
     this.userProfile(id);
   }
 
   // Find User Details
   userProfile(id: string) {
+    this.isLoadingProfile.set(true);
     this.service.getProfileByUserId(id).subscribe({
       next: (res) => {
+        this.isLoadingProfile.set(false);
         // console.log(res);
         // this.profile = res;        
         this.profile.set(res)
       },
-      error: (err) => {
-        console.error(err);
+     error: (err) => {
+      this.isLoadingProfile.set(false);
+      if (err?.status === 404) {
+        this.profile.set(undefined);
       }
+      console.error(err);
+    }
     });
   }
 

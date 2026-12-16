@@ -24,12 +24,22 @@
           @if (profile()?.profilePhoto) {
           <img [src]="getPhotoUrl(profile()?.profilePhoto)" [alt]="uName || 'Profile photo'"
             class="h-full w-full rounded-full object-cover" />
-          } @else {
+          } @else if(uName) {
           <span>{{ uName.charAt(0) }}</span>
+          }
+          @else {
+          <div aria-label="Default profile"
+            class="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-indigo-50 to-slate-100 text-slate-600 ring-1 ring-slate-200 shadow-inner">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21a8 8 0 0 0-16 0" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </div>
           }
         </div>
       </div>
-      <h1 class="mt-3 text-[24px] font-extrabold tracking-tight">{{uName}}</h1>
+      <h1 class="mt-3 text-[24px] font-extrabold tracking-tight">{{uName || "Guest"}}</h1>
       <p class="mt-1 text-[14.5px] font-medium text-slate-700">{{ profile()?.jobTitle || '' }}</p>
       @if(profile()?.city != null){
       <p class="mt-1 flex items-center gap-1 text-[12.5px] text-slate-500">
@@ -47,7 +57,50 @@
     </header>
 
     <!-- Career preferences -->
-    @if (profile()?.candidateJobPreferences?.[0]; as pref) {
+    @if (isNotLoggedIn()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Your career preferences</h2>
+      </div>
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-slate-200 bg-slate-50/70 px-4 py-6 text-center">
+        <p class="text-[14px] font-semibold text-slate-800">You are not logged in</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Login to view your profile and manage your career preferences.
+        </p>
+        <a routerLink="/login"
+          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          Login
+        </a>
+      </div>
+    </article>
+    } @else if (isLoadingProfile()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Your career preferences</h2>
+      </div>
+      <div class="mt-4 py-6 text-center text-[13.5px] font-medium text-slate-500">
+        <app-is-loading />
+      </div>
+    </article>
+    } @else if (!hasProfile()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Your career preferences</h2>
+      </div>
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
+        <p class="text-[14px] font-semibold text-slate-800">Profile not created yet</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Create your profile first to add your career preferences.
+        </p>
+        <button type="button"
+          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          Create profile
+        </button>
+      </div>
+    </article>
+    }@else if (profile()?.candidateJobPreferences?.[0]; as pref) {
     <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
         <h2 class="text-[17px] font-bold">Your career preferences</h2>
@@ -117,8 +170,52 @@
     }
 
     <!-- Basic details -->
-
-    @if ((profile()?.totalExperience !== null && profile()?.totalExperience !== undefined && profile()?.totalExperience
+    @if (isNotLoggedIn()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Basic details</h2>
+      </div>
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-slate-200 bg-slate-50/70 px-4 py-6 text-center">
+        <p class="text-[14px] font-semibold text-slate-800">You are not logged in</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Login to view and manage your basic details.
+        </p>
+        <a routerLink="/login"
+          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          Login
+        </a>
+      </div>
+    </article>
+    } @else if (isLoadingProfile()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Basic details</h2>
+      </div>
+      <div class="mt-4 py-6 text-center text-[13.5px] font-medium text-slate-500">
+        <app-is-loading />
+      </div>
+    </article>
+    } @else if (!hasProfile()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Basic details</h2>
+      </div>
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
+        <p class="text-[14px] font-semibold text-slate-800">Profile not created yet</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Create your profile to add your basic details.
+        </p>
+        <button type="button"
+          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          Create profile
+        </button>
+      </div>
+    </article>
+    }
+    @else if ((profile()?.totalExperience !== null && profile()?.totalExperience !== undefined &&
+    profile()?.totalExperience
     !== null) || profile()?.city || profile()?.state || profile()?.country ) {
     <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
@@ -195,7 +292,51 @@
 
     <!-- Resume -->
 
-    @if (profile()?.candidateResumes?.[0]; as resume) {
+    @if (isNotLoggedIn()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Resume</h2>
+      </div>
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-slate-200 bg-slate-50/70 px-4 py-6 text-center">
+        <p class="text-[14px] font-semibold text-slate-800">You are not logged in</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Login to upload and manage your resume.
+        </p>
+        <a routerLink="/login"
+          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          Login
+        </a>
+      </div>
+    </article>
+    } @else if (isLoadingProfile()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Resume</h2>
+      </div>
+      <div class="mt-4 py-6 text-center text-[13.5px] font-medium text-slate-500">
+        <app-is-loading />
+      </div>
+    </article>
+    } @else if (!hasProfile()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Resume</h2>
+      </div>
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
+        <p class="text-[14px] font-semibold text-slate-800">Profile not created yet</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Create your profile first to upload your resume.
+        </p>
+        <button type="button"
+          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          Create profile
+        </button>
+      </div>
+    </article>
+    }
+    @else if (profile()?.candidateResumes?.[0]; as resume) {
     <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
         <h2 class="text-[17px] font-bold">Resume</h2>
@@ -281,7 +422,51 @@
 
 
     <!-- Profile summary -->
-    @if (profile()?.summary) {
+    @if (isNotLoggedIn()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Profile summary</h2>
+      </div>
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-slate-200 bg-slate-50/70 px-4 py-6 text-center">
+        <p class="text-[14px] font-semibold text-slate-800">You are not logged in</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Login to view and manage your profile summary.
+        </p>
+        <a routerLink="/login"
+          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          Login
+        </a>
+      </div>
+    </article>
+    } @else if (isLoadingProfile()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Profile summary</h2>
+      </div>
+      <div class="mt-4 py-6 text-center text-[13.5px] font-medium text-slate-500">
+        <app-is-loading />
+      </div>
+    </article>
+    } @else if (!hasProfile()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Profile summary</h2>
+      </div>
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
+        <p class="text-[14px] font-semibold text-slate-800">Profile not created yet</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Create your profile first to add your profile summary.
+        </p>
+        <button type="button"
+          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          Create profile
+        </button>
+      </div>
+    </article>
+    }
+    @else if (profile()?.summary) {
     <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
         <h2 class="text-[17px] font-bold">Profile summary</h2>
@@ -331,7 +516,51 @@
 
     <!-- Key skills -->
 
-    @if (profile()?.skills?.length) {
+    @if (isNotLoggedIn()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Key skills</h2>
+      </div>
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-slate-200 bg-slate-50/70 px-4 py-6 text-center">
+        <p class="text-[14px] font-semibold text-slate-800">You are not logged in</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Login to view and manage your key skills.
+        </p>
+        <a routerLink="/login"
+          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          Login
+        </a>
+      </div>
+    </article>
+    } @else if (isLoadingProfile()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Key skills</h2>
+      </div>
+      <div class="mt-4 py-6 text-center text-[13.5px] font-medium text-slate-500">
+        <app-is-loading />
+      </div>
+    </article>
+    } @else if (!hasProfile()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Key skills</h2>
+      </div>
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
+        <p class="text-[14px] font-semibold text-slate-800">Profile not created yet</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Create your profile first to add your key skills.
+        </p>
+        <button type="button"
+          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          Create profile
+        </button>
+      </div>
+    </article>
+    }
+    @else if (profile()?.skills?.length) {
     <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
         <h2 class="text-[17px] font-bold">Key skills</h2>
@@ -382,7 +611,51 @@
 
     <!-- Employment -->
 
-    @if (profile()?.candidateExperiences?.length) {
+    @if (isNotLoggedIn()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Employment</h2>
+      </div>
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-slate-200 bg-slate-50/70 px-4 py-6 text-center">
+        <p class="text-[14px] font-semibold text-slate-800">You are not logged in</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Login to view and manage your employment details.
+        </p>
+        <a routerLink="/login"
+          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          Login
+        </a>
+      </div>
+    </article>
+    } @else if (isLoadingProfile()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Employment</h2>
+      </div>
+      <div class="mt-4 py-6 text-center text-[13.5px] font-medium text-slate-500">
+        <app-is-loading />
+      </div>
+    </article>
+    } @else if (!hasProfile()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Employment</h2>
+      </div>
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
+        <p class="text-[14px] font-semibold text-slate-800">Profile not created yet</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Create your profile first to add your employment details.
+        </p>
+        <button type="button"
+          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          Create profile
+        </button>
+      </div>
+    </article>
+    }
+    @else if (profile()?.candidateExperiences?.length) {
     <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
         <h2 class="text-[17px] font-bold">Employment</h2>
@@ -469,7 +742,51 @@
 
     <!-- Education -->
 
-    @if (profile()?.candidateEducations?.length) {
+    @if (isNotLoggedIn()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Education</h2>
+      </div>
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-slate-200 bg-slate-50/70 px-4 py-6 text-center">
+        <p class="text-[14px] font-semibold text-slate-800">You are not logged in</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Login to view and manage your education details.
+        </p>
+        <a routerLink="/login"
+          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          Login
+        </a>
+      </div>
+    </article>
+    } @else if (isLoadingProfile()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Education</h2>
+      </div>
+      <div class="mt-4 py-6 text-center text-[13.5px] font-medium text-slate-500">
+        <app-is-loading />
+      </div>
+    </article>
+    } @else if (!hasProfile()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Education</h2>
+      </div>
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
+        <p class="text-[14px] font-semibold text-slate-800">Profile not created yet</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Create your profile first to add your education details.
+        </p>
+        <button type="button"
+          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          Create profile
+        </button>
+      </div>
+    </article>
+    }
+    @else if (profile()?.candidateEducations?.length) {
     <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
         <h2 class="text-[17px] font-bold">Education</h2>
@@ -537,7 +854,52 @@
 
 
     <!-- Personal details -->
-    @if (profile()?.gender || profile()?.dateOfBirth || profile()?.address) {
+
+    @if (isNotLoggedIn()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Personal details</h2>
+      </div>
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-slate-200 bg-slate-50/70 px-4 py-6 text-center">
+        <p class="text-[14px] font-semibold text-slate-800">You are not logged in</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Login to view and manage your personal details.
+        </p>
+        <a routerLink="/login"
+          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          Login
+        </a>
+      </div>
+    </article>
+    } @else if (isLoadingProfile()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Personal details</h2>
+      </div>
+      <div class="mt-4 py-6 text-center text-[13.5px] font-medium text-slate-500">
+        <app-is-loading />
+      </div>
+    </article>
+    } @else if (!hasProfile()) {
+    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">Personal details</h2>
+      </div>
+      <div
+        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
+        <p class="text-[14px] font-semibold text-slate-800">Profile not created yet</p>
+        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
+          Create your profile first to add your personal details.
+        </p>
+        <button type="button"
+          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          Create profile
+        </button>
+      </div>
+    </article>
+    }
+    @else if (profile()?.gender || profile()?.dateOfBirth || profile()?.address) {
     <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
         <h2 class="text-[17px] font-bold">Personal details</h2>

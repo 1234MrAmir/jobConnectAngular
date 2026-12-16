@@ -112,13 +112,37 @@
         <circle cx="9" cy="9" r="5" />
         <path d="m12.5 12.5 7 7M16 16l2.5-2.500M18 18l2-2" />
       </svg>
-      <input type="password" formControlName="password" placeholder="Password" autocomplete="current-password"
+      <!-- <input type="password" formControlName="password" placeholder="Password" autocomplete="current-password"
+        class="w-full bg-transparent text-[14px] outline-none placeholder:text-slate-500" /> -->
+      <input type="password" [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="Password" autocomplete="current-password"
         class="w-full bg-transparent text-[14px] outline-none placeholder:text-slate-500" />
-      <svg class="shrink-0 text-slate-800" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+
+        <button type="button" (click)="showPassword = !showPassword" aria-label="Toggle password visibility"
+          class="shrink-0 text-slate-500 hover:text-slate-800">
+          @if (showPassword) {
+          <!-- Eye off -->
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.58 10.58a2 2 0 0 0 2.84 2.84" />
+            <path d="M9.88 5.09A10.94 10.94 0 0 1 12 4.9c5.5 0 9.5 4.3 10.5 7.1a11.8 11.8 0 0 1-4.29 5.57" />
+            <path d="M6.61 6.61A13.5 13.5 0 0 0 1.5 12c1 2.8 5 7.1 10.5 7.1a9.8 9.8 0 0 0 5.39-1.61" />
+            <line x1="2" y1="2" x2="22" y2="22" />
+          </svg>
+          } @else {
+          <!-- Eye -->
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M1.5 12s4-7.5 10.5-7.5S22.5 12 22.5 12s-4 7.5-10.5 7.5S1.5 12 1.5 12Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          }
+        </button>
+
+      <!-- <svg class="shrink-0 text-slate-800" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
         <circle cx="12" cy="12" r="3" />
-      </svg>
+      </svg> -->
     </label>
     @if((isSubmitted || password?.touched) && password?.hasError('required') ){
     <span class="block text-red-600">Enter Password</span>
@@ -131,20 +155,20 @@
       Login
     </button> -->
     <button type="submit" [disabled]="isLoggingIn"
-  class="mt-5 h-[52px] w-full rounded-xl bg-gradient-to-b from-[#5b50ea] to-[#4338ca] text-[16px] font-bold text-white shadow-[0_8px_18px_rgba(79,70,229,0.38)] transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70">
-  {{ isLoggingIn ? 'Please wait...' : 'Login' }}
-</button>
+      class="mt-5 h-[52px] w-full rounded-xl bg-gradient-to-b from-[#5b50ea] to-[#4338ca] text-[16px] font-bold text-white shadow-[0_8px_18px_rgba(79,70,229,0.38)] transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70">
+      {{ isLoggingIn ? 'Please wait...' : 'Login' }}
+    </button>
   </form>
 
   <!-- Divider -->
-  <div class="relative z-10 mt-6 flex items-center gap-3 text-[12.5px] text-slate-700">
+  <!-- <div class="relative z-10 mt-6 flex items-center gap-3 text-[12.5px] text-slate-700">
     <span class="h-px flex-1 bg-slate-300"></span>
     <span>or login with</span>
     <span class="h-px flex-1 bg-slate-300"></span>
-  </div>
+  </div> -->
 
   <!-- Social -->
-  <div class="relative z-10 mt-4 flex justify-center gap-4">
+  <!-- <div class="relative z-10 mt-4 flex justify-center gap-4">
     <button type="button" aria-label="Login with Google"
       class="flex h-[52px] w-[82px] items-center justify-center rounded-xl border border-indigo-50 bg-white shadow-[0_4px_14px_rgba(79,70,229,0.1)] transition active:scale-95">
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
@@ -164,9 +188,9 @@
           d="M16.37 12.630c-.020-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.73-1.36-.140-2.65.800-3.34.800-.690 0-1.75-.780-2.88-.760-1.48.020-2.85.860-3.61 2.19-1.54 2.67-.390 6.62 1.1 8.79.730 1.06 1.6 2.25 2.74 2.21 1.1-.040 1.52-.710 2.85-.710 1.33 0 1.7.710 2.87.690 1.19-.020 1.94-1.08 2.66-2.15.840-1.23 1.19-2.42 1.21-2.48-.030-.010-2.32-.890-2.29-3.540zM14.18 6.150c.600-.730 1.01-1.75.900-2.76-.870.04-1.92.580-2.54 1.31-.560.65-1.05 1.69-.920 2.68.970.08 1.96-.490 2.56-1.230z" />
       </svg>
     </button>
-  </div>
+  </div> -->
 
-  <p class="relative z-10 mt-auto pb-8 pt-6 text-center text-[13px] text-slate-700">
+  <p class="relative z-10 pb-8 pt-6 text-center text-[13px] text-slate-700">
     Don't have an account?
     <a href="/registration" class="font-bold text-[#4f46e5]">Register</a>
   </p>

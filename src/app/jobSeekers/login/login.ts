@@ -13,6 +13,7 @@ import { JwtService } from '../../services/jwt-service';
   templateUrl: './login.html',
 })
 export class Login {
+  showPassword = false;
   isSubmitted = false;
   isLoggingIn = false;
   constructor(private service: CommonService, private JwtService: JwtService, private router:Router) { }

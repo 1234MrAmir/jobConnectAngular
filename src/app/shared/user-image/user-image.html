@@ -3,8 +3,18 @@
     @if(profile()?.profilePhoto){
     <img [src]="getPhotoUrl(profile()?.profilePhoto)" class=" h-10 w-10 rounded-full object-cover">
     }
-    @else {
+    @else if(userName()) {
     {{userName().charAt(0)}}
+    }
+    @else {
+    <div aria-label="Default profile"
+        class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-indigo-50 to-slate-100 text-slate-600 ring-1 ring-slate-200 shadow-inner">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21a8 8 0 0 0-16 0" />
+            <circle cx="12" cy="7" r="4" />
+        </svg>
+    </div>
     }
     <button type="button" aria-label="Edit profile"
         class="flex h-5 w-5 absolute right-0 bottom-0 items-center justify-center rounded-full bg-white/90 text-[#4f46e5] shadow-[0_4px_12px_rgba(27,26,58,0.15)]">
