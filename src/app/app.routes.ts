@@ -7,6 +7,14 @@ import { VerifyEmailOtp } from './jobSeekers/verify-email-otp/verify-email-otp';
 import { Login } from './jobSeekers/login/login';
 import { MyProfile } from './jobSeekers/my-profile/my-profile';
 import { RegistrationSuccessfully } from './jobSeekers/registration-successfully/registration-successfully';
+import { ForgotPassword } from './jobSeekers/forgot-password/forgot-password';
+import { ResetPassword } from './jobSeekers/reset-password/reset-password';
+import { Dashboard } from './jobSeekers/dashboard/dashboard';
+import { MyResume } from './jobSeekers/my-resume/my-resume';
+import { AccountSetting } from './jobSeekers/account-setting/account-setting';
+import { MyApplications } from './jobSeekers/my-applications/my-applications';
+import { SavedJobs } from './saved-jobs/saved-jobs';
+import { ApplicationDetails } from './jobSeekers/application-details/application-details';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -16,5 +24,13 @@ export const routes: Routes = [
   { path: 'verify-email-otp', component: VerifyEmailOtp },
   { path: 'login', component: Login },
   { path: 'profile', component: MyProfile },
-  { path: 'registration-successfully', component: RegistrationSuccessfully }
+  { path: 'registration-successfully', component: RegistrationSuccessfully },
+  { path: 'forgot-password', component: ForgotPassword },
+  { path: 'reset-password', component: ResetPassword },
+  { path: 'dashboard', component: Dashboard },
+  { path: 'my-resume', component: MyResume },
+  { path: 'setting', component: AccountSetting },
+  { path: 'my-applications', component: MyApplications },
+  { path: 'saved', component: SavedJobs },
+  { path: 'application-details', component: ApplicationDetails },
 ];

@@ -2,7 +2,7 @@
   class="flex fixed w-full z-[99] items-center justify-between px-5 pt-3 shadow-[0_6px_18px_rgba(79,70,229,0.12)] bg-white py-4 rounded-bl-[25px] rounded-br-[25px]">
   <div class="flex items-center gap-1.5">
     <app-sidebar-button />
-     <app-brand-logo/>
+    <app-brand-logo />
     <!-- <div class="flex items-center gap-1.5">
 
       <svg class="logo-rocket" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -29,20 +29,17 @@
       <span class="text-[20px] font-bold tracking-tight text-brand">JobConnect</span>
     </div> -->
   </div>
-
-  @if (showBell()) {
-  <button type="button" aria-label="Notifications" class="text-brand">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-      stroke-linecap="round" stroke-linejoin="round">
-      <path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9Z" fill="currentColor" fill-opacity=".12" />
-      <path d="M10 20a2.2 2.2 0 0 0 4 0" />
-    </svg>
-  </button>
-  }
-
-  
-
-  <!-- Profile Symbol / Avatar -->
-    <app-user-image class=""/>
-
+  <div class="flex gap-4.75">
+    @if (showBell()) {
+    <button type="button" aria-label="Notifications" class="text-brand">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9Z" fill="currentColor" fill-opacity=".12" />
+        <path d="M10 20a2.2 2.2 0 0 0 4 0" />
+      </svg>
+    </button>
+    }
+    <!-- Profile Symbol / Avatar -->
+    <app-user-image class="" />
+  </div>
 </header>

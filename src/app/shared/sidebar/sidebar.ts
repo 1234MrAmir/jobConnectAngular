@@ -19,4 +19,9 @@ export class Sidebar {
     this.userName.set(uName);
     this.userEmail.set(uEmail);
   }
+
+  logOut(){
+    this.jwtService.removeToken();
+     window.location.reload();
+  }
 }

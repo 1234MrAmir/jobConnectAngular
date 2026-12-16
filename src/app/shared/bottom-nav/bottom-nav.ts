@@ -2,7 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-export type NavKey = 'home' | 'jobs' | 'saved' | 'applications' | 'login';
+export type NavKey = 'home' | 'jobs' | 'saved' | 'my-applications' | 'dashboard';
 
 interface NavItem {
   key: NavKey;
@@ -23,8 +23,8 @@ export class BottomNav {
   readonly items: NavItem[] = [
     { key: 'home', label: 'Home', route: '/' },
     { key: 'jobs', label: 'Jobs', route: '/job-list' },
-    { key: 'saved', label: 'Saved', route: null },
-    { key: 'applications', label: 'Applications', route: null },
-    { key: 'login', label: 'Login', route: '/login' }
+    { key: 'dashboard', label: 'Dashboard', route: '/dashboard' },
+    { key: 'saved', label: 'Saved', route: '/saved' },
+    { key: 'my-applications', label: 'Applications', route: '/my-applications' },
   ];
 }

@@ -1,0 +1,58 @@
+<main class="mx-auto flex min-h-screen w-full max-w-md flex-col overflow-x-hidden bg-gradient-to-b from-[#eeedff] via-[#f7f6ff] to-white px-5 font-sans text-[#1b1a3a]">
+
+  <!-- Header -->
+  <header class="flex items-center justify-between pt-6">
+    <div class="flex items-center gap-4">
+      <a routerLink="/dashboard" aria-label="Back" class="text-[#1b1a3a]">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
+      </a>
+      <h1 class="text-[18px] font-bold tracking-tight">Saved Jobs</h1>
+    </div>
+    <button type="button" aria-label="Search saved jobs" class="text-[#1b1a3a]">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+    </button>
+  </header>
+
+  <!-- Saved jobs -->
+  <ul class="mt-6 flex flex-col gap-4">
+
+    <li class="relative flex gap-3.5 rounded-[20px] bg-white p-4 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <span class="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-2xl border border-slate-100 bg-white"><svg width="52" height="52" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M13 36a9 9 0 0 1-1-17.900A12 12 0 0 1 35 15a10 10 0 0 1 1 21H13Z" fill="#3bb3f0" /><path d="M13 36a9 9 0 0 1-1-17.900A12 12 0 0 1 24 12c-6 4-8 14-6 24H13Z" fill="#5ac8fa" opacity=".6" /><path d="M17 26c0-2 1.5-3.5 3.5-3.500H23M31 26c0 2-1.5 3.5-3.5 3.500H25M21 26h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round" /></svg></span>
+      <div class="min-w-0 flex-1 pr-7 leading-tight">
+        <h2 class="truncate text-[16px] font-bold">Python Developer</h2>
+        <p class="mt-1 truncate text-[13.5px] text-slate-700">XYZ Corp</p>
+        <p class="mt-1.5 flex items-center gap-1 text-[12px] text-slate-500"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg> Noida, UP</p>
+        <p class="mt-1.5 text-[15px] font-bold">₹6L - ₹9L/yr</p>
+      </div>
+      <button type="button" aria-label="Remove from saved" class="absolute right-4 top-4"><svg width="20" height="20" viewBox="0 0 24 24" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1Z" /></svg></button>
+    </li>
+
+    <li class="relative flex gap-3.5 rounded-[20px] bg-white p-4 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <span class="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-2xl border border-slate-100 bg-white">
+        <svg width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 5c10 6 15 14 11 24-2 5-6 8-11 14-5-6-9-9-11-14C9 19 14 11 24 5Z" fill="#22a06b" />
+          <path d="M24 13c5 4 6 10 0 17-6-7-5-13 0-17Z" fill="#fff" />
+        </svg>
+      </span>
+      <div class="min-w-0 flex-1 pr-7 leading-tight">
+        <h2 class="truncate text-[16px] font-bold">Frontend Developer</h2>
+        <p class="mt-1 truncate text-[13.5px] text-slate-700">Inventive Infosoft</p>
+        <p class="mt-1.5 flex items-center gap-1 text-[12px] text-slate-500"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg> Bareilly, UP</p>
+        <p class="mt-1.5 text-[15px] font-bold">₹4L - ₹6L/yr</p>
+      </div>
+      <button type="button" aria-label="Remove from saved" class="absolute right-4 top-4"><svg width="20" height="20" viewBox="0 0 24 24" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1Z" /></svg></button>
+    </li>
+
+    <li class="relative flex gap-3.5 rounded-[20px] bg-white p-4 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
+      <span class="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-2xl border border-slate-100 bg-white"><svg width="52" height="52" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M13 36a9 9 0 0 1-1-17.900A12 12 0 0 1 35 15a10 10 0 0 1 1 21H13Z" fill="#3bb3f0" /><path d="M13 36a9 9 0 0 1-1-17.900A12 12 0 0 1 24 12c-6 4-8 14-6 24H13Z" fill="#5ac8fa" opacity=".6" /><path d="M17 26c0-2 1.5-3.5 3.5-3.500H23M31 26c0 2-1.5 3.5-3.5 3.500H25M21 26h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round" /></svg></span>
+      <div class="min-w-0 flex-1 pr-7 leading-tight">
+        <h2 class="truncate text-[16px] font-bold">Full Stack Developer</h2>
+        <p class="mt-1 truncate text-[13.5px] text-slate-700">Tech World</p>
+        <p class="mt-1.5 flex items-center gap-1 text-[12px] text-slate-500"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg> Delhi, UP</p>
+        <p class="mt-1.5 text-[15px] font-bold">₹7L - ₹10L/yr</p>
+      </div>
+      <button type="button" aria-label="Remove from saved" class="absolute right-4 top-4"><svg width="20" height="20" viewBox="0 0 24 24" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1Z" /></svg></button>
+    </li>
+  </ul>
+</main>
+<app-bottom-nav active="saved" />
