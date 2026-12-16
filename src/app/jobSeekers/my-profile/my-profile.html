@@ -83,24 +83,7 @@
         <app-is-loading />
       </div>
     </article>
-    } @else if (!hasProfile()) {
-    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
-      <div class="flex items-center justify-between">
-        <h2 class="text-[17px] font-bold">Your career preferences</h2>
-      </div>
-      <div
-        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
-        <p class="text-[14px] font-semibold text-slate-800">Profile not created yet</p>
-        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
-          Create your profile first to add your career preferences.
-        </p>
-        <button type="button"
-          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
-          Create profile
-        </button>
-      </div>
-    </article>
-    }@else if (profile()?.candidateJobPreferences?.[0]; as pref) {
+    } @else if (profile()?.candidateJobPreferences?.[0]; as pref) {
     <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
         <h2 class="text-[17px] font-bold">Your career preferences</h2>
@@ -196,24 +179,7 @@
         <app-is-loading />
       </div>
     </article>
-    } @else if (!hasProfile()) {
-    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
-      <div class="flex items-center justify-between">
-        <h2 class="text-[17px] font-bold">Basic details</h2>
-      </div>
-      <div
-        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
-        <p class="text-[14px] font-semibold text-slate-800">Profile not created yet</p>
-        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
-          Create your profile to add your basic details.
-        </p>
-        <button type="button"
-          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
-          Create profile
-        </button>
-      </div>
-    </article>
-    }
+    } 
     @else if ((profile()?.totalExperience !== null && profile()?.totalExperience !== undefined &&
     profile()?.totalExperience
     !== null) || profile()?.city || profile()?.state || profile()?.country ) {
@@ -318,24 +284,7 @@
         <app-is-loading />
       </div>
     </article>
-    } @else if (!hasProfile()) {
-    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
-      <div class="flex items-center justify-between">
-        <h2 class="text-[17px] font-bold">Resume</h2>
-      </div>
-      <div
-        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
-        <p class="text-[14px] font-semibold text-slate-800">Profile not created yet</p>
-        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
-          Create your profile first to upload your resume.
-        </p>
-        <button type="button"
-          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
-          Create profile
-        </button>
-      </div>
-    </article>
-    }
+    } 
     @else if (profile()?.candidateResumes?.[0]; as resume) {
     <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
@@ -448,24 +397,7 @@
         <app-is-loading />
       </div>
     </article>
-    } @else if (!hasProfile()) {
-    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
-      <div class="flex items-center justify-between">
-        <h2 class="text-[17px] font-bold">Profile summary</h2>
-      </div>
-      <div
-        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
-        <p class="text-[14px] font-semibold text-slate-800">Profile not created yet</p>
-        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
-          Create your profile first to add your profile summary.
-        </p>
-        <button type="button"
-          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
-          Create profile
-        </button>
-      </div>
-    </article>
-    }
+    } 
     @else if (profile()?.summary) {
     <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
@@ -542,24 +474,7 @@
         <app-is-loading />
       </div>
     </article>
-    } @else if (!hasProfile()) {
-    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
-      <div class="flex items-center justify-between">
-        <h2 class="text-[17px] font-bold">Key skills</h2>
-      </div>
-      <div
-        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
-        <p class="text-[14px] font-semibold text-slate-800">Profile not created yet</p>
-        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
-          Create your profile first to add your key skills.
-        </p>
-        <button type="button"
-          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
-          Create profile
-        </button>
-      </div>
-    </article>
-    }
+    } 
     @else if (profile()?.skills?.length) {
     <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
@@ -637,24 +552,7 @@
         <app-is-loading />
       </div>
     </article>
-    } @else if (!hasProfile()) {
-    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
-      <div class="flex items-center justify-between">
-        <h2 class="text-[17px] font-bold">Employment</h2>
-      </div>
-      <div
-        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
-        <p class="text-[14px] font-semibold text-slate-800">Profile not created yet</p>
-        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
-          Create your profile first to add your employment details.
-        </p>
-        <button type="button"
-          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
-          Create profile
-        </button>
-      </div>
-    </article>
-    }
+    } 
     @else if (profile()?.candidateExperiences?.length) {
     <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
@@ -768,24 +666,7 @@
         <app-is-loading />
       </div>
     </article>
-    } @else if (!hasProfile()) {
-    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
-      <div class="flex items-center justify-between">
-        <h2 class="text-[17px] font-bold">Education</h2>
-      </div>
-      <div
-        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
-        <p class="text-[14px] font-semibold text-slate-800">Profile not created yet</p>
-        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
-          Create your profile first to add your education details.
-        </p>
-        <button type="button"
-          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
-          Create profile
-        </button>
-      </div>
-    </article>
-    }
+    } 
     @else if (profile()?.candidateEducations?.length) {
     <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">
@@ -881,24 +762,7 @@
         <app-is-loading />
       </div>
     </article>
-    } @else if (!hasProfile()) {
-    <article class="mt-5 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
-      <div class="flex items-center justify-between">
-        <h2 class="text-[17px] font-bold">Personal details</h2>
-      </div>
-      <div
-        class="mt-4 flex flex-col items-center justify-center rounded-[16px] border border-dashed border-indigo-100 bg-indigo-50/40 px-4 py-6 text-center">
-        <p class="text-[14px] font-semibold text-slate-800">Profile not created yet</p>
-        <p class="mt-1 max-w-[260px] text-[12px] text-slate-500">
-          Create your profile first to add your personal details.
-        </p>
-        <button type="button"
-          class="mt-4 inline-flex items-center rounded-full bg-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
-          Create profile
-        </button>
-      </div>
-    </article>
-    }
+    } 
     @else if (profile()?.gender || profile()?.dateOfBirth || profile()?.address) {
     <article class="mt-4 rounded-[20px] bg-white p-5 shadow-[0_6px_20px_rgba(79,70,229,0.1)]">
       <div class="flex items-center justify-between">

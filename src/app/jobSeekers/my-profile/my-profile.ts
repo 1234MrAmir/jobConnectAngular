@@ -20,16 +20,14 @@ export class MyProfile {
   isLoadingProfile = signal(false);
   isNotLoggedIn = signal(false);
 
-  hasProfile = computed(() => {
-    const p = this.profile();
-    return Boolean(p && Number(p.candidateProfileId) > 0);
-  });
+
 
   constructor(private service: CommonService, private jwtService: JwtService) { };
   ngOnInit() {
     let id = this.jwtService.getUserData()?.userId ?? '';
     let userName = this.jwtService.getUserData()?.username ?? '';
     this.uName = userName;
+
     if (!id) {
       this.isNotLoggedIn.set(true);
       return;
@@ -39,6 +37,7 @@ export class MyProfile {
     this.userProfile(id);
   }
 
+ 
   // Find User Details
   userProfile(id: string) {
     this.isLoadingProfile.set(true);
@@ -49,13 +48,11 @@ export class MyProfile {
         // this.profile = res;        
         this.profile.set(res)
       },
-     error: (err) => {
-      this.isLoadingProfile.set(false);
-      if (err?.status === 404) {
+      error: (err) => {
+        this.isLoadingProfile.set(false);
         this.profile.set(undefined);
+        console.error(err);
       }
-      console.error(err);
-    }
     });
   }
 
