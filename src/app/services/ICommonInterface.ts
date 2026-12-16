@@ -186,3 +186,8 @@ export interface CandidateProfileNew {
   totalExperience?: number | null;
 }
 
+export interface IresetPass{
+  UserId? : Number | null | string ;
+  PasswordHash? : String | null;
+  NewPasswordHash? : String | null;
+}

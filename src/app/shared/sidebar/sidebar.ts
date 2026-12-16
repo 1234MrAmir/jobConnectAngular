@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { JwtService } from '../../services/jwt-service';
 import { UserImage } from '../user-image/user-image';
 
@@ -21,7 +21,7 @@ export class Sidebar {
   }
 
   logOut(){
-    this.jwtService.removeToken();
-     window.location.reload();
+    this.jwtService.removeToken();   
+    window.location.reload();
   }
 }

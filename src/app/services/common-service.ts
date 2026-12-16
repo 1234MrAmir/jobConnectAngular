@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, isDevMode } from '@angular/core';
-import { CandidateEducation, CandidateExperience, CandidateJobPreference, CandidateProfile, CandidateProfileNew, CandidateResume, Ijob, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IUserRegister, VerifyEmailOtpDto } from './ICommonInterface';
+import { CandidateEducation, CandidateExperience, CandidateJobPreference, CandidateProfile, CandidateProfileNew, CandidateResume, Ijob, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IresetPass, IUserRegister, VerifyEmailOtpDto } from './ICommonInterface';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -87,5 +87,10 @@ export class CommonService {
     // Get Candidadte Prodile Selected Entity Data By user Id 
     candidateProfile(userId: Number): Observable<CandidateProfile> {
         return this.http.get<CandidateProfile>(`${this.apiUrl}/CandidateDashboard/profile/${userId}`);
+    }
+
+    // Reset Passeword Pathc API
+    resetPassword(userReset: IresetPass) {
+        return this.http.patch<IresetPass>(`${this.apiUrl}/Auth/reset-password`, userReset);
     }
 }
