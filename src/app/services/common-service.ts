@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, isDevMode } from '@angular/core';
-import { CandidateEducation, CandidateExperience, CandidateJobPreference, CandidateProfile, CandidateProfileNew, CandidateResume, Ijob, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IresetPass, IUserRegister, VerifyEmailOtpDto } from './ICommonInterface';
+import { CandidateEducation, CandidateExperience, CandidateJobPreference, CandidateProfile, CandidateProfileNew, CandidateResume, Ijob, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IresetPass, IUserRegister, newAddPassword, VerifyEmailOtpDto } from './ICommonInterface';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -93,4 +93,24 @@ export class CommonService {
     resetPassword(userReset: IresetPass) {
         return this.http.patch<IresetPass>(`${this.apiUrl}/Auth/reset-password`, userReset);
     }
+
+    // Forgot Password API of 3 part 
+
+    // Forgot Password Post API - part => 1 
+    forgotPass(email: string) {
+        return this.http.post<any>(`${this.apiUrl}/Auth/forgot-password-otp-sent`, null, {
+            params: { email }
+        });
+    }
+
+    // Forgot Password OTP Verification API - part => 2
+    forgotPasswordOTPVerification(payload: VerifyEmailOtpDto) {
+        return this.http.post<VerifyEmailOtpDto>(`${this.apiUrl}/Auth/forgot-password-otp-verification`, payload);
+    }
+
+    // Forgot Password Update Verification API - part => 3
+    newForgotPasswordAdd(payload: newAddPassword) {
+        return this.http.patch<newAddPassword>(`${this.apiUrl}/Auth/forgot-password-add`, payload)
+    }
+
 }

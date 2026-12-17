@@ -191,3 +191,8 @@ export interface IresetPass{
   PasswordHash? : String | null;
   NewPasswordHash? : String | null;
 }
+
+export interface newAddPassword{
+ email?: string | null;
+  PasswordHash? : String | null;
+}
