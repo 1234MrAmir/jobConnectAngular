@@ -79,6 +79,11 @@ export class CommonService {
         return this.http.post<CandidateResume>(`${this.apiUrl}/CandidateDashboard/upload-resume`, resumeData);
     }
 
+    //Resume Update Patch API
+    updateResume(id: Number, resumeData: Partial<CandidateResume | FormData>) {
+        return this.http.patch<CandidateResume>(`${this.apiUrl}/CandidateDashboard/resume-update/${id}`, resumeData);
+    }
+
     // Add Candidate Skills post API
     addSkills(skillsData: { candidateProfileId: number; skills: string[] }) {
         return this.http.post(`${this.apiUrl}/CandidateDashboard/add-skills`, skillsData);
