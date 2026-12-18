@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, isDevMode } from '@angular/core';
-import { CandidateEducation, CandidateExperience, CandidateJobPreference, CandidateProfile, CandidateProfileNew, CandidateResume, Ijob, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IresetPass, ISavedJobGet, ISavedJobPost, IUserRegister, newAddPassword, VerifyEmailOtpDto } from './ICommonInterface';
+import { CandidateEducation, CandidateExperience, CandidateJobPreference, CandidateProfile, CandidateProfileNew, CandidateResume, IGetApplicationHistoryDto, IGetJobApplicationDto, Ijob, IJobApplicationDto, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IresetPass, ISavedJobGet, ISavedJobPost, IUserRegister, newAddPassword, VerifyEmailOtpDto } from './ICommonInterface';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -130,6 +130,21 @@ export class CommonService {
 
     // Saved Jobs Delete API
     deleteSavedJobs(jobId: number) {
-    return this.http.delete<{ message: string }>(`${this.apiUrl}/SavedJobs/delete-saved-job/${jobId}`);
+        return this.http.delete<{ message: string }>(`${this.apiUrl}/SavedJobs/delete-saved-job/${jobId}`);
+    }
+
+    // Apply Job Applications Post API
+    jobApplications(jobApplicationaPayload: IJobApplicationDto): Observable<IJobApplicationDto> {
+        return this.http.post<IJobApplicationDto>(`${this.apiUrl}/JobApplications/applications`, jobApplicationaPayload);
+    }
+
+    // Job Applications Get API
+    getJobApplications(): Observable<IGetJobApplicationDto[]> {
+        return this.http.get<IGetJobApplicationDto[]>(`${this.apiUrl}/JobApplications/get-applications`);
+    }
+
+    // Application History Status Get API
+    getApplicationHistory(jobId: Number): Observable<IGetApplicationHistoryDto[]> {
+        return this.http.get<IGetApplicationHistoryDto[]>(`${this.apiUrl}/JobApplications/get-applications-history/${jobId}`);
     }
 }

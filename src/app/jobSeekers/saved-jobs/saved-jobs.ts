@@ -4,7 +4,7 @@ import { ISavedJobGet } from '../../services/ICommonInterface';
 import { CommonService } from '../../services/common-service';
 import { BrandHeader } from '../../shared/brand-header/brand-header';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   imports: [BottomNav, BrandHeader, MatProgressSpinnerModule, RouterLink],
@@ -16,7 +16,7 @@ export class SavedJobs {
   //===================== Fetch All Saved Jobs ============================//
   loading = signal(true);
   saveJobs: WritableSignal<ISavedJobGet[]> = signal<ISavedJobGet[]>([]);
-  constructor(private service: CommonService) { }
+  constructor(private service: CommonService, private router:Router) { }
 
   ngOnInit() {
     this.savedJobsGet();
@@ -54,5 +54,11 @@ export class SavedJobs {
          this.toast.set(err?.error?.message ?? 'Something went wrong');
       }
     })
+  }
+
+  // Get Details By Id
+  // Nabigate the another page by the id
+  FindJobDetails(id: number) {
+    this.router.navigate([`job-details/${id}`])
   }
 }

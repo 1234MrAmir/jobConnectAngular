@@ -34,7 +34,7 @@ export const routes: Routes = [
   { path: 'setting', component: AccountSetting },
   { path: 'my-applications', component: MyApplications },
   { path: 'saved', component: SavedJobs },
-  { path: 'application-details', component: ApplicationDetails },
+  { path: 'application-details/:jobId', component: ApplicationDetails },
   { path: 'forgot-password-otp-verification', component: ForgotPasswordOtpVerification },
   { path: 'new-forgot-password-add', component: NewForgotPasswordAdd },
 ];

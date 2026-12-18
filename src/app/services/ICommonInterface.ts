@@ -220,3 +220,51 @@ export interface ISavedJobGet {
   officeAddress: string;
   companyLogo: string | null;
 }
+
+export interface IJobApplicationDto {
+  jobId: number;
+  candidateProfileId: number;
+  resumeId?: number | null;
+  coverLetter?: string | null;
+  UserId? : Number | null ;
+  message? : string | null
+}
+
+export interface IGetJobApplicationDto {
+  applicationId: number;
+  jobId: number;
+  candidateProfileId: number;
+  resumeId: number | null;
+  coverLetter: string | null;
+  status: string;
+  appliedAt: string;
+  companyId: number;
+  categoryId: number;
+  jobTitle: string;
+  location: string;
+  jobType: string;
+  companyName: string;
+  companyLogo: string | null;
+  fileUrl: string | null;
+}
+
+//=========== Application History Data Fetching ==============================//
+export interface IApplicationStatusHistoryItem {
+  historyId: number;
+  oldStatus: string;
+  newStatus: string;
+  changedByUserId: number;
+  changedAt: string;
+}
+
+export interface IGetApplicationHistoryDto {
+  applicationId: number;
+  jobId: number;
+  status: string;
+  appliedAt: string;
+  jobTitle: string;
+  companyName: string;
+  companyLogo: string | null;
+  histories: IApplicationStatusHistoryItem[];
+}
+//=========== Application History Data Fetching ==============================//

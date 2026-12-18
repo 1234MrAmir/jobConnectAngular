@@ -15,9 +15,6 @@
   <!-- ============ Hero ============ -->
   <header
     class="relative h-[250px] shrink-0 overflow-hidden bg-gradient-to-br from-[#c9c6f2] via-[#e4e2fb] to-[#a9a4e8]">
-    <!-- <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsLhEaxlijWOFOcZFOEqPfRf18WnQ9GuiRdnLj09MLVQ&s=10"
-      alt="Laptop on a desk showing code" class="h-full w-full object-cover" /> -->
-
     <img
       [src]="jobObj()?.companyLogo || 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsLhEaxlijWOFOcZFOEqPfRf18WnQ9GuiRdnLj09MLVQ&s=10'"
       [alt]="jobObj()?.jobTitle" class="h-full w-full object-cover" />
@@ -26,27 +23,6 @@
     <!-- soft fade into the card -->
     <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white/30 to-transparent">
     </div>
-
-    <!-- status bar -->
-    <!-- <div class="absolute inset-x-0 top-0 flex h-11 items-center justify-between px-7 pt-2 text-[#111]">
-      <span class="text-[15px] font-semibold tracking-tight">9:41</span>
-      <div class="flex items-center gap-1.5">
-        <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true">
-          <rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" />
-          <rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" />
-        </svg>
-        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true">
-          <path d="M8 2.4c2.3 0 4.4.9 6 2.4l1-1.1A10.1 10.1 0 0 0 8 .9 10.1 10.1 0 0 0 1 3.7l1 1.1a8.6 8.6 0 0 1 6-2.4Z" />
-          <path d="M8 6c1.3 0 2.5.5 3.4 1.3l1-1.1A7 7 0 0 0 8 4.5a7 7 0 0 0-4.4 1.7l1 1.1C5.5 6.5 6.7 6 8 6Z" />
-          <circle cx="8" cy="10" r="1.6" />
-        </svg>
-        <svg width="26" height="12" viewBox="0 0 26 12" fill="none" aria-hidden="true">
-          <rect x=".5" y=".5" width="22" height="11" rx="3.2" stroke="currentColor" opacity=".4" />
-          <rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor" />
-          <rect x="24" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".45" />
-        </svg>
-      </div>
-    </div> -->
 
     <!-- back -->
     <a routerLink="/" aria-label="Back to jobs"
@@ -285,11 +261,118 @@
 
     <!-- Apply -->
     <div class="mt-auto pt-8">
-      <button type="button"
+      <button type="button" (click)="openCoverLetterSheet()"
         class="h-[54px] w-full rounded-2xl bg-gradient-to-b from-[#5b50ea] to-[#4338ca] text-[16px] font-bold text-white shadow-[0_10px_22px_rgba(79,70,229,0.40)] transition active:scale-[0.98]">
         Apply Now
       </button>
     </div>
   </article>
 </main>
+}
+
+<!-- CoverLetter Form -->
+@if (isCoverLetterSheetOpen) {
+<!-- Backdrop -->
+<div (click)="closeCoverLetterSheet()"
+  class="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 backdrop-blur-[2px] sm:items-center">
+
+  <!-- Bottom Sheet Container -->
+  <div (click)="$event.stopPropagation()"
+    class="flex max-h-[88vh] w-full max-w-lg flex-col rounded-t-[28px] bg-white shadow-[0_-10px_40px_rgba(27,26,58,0.2)] sm:rounded-[24px]">
+
+    <!-- Drag Handle + Header -->
+    <div
+      class="sticky top-0 z-10 rounded-t-[28px] bg-white px-5 pt-3 pb-4 border-b border-slate-100 sm:rounded-t-[24px]">
+      <div class="mx-auto mb-3 h-1.5 w-11 rounded-full bg-slate-200 sm:hidden"></div>
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-[18px] font-bold text-slate-900">Cover Letter Details</h2>
+          <p class="text-[12px] text-slate-500">Enter Cover Letter Details</p>
+        </div>
+        <button type="button" (click)="closeCoverLetterSheet()" aria-label="Close"
+          class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition hover:bg-slate-200">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Scrollable Form Body -->
+    <form [formGroup]="CoverLetterForm" (ngSubmit)="CoverLetterFormSubmit()" class="flex-1 space-y-4 overflow-y-auto px-5 py-4">
+
+      <div>
+        <label class="block text-[12.5px] font-semibold text-slate-700">Enter Details</label>
+        <input type="text" formControlName="coverName" placeholder="e.g. Amir_CoverLetter.pdf"
+          class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-[14px] text-slate-900 outline-none transition focus:border-[#4f46e5] focus:bg-white" />
+        @if ((isCoverLetterFormSubmitted() || coverName?.touched) && coverName?.hasError('required')) {
+        <div class="mt-1 text-xs block text-red-600">Cover details is required</div>
+        }
+      </div>
+
+      <!-- <div>
+        <label class="block text-[12.5px] font-semibold text-slate-700">Upload file</label>
+        <input type="file" formControlName="fileUrl" (change)="onCoverLetterSelected($event)" accept=".pdf,.doc,.docx"
+          class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-[13px] text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-3 file:py-1.5 file:text-[12px] file:font-semibold file:text-[#4f46e5] hover:file:bg-indigo-100" />
+        @if ((isCoverLetterFormSubmitted() || fileUrl?.touched) && fileUrl?.hasError('required')) {
+        <div class="mt-1 text-xs block text-red-600">CoverLetter file is required</div>
+        }
+      </div> -->
+
+      <!-- Sticky Footer Buttons -->
+      <div class="sticky bottom-0 flex items-center justify-end gap-3 border-t border-slate-100 bg-white pt-3 pb-1">
+        <button type="button" (click)="closeCoverLetterSheet()"
+          class="rounded-full border border-slate-200 px-4 py-2 text-[13.5px] font-semibold text-slate-700 transition hover:bg-slate-50">
+          Cancel
+        </button>
+        <button type="submit"
+          class="rounded-full bg-[#4f46e5] px-5 py-2 text-[13.5px] font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+          Save changes
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+}
+
+@if (toast(); as msg) {
+<div (click)="toast.set(null)" class="fixed inset-0 bg-slate-950/50 backdrop-blur-[2px]" style="z-index: 9998;">
+</div>
+
+<div role="status" style="position: fixed;
+    right: 0;
+    width: 100%;
+    top: 71px;
+    z-index: 9999;"
+  class="flex max-w-sm items-center gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] font-medium text-red-700">
+  <span
+    class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-red-100 text-xs font-bold text-red-600">
+    !
+  </span>
+  <span class="flex-1 leading-snug">{{ msg }}</span>
+  <button type="button" (click)="toast.set(null)" aria-label="Close notification"
+    class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-red-500 hover:bg-red-100 hover:text-red-700">
+    ✕
+  </button>
+</div>
+}
+
+@if (serverResponseToast(); as msg) {
+<div (click)="toast.set(null)" class="fixed inset-0 bg-slate-950/50 backdrop-blur-[2px]" style="z-index: 9998;">
+</div>
+
+<div role="status" style="position: fixed;
+    right: 0;
+    width: 100%;
+    top: 71px;
+    z-index: 9999;"
+  class="flex max-w-sm items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-[13px] font-medium text-emerald-700">
+  <span
+    class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-600">
+    !
+  </span>
+  <span class="flex-1 leading-snug">{{ msg }}</span>
+  <button type="button" (click)="serverResponseToast.set(null)" aria-label="Close notification"
+    class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-emerald-500 hover:bg-emerald-100 hover:text-emerald-700">
+    ✕
+  </button>
+</div>
 }
