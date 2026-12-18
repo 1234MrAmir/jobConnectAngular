@@ -196,3 +196,27 @@ export interface newAddPassword{
  email?: string | null;
   PasswordHash? : String | null;
 }
+
+export interface ISavedJobPost{
+  candidateProfileId: Number;
+  jobId: Number;
+  message?: string;
+}
+
+export interface ISavedJobGet {
+  savedJobId: number;
+  jobId: number;
+  candidateProfileId: number;
+  savedAt: string;
+  jobTitle: string;
+  jobType: string;
+  description: string;
+  location: string;
+  minSalary: number;
+  maxSalary: number;
+  city: string;
+  state: string;
+  country: string;
+  officeAddress: string;
+  companyLogo: string | null;
+}

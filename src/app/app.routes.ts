@@ -13,7 +13,7 @@ import { Dashboard } from './jobSeekers/dashboard/dashboard';
 import { MyResume } from './jobSeekers/my-resume/my-resume';
 import { AccountSetting } from './jobSeekers/account-setting/account-setting';
 import { MyApplications } from './jobSeekers/my-applications/my-applications';
-import { SavedJobs } from './saved-jobs/saved-jobs';
+import { SavedJobs } from './jobSeekers/saved-jobs/saved-jobs';
 import { ApplicationDetails } from './jobSeekers/application-details/application-details';
 import { ForgotPasswordOtpVerification } from './jobSeekers/forgot-password-otp-verification/forgot-password-otp-verification';
 import { NewForgotPasswordAdd } from './jobSeekers/new-forgot-password-add/new-forgot-password-add';

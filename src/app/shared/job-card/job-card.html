@@ -1,25 +1,23 @@
-
-
 @if (getJob() === undefined || getJob() === null) {
-  <p class="flex flex-col items-center justify-center mt-4"> <mat-spinner class="!h-[36px] !w-[36px]"></mat-spinner>  <span class="mt-2 text-[16px] font-bold">Loading...</span></p>
+<p class="flex flex-col items-center justify-center mt-4"> <mat-spinner class="!h-[36px] !w-[36px]"></mat-spinner> <span
+    class="mt-2 text-[16px] font-bold">Loading...</span></p>
 }
 @else {
 @for(jobs of getJob(); track jobs.jobId)
 {
 <article class="relative mb-2 flex gap-3.5 rounded-[20px] bg-white p-4 shadow-[0_6px_20px_rgba(79,70,229,0.10)]">
-  <img
-  [src]="jobs.companyLogo || '/images/common-image.jpeg'"
-  [alt]="jobs.companyName"
-  class="h-[52px] w-[52px] rounded-xl object-cover"
-/>
+  <img [src]="jobs.companyLogo || '/images/common-image.jpeg'" [alt]="jobs.companyName"
+    class="h-[52px] w-[52px] rounded-xl object-cover" />
 
   <div class="min-w-0 flex-1 pr-6">
     <h3 class="truncate text-[15.5px] font-bold leading-tight text-ink">{{ jobs.jobTitle }}</h3>
     <p class="mt-0.5 truncate text-[12.5px] text-slate-500">{{ jobs.companyName }}</p>
 
     <div class="mt-1.5 flex items-center gap-1 text-[11.5px] text-slate-500">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" />
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
+        <circle cx="12" cy="9.5" r="2.5" />
       </svg>
       <span>{{ jobs.location }}</span>
       <span class="mx-0.5">•</span>
@@ -27,23 +25,69 @@
     </div>
 
     <div class="flex justify-between items-center">
-    <p class="mt-1.5 text-[14px] font-bold text-ink">Rs.{{jobs.minSalary}} - Rs.{{ jobs.maxSalary }}/yr</p>
-    <button (click)="FindJobDetails(jobs.jobId)" class="rounded-lg bg-gradient-to-br from-[#5b50ea] to-[#4338ca] px-4 py-1.5 text-[12.5px] font-semibold text-white shadow-[0_4px_10px_rgba(79,70,229,0.35)] active:scale-95">View</button>
+      <p class="mt-1.5 text-[14px] font-bold text-ink">Rs.{{jobs.minSalary}} - Rs.{{ jobs.maxSalary }}/yr</p>
+      <button (click)="FindJobDetails(jobs.jobId)"
+        class="rounded-lg bg-gradient-to-br from-[#5b50ea] to-[#4338ca] px-4 py-1.5 text-[12.5px] font-semibold text-white shadow-[0_4px_10px_rgba(79,70,229,0.35)] active:scale-95">View</button>
     </div>
   </div>
 
-  <button
-    type="button"
-    class="absolute right-4 top-4 text-slate-800"
-    [attr.aria-label]="saved() ? 'Remove bookmark' : 'Bookmark job'"
-    (click)="toggleSave.emit(jobs.jobId)"
+  <!-- <button
+  type="button"
+  class="absolute right-4 top-4 text-slate-800"
+  [attr.aria-label]="isSaved(jobs.jobId) ? 'Remove bookmark' : 'Bookmark job'"
+  (click)="jobSave(jobs.jobId)"
+>
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    [attr.fill]="isSaved(jobs.jobId) ? '#4f46e5' : 'none'"
+    [attr.stroke]="isSaved(jobs.jobId) ? '#4f46e5' : 'currentColor'"
+    stroke-width="1.8"
+    stroke-linejoin="round"
   >
-    <svg width="20" height="20" viewBox="0 0 24 24" [attr.fill]="saved() ? '#4f46e5' : 'none'" [attr.stroke]="saved() ? '#4f46e5' : 'currentColor'" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1Z" />
+  </svg>
+</button> -->
+  <button type="button" class="absolute right-4 top-4 text-slate-800"
+    [attr.aria-label]="isSaved(jobs.jobId) ? 'Saved job' : 'Bookmark job'" (click)="jobSave(jobs.jobId)">
+    <svg width="20" height="20" viewBox="0 0 24 24" [attr.fill]="isSaved(jobs.jobId) ? '#4f46e5' : 'none'"
+      [attr.stroke]="isSaved(jobs.jobId) ? '#4f46e5' : 'currentColor'" stroke-width="1.8" stroke-linejoin="round">
       <path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1Z" />
     </svg>
   </button>
 </article>
+
 }@empty {
-    <p class="text-center mt-5 text-[16px] font-bold text-red-600">Jobs not avialbale..!</p>
+<p class="text-center mt-5 text-[16px] font-bold text-red-600">Jobs not avialbale..!</p>
 }
+}
+
+@if (toast(); as msg) {
+  <div
+    (click)="toast.set(null)"
+    class="fixed inset-0 bg-slate-950/50 backdrop-blur-[2px]"
+    style="z-index: 9998;">
+  </div>
+
+  <div
+    role="status"
+    style="position: fixed;
+    right: 0;
+    width: 65%;
+    top: 71px;
+    z-index: 9999;"
+    class="flex max-w-sm items-center gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] font-medium text-red-700">
+    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-red-100 text-xs font-bold text-red-600">
+      !
+    </span>
+    <span class="flex-1 leading-snug">{{ msg }}</span>
+    <button
+      type="button"
+      (click)="toast.set(null)"
+      aria-label="Close notification"
+      class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-red-500 hover:bg-red-100 hover:text-red-700">
+      ✕
+    </button>
+  </div>
 }

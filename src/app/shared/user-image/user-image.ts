@@ -20,6 +20,10 @@ export class UserImage {
     const uName = this.jwtService.getUserData()?.username ?? '';
     this.userName.set(uName);
     const userId = Number(this.jwtService.getUserData()?.userId ?? '');
+    if (!userId) {     
+      console.log('User not logged in From UserImage Component');      
+      return;
+    }
     this.getUserProfile(userId);
   };
    getPhotoUrl(url?: string | null): string {

@@ -1,8 +1,9 @@
 import { Component, computed, input, output, signal, WritableSignal } from '@angular/core';
 import { CommonService } from '../../services/common-service';
-import { Ijob } from '../../services/ICommonInterface';
+import { CandidateProfile, Ijob, ISavedJobPost } from '../../services/ICommonInterface';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Router } from '@angular/router';
+import { JwtService } from '../../services/jwt-service';
 
 @Component({
   selector: 'app-job-card',
@@ -11,62 +12,97 @@ import { Router } from '@angular/router';
   styleUrl: './job-card.css',
 })
 export class JobCard {
+  //================================= Notificataions Bar  ======================================//
+  toast = signal<string | null>(null);
+
+  showToast(msg: string) {
+    this.toast.set(msg);
+    setTimeout(() => this.toast.set(null), 5000);
+  }
+
+  //================================= Job Saving  ======================================//
   readonly toggleSave = output<number>();
   readonly saved = input(false);
-
-  // readonly serchQuery = input('');
-
+  private readonly savedIds = signal<number[]>([]);
 
 
-  // private allJobs: WritableSignal<Ijob[] | undefined> = signal<Ijob[] | undefined>(undefined);
+  candidateProfile: WritableSignal<CandidateProfile | undefined> = signal<CandidateProfile | undefined>(undefined);
 
-  // constructor(private service: CommonService) { }
 
-  // ngOnInit() {
-  //   this.getJobs();
-  // }
+  isSaved(id: number): boolean {
+    return this.savedIds().includes(id);
+  }
 
-  // getJob = computed(() => {
-
-  //   const jobs = this.allJobs();
-  //   const query = this.serchQuery().trim().toLowerCase();
-  //   if (!jobs) {
-  //     return undefined
-  //   }
-  //   if (!query) {
-  //     return jobs;
-  //   }
-
-  //   return jobs.filter(
-  //     (job) =>
-  //       job.jobTitle?.toLowerCase().includes(query) ||
-  //       job.companyName?.toLowerCase().includes(query) ||
-  //       job.location?.toLowerCase().includes(query) ||
-  //       job.jobType?.toLowerCase().includes(query)
-  //   );
-  // });
-
-  // getJobs() {
-  //   return this.service.getAllJob().subscribe((data) => {
-  //     return this.allJobs.set(data);
-  //   })
-  // }
-
-  readonly serchQuery = input('');
-  readonly selectedCategory = input('All');
-
-  private allJobs: WritableSignal<Ijob[] | undefined> = signal<Ijob[] | undefined>(undefined);
-
-  constructor(private service: CommonService, private router: Router) { }
+  constructor(private service: CommonService, private router: Router, private jwtService: JwtService) { }
 
   ngOnInit() {
     this.getJobs();
+    this.getCandidateProfileId();
+
   }
+
+
+  // Get Candidate profle Id
+  getCandidateProfileId() {
+    const userId = Number(this.jwtService.getUserData()?.userId);
+    if (!userId) {     
+      console.log('User not logged in From JobsComponent');      
+      return;
+    }
+    this.service.candidateProfile(userId).subscribe({
+      next: (res) => {
+        if (res) {
+          this.candidateProfile.set(res)
+        }
+      },
+      error: (err) => {
+        console.log(err?.error?.message);
+      }
+    })
+  }
+
+  // Job Saving Function
+  jobSave(id: number) {
+    const userId = Number(this.jwtService.getUserData()?.userId);
+    if (!userId) {
+      this.toast.set('Login the profile');
+      return;
+    }
+    this.savedIds.update(ids => (ids.includes(id) ? ids : [...ids, id]));
+    this.toggleSave.emit(id);
+    // this.savedIds.update(ids =>
+    //   ids.includes(id) ? ids.filter(x => x !== id) : [...ids, id]
+    // );
+
+    const payload: ISavedJobPost = {
+      candidateProfileId: Number(this.candidateProfile()?.candidateProfileId),
+      jobId: id
+    };
+
+    this.service.savedJobs(payload).subscribe({
+      next: (res) => {
+        if (res) {
+          // console.log(res);  
+          this.toast.set(res?.message ?? 'Job has been saved successfully !!!');
+        }
+      },
+      error: (err) => {
+        this.toast.set(err?.error?.message ?? 'Something went wrong');
+      }
+    });
+  }
+
+  //===============================Getting all Jobs========================================//
+  readonly serchQuery = input('');
+  readonly selectedCategory = input('All');
+  private allJobs: WritableSignal<Ijob[] | undefined> = signal<Ijob[] | undefined>(undefined);
+
   getJobs() {
     return this.service.getAllJob().subscribe((data) => {
       return this.allJobs.set(data);
     });
   }
+
 
   getJob = computed(() => {
     const jobs = this.allJobs();
@@ -76,7 +112,6 @@ export class JobCard {
     if (!jobs) {
       return undefined;
     }
-
     // Pehle category name wise filter
     const categoryFiltered =
       !category || category === 'all'
@@ -97,7 +132,7 @@ export class JobCard {
     );
   });
 
-// Nabigate the another page by the id
+  // Nabigate the another page by the id
   FindJobDetails(id: number) {
     this.router.navigate([`job-details/${id}`])
   }

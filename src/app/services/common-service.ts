@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, isDevMode } from '@angular/core';
-import { CandidateEducation, CandidateExperience, CandidateJobPreference, CandidateProfile, CandidateProfileNew, CandidateResume, Ijob, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IresetPass, IUserRegister, newAddPassword, VerifyEmailOtpDto } from './ICommonInterface';
+import { CandidateEducation, CandidateExperience, CandidateJobPreference, CandidateProfile, CandidateProfileNew, CandidateResume, Ijob, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IresetPass, ISavedJobGet, ISavedJobPost, IUserRegister, newAddPassword, VerifyEmailOtpDto } from './ICommonInterface';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -118,4 +118,18 @@ export class CommonService {
         return this.http.patch<newAddPassword>(`${this.apiUrl}/Auth/forgot-password-add`, payload)
     }
 
+    // Saved Jobs Post API
+    savedJobs(SaveJobsData: ISavedJobPost): Observable<ISavedJobPost> {
+        return this.http.post<ISavedJobPost>(`${this.apiUrl}/SavedJobs/saved-jobs`, SaveJobsData);
+    }
+
+    // Saved Jobs Get API
+    getSavedJobs(): Observable<ISavedJobGet[]> {
+        return this.http.get<ISavedJobGet[]>(`${this.apiUrl}/SavedJobs/get-saved-jobs`);
+    }
+
+    // Saved Jobs Delete API
+    deleteSavedJobs(jobId: number) {
+    return this.http.delete<{ message: string }>(`${this.apiUrl}/SavedJobs/delete-saved-job/${jobId}`);
+    }
 }

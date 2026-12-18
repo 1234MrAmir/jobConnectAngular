@@ -19,25 +19,34 @@ export class MyResume {
   constructor(private service: CommonService, private jwtService: JwtService) { };
 
   ngOnInit() {
-    const userId = this.jwtService.getUserData()?.userId ?? '';
+    const userId = this.jwtService.getUserData()?.userId ?? '';        
     this.getResume(userId);
   };
 
-  getResume(userId: string) {
+  getResume(userId: string) {    
+    if (!userId) {
+    this.profile.set(null);
+    this.isLoading.set(false);
+    console.log("Logged Out From View Resume Page");
+    
+    return;
+  }
     this.isLoading.set(true);
     this.service.getProfileByUserId(userId).subscribe({
       next: (res) => {
         if (res) {
-          console.log(res);
-          this.profile.set(res);
-          this.isLoading.set(false);
+          // console.log(res);
+          this.profile.set(res)
+          this.isLoading.set(false);          
         }
       },
       error: (err) => {
+        
         this.isLoading.set(false);
         console.log(err?.error?.message);
       }
     })
+    
   }
 
   // ===========================Resume Update Code======================================= //
