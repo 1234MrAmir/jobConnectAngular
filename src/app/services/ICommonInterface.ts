@@ -268,3 +268,12 @@ export interface IGetApplicationHistoryDto {
   histories: IApplicationStatusHistoryItem[];
 }
 //=========== Application History Data Fetching ==============================//
+
+
+//=========== Dashboard Data Fetching ==============================//
+export interface IDashboardSummary {
+  applicationsCount: number;
+  savedJobsCount: number;
+  interviewsCount: number;
+  offersCount: number;
+}

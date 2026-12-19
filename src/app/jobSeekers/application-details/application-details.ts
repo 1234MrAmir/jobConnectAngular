@@ -31,7 +31,7 @@ isLoading = signal(false);
     this.service.getApplicationHistory(job_Id).pipe(finalize(() => this.isLoading.set(false))).subscribe({
       next: (res) => {
         if (res) {
-          console.log(res);
+          // console.log(res);
           this.jobApplication.set(res[0]);
         }
       },

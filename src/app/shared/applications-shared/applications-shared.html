@@ -1,0 +1,150 @@
+@if (isLoading()) {
+<main
+  class="mx-auto  justify-center flex min-h-screen w-full max-w-md flex-col overflow-x-hidden bg-gradient-to-b from-[#eeedff] via-[#f7f6ff] to-white px-5 font-sans text-[#1b1a3a]">
+
+  <p class="flex flex-col items-center justify-center mt-4"> <mat-spinner class="!h-[36px] !w-[36px]"></mat-spinner>
+    <span class="mt-2 text-[16px] font-bold">Loading...</span>
+  </p>
+</main>
+}
+
+@else if (applications().length > 0) {
+<main
+[ngClass]="mainClass()"
+  class="mx-auto flex min-h-screen w-full max-w-md flex-col bg-gradient-to-b from-[#f1efff] via-[#f8f7ff] to-white px-5 pb-[100px] pt-18 font-sans text-[#11143b]">
+
+  <!-- Filters -->
+  <div [ngClass]="StickyClass()" class="no-scrollbar sticky top-[72px] z-20 -mx-5 mt-5 flex gap-1 overflow-x-auto rounded-full bg-white p-1.5 px-2 pb-1 shadow-[0_5px_20px_rgba(79,70,229,0.08)]" role="tablist"
+    aria-label="Filter applications">
+
+    <button type="button" role="tab" aria-selected="true"
+      class="h-11 min-w-[82px] flex-1 shrink-0 rounded-full bg-gradient-to-r from-[#5141f5] to-[#6949f5] px-4 text-[13.5px] font-bold text-white shadow-[0_4px_12px_rgba(79,70,229,0.25)]">All</button>
+
+    <button type="button" role="tab" aria-selected="false"
+      class="h-11 min-w-[82px] flex-1 shrink-0 rounded-full px-3 text-[13px] font-medium text-[#11143b]">Pending</button>
+
+    <button type="button" role="tab" aria-selected="false"
+      class="h-11 min-w-[82px] flex-1 shrink-0 rounded-full px-3 text-[13px] font-medium text-[#11143b]">Reviewed</button>
+
+    <button type="button" role="tab" aria-selected="false"
+      class="h-11 min-w-[82px] flex-1 shrink-0 rounded-full px-3 text-[13px] font-medium text-[#11143b]">Hired</button>
+
+  </div>
+
+  <!-- Applications -->
+  <ul class="mt-6 flex flex-col gap-4" [ngClass]="mainCardClass()">
+
+    @for (app of applications(); track app.applicationId) {
+
+   <!-- <a [routerLink]="['/application-details', app.applicationId]"> -->
+
+   <div>
+      <li class="flex flex-col gap-3.5 rounded-[25px] border border-white bg-white p-4 shadow-[0_8px_25px_rgba(79,70,229,0.08)]">
+
+        <div class="flex items-start gap-3.5">
+
+          <span
+            class="flex h-[76px] w-[76px] shrink-0 items-center justify-center overflow-hidden rounded-[22px] border border-[#eeecff] bg-[#f1efff] p-2">
+
+            <img [src]="app.companyLogo || '/images/common-image.jpeg'" [alt]="app.companyName" class="h-full w-full object-contain" />
+
+          </span>
+
+          <div class="min-w-0 flex-1 pt-1 leading-tight">
+
+            <h2 class="truncate text-[16px] font-extrabold tracking-tight text-[#11143b]">
+              {{ app.jobTitle }}
+            </h2>
+
+            <p class="mt-1.5 truncate text-[14px] font-medium text-slate-600">
+              {{ app.companyName }}
+            </p>
+
+            <p class="mt-2 flex items-center gap-1.5 text-[12px] text-slate-500">
+
+              <svg width="15" height="15" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="17" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+
+              Applied: {{ app.appliedAt | date:'d MMM y' }}
+
+            </p>
+
+          </div>
+
+          <span class="shrink-0 self-start rounded-full px-3 py-2 text-[11.5px] font-bold"
+            [class.bg-[#fff1cf]]="app.status === 'Pending' || app.status === 'Applied'"
+            [class.text-[#d98a00]]="app.status === 'Pending' || app.status === 'Applied'"
+            [class.bg-blue-50]="app.status === 'Reviewed'" [class.text-blue-700]="app.status === 'Reviewed'"
+            [class.bg-emerald-50]="app.status === 'Hired'" [class.text-emerald-700]="app.status === 'Hired'"
+            [class.bg-red-50]="app.status === 'Rejected'" [class.text-red-700]="app.status === 'Rejected'">
+            {{ app.status }}
+          </span>
+
+        </div>
+
+        <button (click)="applicationStatus(app.jobId)" type="button"
+          class="ml-[90px] self-start rounded-full bg-gradient-to-r from-[#5141f5] to-[#6949f5] px-6 py-2.5 text-[12.5px] font-bold text-white shadow-[0_5px_12px_rgba(79,70,229,0.25)] transition active:scale-95">
+
+          View Status
+
+        </button>
+
+      </li>
+    </div>
+    }
+
+  </ul>
+</main>
+}
+
+@else {
+<main
+  class="mx-auto justify-center items-center flex min-h-screen w-full max-w-md flex-col overflow-x-hidden bg-gradient-to-b from-[#eeedff] via-[#f7f6ff] to-white px-5 font-sans text-[#1b1a3a]">
+
+  <div class="relative flex h-44 w-52 items-center justify-center">
+    <!-- Scattered floating accents -->
+    <span class="absolute left-5 top-5 text-sm font-bold text-[#4f46e5]/60 animate-pulse">+</span>
+    <span
+      class="absolute left-12 top-2 text-xs font-bold text-purple-500/70 animate-bounce [animation-duration:2.6s]">×</span>
+    <span
+      class="absolute right-12 top-4 h-3 w-3 rounded-full border-2 border-amber-400 animate-ping [animation-duration:3s]"></span>
+    <span class="absolute left-14 bottom-6 h-2.5 w-2.5 rounded-full border-2 border-emerald-400 animate-pulse"></span>
+    <span
+      class="absolute right-6 bottom-8 text-sm font-bold text-amber-400 animate-bounce [animation-duration:2.4s]">✦</span>
+    <span class="absolute right-11 bottom-3 h-2 w-2 rounded-full bg-[#4f46e5]/50 animate-pulse"></span>
+    <span
+      class="absolute left-7 top-14 h-2 w-2 rounded-full bg-indigo-300 animate-ping [animation-duration:2.8s]"></span>
+
+    <!-- Animated database + warning icon -->
+    <div class="animate-[float_3s_ease-in-out_infinite]">
+      <svg class="h-28 w-28" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <ellipse cx="60" cy="30" rx="34" ry="13" fill="#4f46e5" />
+        <path d="M26 30v18c0 7.2 15.2 13 34 13s34-5.8 34-13V30c0 7.2-15.2 13-34 13s-34-5.8-34-13Z" fill="#4338ca" />
+        <path d="M26 54v18c0 7.2 15.2 13 34 13s34-5.8 34-13V54c0 7.2-15.2 13-34 13s-34-5.8-34-13Z" fill="#4f46e5" />
+        <path d="M26 78v10c0 7.2 15.2 13 34 13 5.4 0 10.6-.6 15.2-1.7L60 72 26 78Z" fill="#3730a3" />
+        <!-- Warning badge -->
+        <path d="M78 64 99 100a4 4 0 0 1-3.5 6H53.5a4 4 0 0 1-3.5-6l21-36a4 4 0 0 1 7 0Z" fill="#eef2ff"
+          stroke="#4f46e5" stroke-width="4" stroke-linejoin="round" />
+        <path d="M74.5 76v13" stroke="#4338ca" stroke-width="4.5" stroke-linecap="round" />
+        <circle cx="74.5" cy="96.5" r="2.6" fill="#4338ca" />
+      </svg>
+    </div>
+  </div>
+
+  <h2 class="mt-2 text-[22px] font-bold tracking-tight text-[#1b1a3a]">
+    No applications yet
+  </h2>
+  <p class="mt-2 max-w-[28ch] text-center text-[14px] leading-relaxed text-slate-500">
+    You haven't applied to any jobs yet.
+  </p>
+
+  <a routerLink="/job-list"
+    class="mt-6 inline-flex min-w-[148px] items-center justify-center rounded-xl bg-[#4f46e5] px-6 py-3 text-[14px] font-semibold text-white shadow-[0_8px_20px_rgba(79,70,229,0.28)] transition hover:bg-[#4338ca] active:scale-[0.98]">
+    Browse Jobs
+  </a>
+</main>
+}

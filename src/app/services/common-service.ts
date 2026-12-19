@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, isDevMode } from '@angular/core';
-import { CandidateEducation, CandidateExperience, CandidateJobPreference, CandidateProfile, CandidateProfileNew, CandidateResume, IGetApplicationHistoryDto, IGetJobApplicationDto, Ijob, IJobApplicationDto, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IresetPass, ISavedJobGet, ISavedJobPost, IUserRegister, newAddPassword, VerifyEmailOtpDto } from './ICommonInterface';
+import { CandidateEducation, CandidateExperience, CandidateJobPreference, CandidateProfile, CandidateProfileNew, CandidateResume, IDashboardSummary, IGetApplicationHistoryDto, IGetJobApplicationDto, Ijob, IJobApplicationDto, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IresetPass, ISavedJobGet, ISavedJobPost, IUserRegister, newAddPassword, VerifyEmailOtpDto } from './ICommonInterface';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -55,8 +55,11 @@ export class CommonService {
     }
 
     //Candidate Post API
-    updateProfile(id: number, payload: Partial<CandidateProfileNew | FormData>): Observable<CandidateProfile> {
-        return this.http.put<CandidateProfile>(`${this.apiUrl}/CandidateDashboard/candidate-profile/${id}`, payload);
+    // updateProfile(id: number, payload: Partial<CandidateProfileNew | FormData>): Observable<CandidateProfile> {
+    //     return this.http.put<CandidateProfile>(`${this.apiUrl}/CandidateDashboard/candidate-profile/${id}`, payload);
+    // }
+    updateProfile(id: number, payload: Partial<CandidateProfileNew | FormData>): Observable<CandidateProfileNew> {
+        return this.http.put<CandidateProfileNew>(`${this.apiUrl}/CandidateDashboard/candidate-profile/${id}`, payload);
     }
 
     // Job Career Preferences post API
@@ -146,5 +149,10 @@ export class CommonService {
     // Application History Status Get API
     getApplicationHistory(jobId: Number): Observable<IGetApplicationHistoryDto[]> {
         return this.http.get<IGetApplicationHistoryDto[]>(`${this.apiUrl}/JobApplications/get-applications-history/${jobId}`);
+    }
+
+    // Dashboard Data Summry Get API
+    getDashboardSummary(candidateId: Number): Observable<IDashboardSummary> {
+        return this.http.get<IDashboardSummary>(`${this.apiUrl}/CandidateDashboard/dashboard/${candidateId}`)
     }
 }
