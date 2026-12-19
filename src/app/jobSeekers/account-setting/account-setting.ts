@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { JwtService } from '../../services/jwt-service';
 
 @Component({
   imports: [RouterLink],
@@ -7,4 +8,10 @@ import { RouterLink } from '@angular/router';
   styleUrl: './account-setting.css',
   templateUrl: './account-setting.html',
 })
-export class AccountSetting {}
+export class AccountSetting {
+  constructor(private jwtService:JwtService, private router:Router){}
+   logOut(){
+    this.jwtService.removeToken();
+    this.router.navigate(['/login']);
+   }
+}

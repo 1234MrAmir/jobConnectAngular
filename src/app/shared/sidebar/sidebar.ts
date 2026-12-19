@@ -1,10 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import {  Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { JwtService } from '../../services/jwt-service';
 import { UserImage } from '../user-image/user-image';
 
 @Component({
-  imports: [RouterLink, UserImage],
+  imports: [RouterLink, UserImage, RouterLinkActive],
   selector: 'app-sidebar',
   styleUrl: './sidebar.css',
   templateUrl: './sidebar.html',
@@ -12,7 +12,7 @@ import { UserImage } from '../user-image/user-image';
 export class Sidebar {
   userName = signal('Guest');
   userEmail = signal('guest@gmail.com')
-  constructor(private jwtService: JwtService) { };
+  constructor(private jwtService: JwtService, private router:Router) { };
   ngOnInit() {
     const uName = this.jwtService.getUserData()?.username ?? 'Guest';
     const uEmail = this.jwtService.getUserData()?.email ?? 'guest@gmail.com';

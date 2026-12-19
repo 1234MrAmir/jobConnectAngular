@@ -47,7 +47,7 @@ export class Login {
       if (res?.jwtToken) {
         this.JwtService.setToken(res.jwtToken);
         // console.log('Login Successfully');
-        this.router.navigate(['profile']);
+        this.router.navigate(['/dashboard']);
       } else {
         this.isLoggingIn = false;
         console.log('Login Failed');
