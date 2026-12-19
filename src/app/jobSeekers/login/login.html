@@ -153,8 +153,12 @@
     </label>
 
     @if((isSubmitted || password?.touched) && password?.hasError('required') ){
-    <span class="mt-1 block text-[12px] text-red-600">Enter Password</span>
+    <span class="mt-1 block text-[12px] text-red-600">Enter Valid Password</span>
     }
+    @if(loginError()){
+    <span class="mt-1 block text-[12px] text-red-600">{{loginError()}}</span>
+    }
+
 
     <!-- Forgot Password -->
     <a routerLink="/forgot-password"
