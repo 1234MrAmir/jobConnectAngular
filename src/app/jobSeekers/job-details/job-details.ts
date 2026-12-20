@@ -55,8 +55,8 @@ export class JobDetails {
   //================ CoverLetter Form and Job Applicataions Apply ===================//
   isCoverLetterSheetOpen = false;
   isCoverLetterFormSubmitted = signal(false);
-  toast = signal<string | null >(null);
-  serverResponseToast = signal<string | null >(null);
+  toast = signal<string | null>(null);
+  serverResponseToast = signal<string | null>(null);
   openCoverLetterSheet() {
     this.isCoverLetterSheetOpen = true;
   }
@@ -75,7 +75,7 @@ export class JobDetails {
     const UserId = this.jwtService.getUserData()?.userId;
     if (!UserId) {
       console.log("LogOUT From Job Details Component");
-            return
+      return
     }
     // Fetching Candidate Profile ID and Resumr ID
     this.service.getProfileByUserId(UserId).subscribe({
@@ -102,8 +102,11 @@ export class JobDetails {
     const jobApplicationaPayload: IJobApplicationDto = {
       jobId: Number(this.jobId),
       candidateProfileId: Number(this.profile()?.candidateProfileId),
-      resumeId: Number(this.profile()?.candidateResumes?.[0]?.resumeId),
-      UserId : Number(this.profile()?.userId),
+      resumeId: this.profile()?.candidateResumes?.[0]?.resumeId != null
+        ? Number(this.profile()!.candidateResumes![0].resumeId)
+        : null,
+      // resumeId: Number(this.profile()?.candidateResumes?.[0]?.resumeId) ?? null,
+      UserId: Number(this.profile()?.userId),
       coverLetter: CoverLetterFormValue.coverName ?? ''
     };
 
