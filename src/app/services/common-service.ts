@@ -127,8 +127,8 @@ export class CommonService {
     }
 
     // Saved Jobs Get API
-    getSavedJobs(): Observable<ISavedJobGet[]> {
-        return this.http.get<ISavedJobGet[]>(`${this.apiUrl}/SavedJobs/get-saved-jobs`);
+    getSavedJobs(candidateProfileId: Number): Observable<ISavedJobGet[]> {
+        return this.http.get<ISavedJobGet[]>(`${this.apiUrl}/SavedJobs/get-saved-jobs/${candidateProfileId}`);
     }
 
     // Saved Jobs Delete API
@@ -142,8 +142,8 @@ export class CommonService {
     }
 
     // Job Applications Get API
-    getJobApplications(): Observable<IGetJobApplicationDto[]> {
-        return this.http.get<IGetJobApplicationDto[]>(`${this.apiUrl}/JobApplications/get-applications`);
+    getJobApplications(candidateProfileId: Number): Observable<IGetJobApplicationDto[]> {
+        return this.http.get<IGetJobApplicationDto[]>(`${this.apiUrl}/JobApplications/get-applications/${candidateProfileId}`);
     }
 
     // Application History Status Get API

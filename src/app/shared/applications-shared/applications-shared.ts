@@ -5,6 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { DatePipe, NgClass } from '@angular/common';
+import { JwtService } from '../../services/jwt-service';
 
 @Component({
   imports: [DatePipe, NgClass, MatProgressSpinnerModule, RouterLink],
@@ -13,20 +14,41 @@ import { DatePipe, NgClass } from '@angular/common';
   templateUrl: './applications-shared.html',
 })
 export class ApplicationsShared {
+  isLoggedIn = signal<boolean>(true);
+  candidateProfileId = signal<number>(0);
   mainClass = input<string>('');
+  mainLogin = input<string>('');
   StickyClass = input<string>('');
   mainCardClass = input<string>('');
   isLoading = signal(false);
   applications: WritableSignal<IGetJobApplicationDto[]> = signal<IGetJobApplicationDto[]>([])
-  constructor(private service: CommonService, private router: Router) { };
+  constructor(private service: CommonService, private router: Router, private jwtService:JwtService) { };
 
   ngOnInit() {
-    this.getJobApplicataions();
+    const UId = Number(this.jwtService.getUserData()?.userId);
+    if (!UId) {
+      this.isLoggedIn.set(false);
+      console.log("User Not Logged in From the Saved Job Component");
+      return
+    } 
+    this.service.candidateProfile(UId).subscribe({
+      next: (res) => {
+        if (res) {
+          this.candidateProfileId.set(Number(res?.candidateProfileId));
+          // console.log(res);
+          this.getJobApplicataions(this.candidateProfileId());
+        } 
+      },
+      error: (err) => {
+        console.log(err);
+      }
+    });
+    // this.getJobApplicataions();
   };
 
-  getJobApplicataions() {
+  getJobApplicataions(candidateProfileId:Number) {
     this.isLoading.set(true);
-    this.service.getJobApplications().pipe(finalize(() => this.isLoading.set(false))).subscribe({
+    this.service.getJobApplications(candidateProfileId).pipe(finalize(() => this.isLoading.set(false))).subscribe({
       next: (res) => {
         if (res) {
           this.applications.set(res);

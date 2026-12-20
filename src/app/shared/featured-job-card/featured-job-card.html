@@ -31,43 +31,39 @@
 @empty {
 <!-- <p class="text-center mt-5 text-[16px] font-bold text-red-600">Jobs not avialbale..!</p> -->
  <main
-  class="pt-16 pb-[96px] mx-auto flex w-full max-w-md flex-col items-center justify-center overflow-x-hidden  px-6 text-center font-sans text-[#1b1a3a]">
-  <div class="relative flex h-44 w-52 items-center justify-center">
-    <!-- Scattered floating accents -->
-    <span class="absolute left-5 top-5 text-sm font-bold text-[#4f46e5]/60 animate-pulse">+</span>
-    <span
-      class="absolute left-12 top-2 text-xs font-bold text-purple-500/70 animate-bounce [animation-duration:2.6s]">×</span>
-    <span
-      class="absolute right-12 top-4 h-3 w-3 rounded-full border-2 border-amber-400 animate-ping [animation-duration:3s]"></span>
-    <span class="absolute left-14 bottom-6 h-2.5 w-2.5 rounded-full border-2 border-emerald-400 animate-pulse"></span>
-    <span
-      class="absolute right-6 bottom-8 text-sm font-bold text-amber-400 animate-bounce [animation-duration:2.4s]">✦</span>
-    <span class="absolute right-11 bottom-3 h-2 w-2 rounded-full bg-[#4f46e5]/50 animate-pulse"></span>
-    <span
-      class="absolute left-7 top-14 h-2 w-2 rounded-full bg-indigo-300 animate-ping [animation-duration:2.8s]"></span>
+  class="mx-auto flex h-full min-h-0 w-full max-w-md flex-col items-center justify-center overflow-hidden px-4 py-2 text-center font-sans text-[#1b1a3a]">
 
-    <!-- Animated database + warning icon -->
+  <div class="relative flex h-32 w-40 shrink-0 items-center justify-center">
+
+    <!-- Floating accents -->
+    <span class="absolute left-5 top-3 text-xs font-bold text-[#4f46e5]/60 animate-pulse">+</span>
+    <span class="absolute left-10 top-1 text-[10px] font-bold text-purple-500/70 animate-bounce [animation-duration:2.6s]">×</span>
+    <span class="absolute right-9 top-3 h-2.5 w-2.5 rounded-full border-2 border-amber-400 animate-ping [animation-duration:3s]"></span>
+    <span class="absolute left-10 bottom-4 h-2 w-2 rounded-full border-2 border-emerald-400 animate-pulse"></span>
+    <span class="absolute right-5 bottom-5 text-xs font-bold text-amber-400 animate-bounce [animation-duration:2.4s]">✦</span>
+    <span class="absolute right-9 bottom-2 h-1.5 w-1.5 rounded-full bg-[#4f46e5]/50 animate-pulse"></span>
+
+    <!-- Database icon -->
     <div class="animate-[float_3s_ease-in-out_infinite]">
-      <svg class="h-28 w-28" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <svg class="h-20 w-20" viewBox="0 0 120 120" fill="none" aria-hidden="true">
         <ellipse cx="60" cy="30" rx="34" ry="13" fill="#4f46e5" />
         <path d="M26 30v18c0 7.2 15.2 13 34 13s34-5.8 34-13V30c0 7.2-15.2 13-34 13s-34-5.8-34-13Z" fill="#4338ca" />
         <path d="M26 54v18c0 7.2 15.2 13 34 13s34-5.8 34-13V54c0 7.2-15.2 13-34 13s-34-5.8-34-13Z" fill="#4f46e5" />
         <path d="M26 78v10c0 7.2 15.2 13 34 13 5.4 0 10.6-.6 15.2-1.7L60 72 26 78Z" fill="#3730a3" />
-        <!-- Warning badge -->
-        <path d="M78 64 99 100a4 4 0 0 1-3.5 6H53.5a4 4 0 0 1-3.5-6l21-36a4 4 0 0 1 7 0Z" fill="#eef2ff"
-          stroke="#4f46e5" stroke-width="4" stroke-linejoin="round" />
+        <path d="M78 64 99 100a4 4 0 0 1-3.5 6H53.5a4 4 0 0 1-3.5-6l21-36a4 4 0 0 1 7 0Z" fill="#eef2ff" stroke="#4f46e5" stroke-width="4" stroke-linejoin="round" />
         <path d="M74.5 76v13" stroke="#4338ca" stroke-width="4.5" stroke-linecap="round" />
         <circle cx="74.5" cy="96.5" r="2.6" fill="#4338ca" />
       </svg>
     </div>
   </div>
 
- <h2 class="mt-2 text-[22px] font-bold tracking-tight text-[#1b1a3a]">
-  No Jobs Found
-</h2>
-<p class="mt-2 max-w-[28ch] text-[14px] leading-relaxed text-slate-500">
-  We couldn't find any jobs matching your search. Try changing your keywords or search filters.
-</p>
+  <h2 class="mt-1 text-[19px] font-bold tracking-tight text-[#1b1a3a]">
+    No Jobs Found
+  </h2>
+
+  <p class="mt-1 max-w-[26ch] text-[12px] leading-[19px] text-slate-500">
+    We couldn't find any jobs matching your search. Try changing your keywords or search filters.
+  </p>
 </main>
 }
 }
