@@ -52,7 +52,7 @@ export class ApplicationsShared {
       next: (res) => {
         if (res) {
           this.applications.set(res);
-          //  console.log(res);
+            console.log(res);
         }
       },
       error: (err) => {

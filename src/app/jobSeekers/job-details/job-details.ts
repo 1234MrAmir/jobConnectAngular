@@ -93,6 +93,12 @@ export class JobDetails {
 
   // Job Applicataion Submit Form
   CoverLetterFormSubmit() {
+     const hasResume = (this.profile()?.candidateResumes?.length ?? 0) > 0;
+
+    if (!hasResume) {
+      this.toast.set('Pehle resume upload karo.');
+      return;
+    }
     this.isCoverLetterFormSubmitted.set(true);
     if (this.CoverLetterForm.invalid) {
       return
@@ -102,10 +108,10 @@ export class JobDetails {
     const jobApplicationaPayload: IJobApplicationDto = {
       jobId: Number(this.jobId),
       candidateProfileId: Number(this.profile()?.candidateProfileId),
-      resumeId: this.profile()?.candidateResumes?.[0]?.resumeId != null
-        ? Number(this.profile()!.candidateResumes![0].resumeId)
-        : null,
-      // resumeId: Number(this.profile()?.candidateResumes?.[0]?.resumeId) ?? null,
+      // resumeId: this.profile()?.candidateResumes?.[0]?.isDefault != null
+      //   ? Number(this.profile()!.candidateResumes![0].resumeId)
+      //   : null,
+       resumeId: Number(this.profile()?.candidateResumes?.[0]?.resumeId),
       UserId: Number(this.profile()?.userId),
       coverLetter: CoverLetterFormValue.coverName ?? ''
     };
