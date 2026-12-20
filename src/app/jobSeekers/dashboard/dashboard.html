@@ -1,7 +1,8 @@
 @if (isLoading()) {
 <div class="flex min-h-screen items-center justify-center text-sm font-medium text-slate-600">
     <p class="flex flex-col items-center justify-center mt-4"> <mat-spinner class="!h-[36px] !w-[36px]"></mat-spinner>
-        <span class="mt-2 text-[16px] font-bold">Loading...</span></p>
+        <span class="mt-2 text-[16px] font-bold">Loading...</span>
+    </p>
 </div>
 }
 @else {
@@ -84,7 +85,12 @@
                         <h1 class="truncate text-[22px] font-extrabold tracking-tight text-[#11143b]">
                             {{userName()}}
                         </h1>
-
+                        @if (
+                        candidateProfile()?.jobTitle &&
+                        candidateProfile()?.city &&
+                        candidateProfile()?.state &&
+                        candidateProfile()?.country
+                        ) {
                         <div
                             class="mt-2 inline-flex max-w-full items-center gap-1.5 rounded-full bg-[#eeeaff] px-3 py-1.5 text-[#4f46e5]">
                             <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -93,7 +99,7 @@
                                 <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2" />
                             </svg>
                             <span class="truncate text-[12px] font-bold">
-                                {{candidateProfile()?.jobTitle}}
+                                {{ candidateProfile()?.jobTitle }}
                             </span>
                         </div>
 
@@ -104,10 +110,15 @@
                                 <circle cx="12" cy="9.5" r="2.5" />
                             </svg>
                             <span class="truncate">
-                                {{candidateProfile()?.city}}, {{candidateProfile()?.state}},
-                                {{candidateProfile()?.country}}
+                                {{ candidateProfile()?.city }}, {{ candidateProfile()?.state }},
+                                {{ candidateProfile()?.country }}
                             </span>
                         </p>
+                        } @else {
+                        <p class="mt-2 text-[12px] font-semibold text-amber-600">
+                            Complete your profile
+                        </p>
+                        }
                     </div>
                 </div>
 
@@ -240,7 +251,9 @@
 
         <!-- ============ Recent activity ============ -->
         <app-applications-shared [mainClass]="'!pt-0 !pb-[15px] !h-auto !bg-none !min-h-0'" ,
-            [StickyClass]="'!top-[233px]'", [mainLogin]="'![background-image:none] !bg-transparent !h-auto !pb-0 !bg-none !min-h-0'", [mainCardClass]="''" />
+            [StickyClass]="'!top-[233px]'" ,
+            [mainLogin]="'![background-image:none] !bg-transparent !h-auto !pb-0 !bg-none !min-h-0'" ,
+            [mainCardClass]="''" />
 
     </div>
 
