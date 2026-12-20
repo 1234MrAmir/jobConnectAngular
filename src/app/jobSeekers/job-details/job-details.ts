@@ -74,6 +74,7 @@ export class JobDetails {
     // Fetching User ID
     const UserId = this.jwtService.getUserData()?.userId;
     if (!UserId) {
+      this.toast.set('Please log in before applying this job.');
       console.log("LogOUT From Job Details Component");
       return
     }
@@ -93,10 +94,14 @@ export class JobDetails {
 
   // Job Applicataion Submit Form
   CoverLetterFormSubmit() {
-     const hasResume = (this.profile()?.candidateResumes?.length ?? 0) > 0;
-
+    const UserId = this.jwtService.getUserData()?.userId;
+    if (!UserId) {
+      this.toast.set('Please log in before applying this job.');
+      return;
+    }
+    const hasResume = (this.profile()?.candidateResumes?.length ?? 0) > 0;
     if (!hasResume) {
-      this.toast.set('Pehle resume upload karo.');
+      this.toast.set('Please upload your resume to apply for jobs or manage your applications.');
       return;
     }
     this.isCoverLetterFormSubmitted.set(true);
@@ -111,7 +116,7 @@ export class JobDetails {
       // resumeId: this.profile()?.candidateResumes?.[0]?.isDefault != null
       //   ? Number(this.profile()!.candidateResumes![0].resumeId)
       //   : null,
-       resumeId: Number(this.profile()?.candidateResumes?.[0]?.resumeId),
+      resumeId: Number(this.profile()?.candidateResumes?.[0]?.resumeId),
       UserId: Number(this.profile()?.userId),
       coverLetter: CoverLetterFormValue.coverName ?? ''
     };
