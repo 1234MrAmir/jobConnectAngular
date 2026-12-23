@@ -17,6 +17,11 @@ import { SavedJobs } from './jobSeekers/saved-jobs/saved-jobs';
 import { ApplicationDetails } from './jobSeekers/application-details/application-details';
 import { ForgotPasswordOtpVerification } from './jobSeekers/forgot-password-otp-verification/forgot-password-otp-verification';
 import { NewForgotPasswordAdd } from './jobSeekers/new-forgot-password-add/new-forgot-password-add';
+import { SelectRegistration } from './jobSeekers/select-registration/select-registration';
+import { RecruiterRegistration } from './Recruiter/recruiter-registration/recruiter-registration';
+import { RecruiterEmailVerify } from './Recruiter/recruiter-email-verify/recruiter-email-verify';
+import { RecruiterRegistrationSuccessfully } from './Recruiter/recruiter-registration-successfully/recruiter-registration-successfully';
+import { RecruiterApproval } from './Recruiter/recruiter-approval/recruiter-approval';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -37,4 +42,9 @@ export const routes: Routes = [
   { path: 'application-details/:jobId', component: ApplicationDetails },
   { path: 'forgot-password-otp-verification', component: ForgotPasswordOtpVerification },
   { path: 'new-forgot-password-add', component: NewForgotPasswordAdd },
+  { path: 'select-registration', component: SelectRegistration },
+  { path: 'recruiter', component: RecruiterRegistration },
+  { path: 'recruiter-email-verify', component: RecruiterEmailVerify },
+  { path: 'recruiter-registration-successfully', component: RecruiterRegistrationSuccessfully },
+  { path: 'confirm-recruiter-account', component: RecruiterApproval },
 ];

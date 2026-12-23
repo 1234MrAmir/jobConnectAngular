@@ -277,3 +277,18 @@ export interface IDashboardSummary {
   interviewsCount: number;
   offersCount: number;
 }
+
+
+
+
+// ==========================================Recruiter Interfaces================================================================ //
+
+
+export interface IRecruiterRegister {
+  fullName: string;
+  email: string;
+  passwordHash: string;
+  phoneNumber: string;
+  companyName: string;
+  roleName: string;
+}

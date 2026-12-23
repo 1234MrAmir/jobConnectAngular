@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, isDevMode } from '@angular/core';
-import { CandidateEducation, CandidateExperience, CandidateJobPreference, CandidateProfile, CandidateProfileNew, CandidateResume, IDashboardSummary, IGetApplicationHistoryDto, IGetJobApplicationDto, Ijob, IJobApplicationDto, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IresetPass, ISavedJobGet, ISavedJobPost, IUserRegister, newAddPassword, VerifyEmailOtpDto } from './ICommonInterface';
+import { CandidateEducation, CandidateExperience, CandidateJobPreference, CandidateProfile, CandidateProfileNew, CandidateResume, IDashboardSummary, IGetApplicationHistoryDto, IGetJobApplicationDto, Ijob, IJobApplicationDto, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IRecruiterRegister, IresetPass, ISavedJobGet, ISavedJobPost, IUserRegister, newAddPassword, VerifyEmailOtpDto } from './ICommonInterface';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -154,5 +154,20 @@ export class CommonService {
     // Dashboard Data Summry Get API
     getDashboardSummary(candidateId: Number): Observable<IDashboardSummary> {
         return this.http.get<IDashboardSummary>(`${this.apiUrl}/CandidateDashboard/dashboard/${candidateId}`)
+    }
+
+
+
+
+    //==================== Recruiter Regoatration ===========================//
+
+    // Recruiter Registrataion
+    recruiterRegistration(Recruiter: IRecruiterRegister): Observable<IRecruiterRegister> {
+        return this.http.post<IRecruiterRegister>(`${this.apiUrl}/Auth/recruiter-registration/`, Recruiter)
+    }
+
+    // Recruiter Email and OTP Verification API
+    recruiterEmailOtpVerification(emailOTP: VerifyEmailOtpDto) {
+        return this.http.post<VerifyEmailOtpDto>(`${this.apiUrl}/Auth/recruiter-email-otp-verification`, emailOTP);
     }
 }
