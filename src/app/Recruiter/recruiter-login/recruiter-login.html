@@ -1,0 +1,197 @@
+
+<main
+  class="relative mx-auto flex min-h-screen w-full max-w-md flex-col overflow-x-hidden bg-gradient-to-b from-[#e9e5ff] via-[#f5f3ff] to-white px-5 font-sans text-[#1b1a3a]">
+
+  <!-- Decorative waves -->
+  <svg class="pointer-events-none absolute inset-x-0 top-0 h-[300px] w-full"
+    viewBox="0 0 400 300" preserveAspectRatio="none" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="login-wave" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#a99cf5"/>
+        <stop offset="0.55" stop-color="#c9c1fa" stop-opacity=".8"/>
+        <stop offset="1" stop-color="#f5f3ff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="M-100 120 Q0 30 100 120 T300 120 T500 120 V300 H-100Z"
+      fill="url(#login-wave)"/>
+    <path d="M-100 165 Q0 90 100 165 T300 165 T500 165 V300 H-100Z"
+      fill="#fff" fill-opacity=".35"/>
+    <circle cx="330" cy="75" r="45" fill="#fff" fill-opacity=".2"/>
+    <path d="M145 70l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" fill="white"/>
+    <path d="M280 35l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" fill="white"/>
+  </svg>
+
+  <!-- Brand -->
+  <header class="relative z-10 flex items-center gap-2 pt-8">
+    <app-brand-logo />
+  </header>
+
+  <!-- Hero Illustration -->
+  <div class="relative z-10 mt-8 flex h-[155px] items-center justify-end pr-5">
+
+    <div class="absolute left-3 top-5 h-[110px] w-[110px] rounded-full bg-white/30 blur-2xl"></div>
+
+    <div class="absolute left-8 top-10 h-20 w-20 rounded-full border border-white/40"></div>
+
+    <div class="relative mr-5 flex h-[125px] w-[145px] items-center justify-center">
+
+      <div class="absolute inset-0 rounded-[35px] bg-gradient-to-br from-[#a78bfa] to-[#4f46e5] opacity-20 blur-xl"></div>
+
+      <svg width="145" height="135" viewBox="0 0 145 135" fill="none"
+        xmlns="http://www.w3.org/2000/svg" class="relative drop-shadow-xl">
+
+        <rect x="39" y="12" width="66" height="32" rx="12"
+          stroke="#5545CB" stroke-width="9"/>
+
+        <rect x="13" y="32" width="119" height="91" rx="18"
+          fill="url(#bag-gradient)"/>
+
+        <path d="M13 50 Q13 32 31 32 H114 Q132 32 132 50 V66 H13Z"
+          fill="#A58AFF"/>
+
+        <path d="M13 64 H132" stroke="#D6C8FF" stroke-opacity=".6"/>
+
+        <rect x="64" y="60" width="20" height="24" rx="6"
+          fill="#F5F3FF" stroke="#D8D1FF" stroke-width="2"/>
+
+        <defs>
+          <linearGradient id="bag-gradient" x1="20" y1="30" x2="120" y2="130">
+            <stop stop-color="#A78BFA"/>
+            <stop offset="1" stop-color="#4338CA"/>
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <div class="absolute -bottom-1 -right-7 flex h-[54px] w-[54px] items-center justify-center rounded-full border-4 border-white bg-white shadow-lg">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+          stroke="#5545DC" stroke-width="2.8" stroke-linecap="round">
+          <circle cx="10.5" cy="10.5" r="7"/>
+          <path d="m16 16 5 5"/>
+        </svg>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Heading -->
+  <div class="relative z-10 mt-2">
+    <h1 class="text-[32px] font-extrabold leading-tight tracking-tight">
+      Welcome Back!
+    </h1>
+    <p class="mt-1 text-[17px] font-medium text-slate-500">
+      Login to continue
+    </p>
+    <div class="mt-5 h-1.5 w-16 rounded-full bg-gradient-to-r from-[#684cf5] to-[#b9a6ff]"></div>
+  </div>
+
+  <!-- Form -->
+  <form class="relative z-10 mt-7 flex flex-col"
+    [formGroup]="loginForm" (ngSubmit)="loginFormSubmit()">
+
+    <!-- Email -->
+    <label
+      class="flex h-[66px] items-center gap-3.5 rounded-[22px] border-2 border-[#e8e1ff] bg-white px-4 shadow-[0_8px_24px_rgba(79,70,229,0.09)] focus-within:border-[#8b7cf6]">
+
+      <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#f0ecff] text-[#6046e8]">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4.5 20.5c.8-3.7 3.9-5.5 7.5-5.5s6.7 1.8 7.5 5.5"/>
+        </svg>
+      </span>
+
+      <input type="email" formControlName="email" placeholder="Email Address"
+        autocomplete="email"
+        class="w-full bg-transparent text-[15px] text-[#1b1a3a] outline-none placeholder:text-slate-500"/>
+
+    </label>
+
+    @if((isSubmitted || email?.touched) && email?.hasError('required') ){
+    <span class="mt-1 block text-[12px] text-red-600">Enter Valid Email</span>
+    }
+
+    <!-- Password -->
+    <label
+      class="mt-4 flex h-[66px] items-center gap-3.5 rounded-[22px] border-2 border-[#e8e1ff] bg-white px-4 shadow-[0_8px_24px_rgba(79,70,229,0.09)] focus-within:border-[#8b7cf6]">
+
+      <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#f0ecff] text-[#6046e8]">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="9" cy="9" r="5"/>
+          <path d="m12.5 12.5 7 7M16 16l2.5-2.5M18 18l2-2"/>
+        </svg>
+      </span>
+
+      <input type="password" [type]="showPassword ? 'text' : 'password'"
+        formControlName="password" placeholder="Password"
+        autocomplete="current-password"
+        class="w-full bg-transparent text-[15px] text-[#1b1a3a] outline-none placeholder:text-slate-500"/>
+
+      <button type="button" (click)="showPassword = !showPassword"
+        aria-label="Toggle password visibility"
+        class="shrink-0 text-slate-500 hover:text-[#5545DC]">
+
+        @if (showPassword) {
+        <!-- Eye off -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.58 10.58a2 2 0 0 0 2.84 2.84"/>
+          <path d="M9.88 5.09A10.94 10.94 0 0 1 12 4.9c5.5 0 9.5 4.3 10.5 7.1a11.8 11.8 0 0 1-4.29 5.57"/>
+          <path d="M6.61 6.61A13.5 13.5 0 0 0 1.5 12c1 2.8 5 7.1 10.5 7.1a9.8 9.8 0 0 0 5.39-1.61"/>
+          <line x1="2" y1="2" x2="22" y2="22"/>
+        </svg>
+        } @else {
+        <!-- Eye -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1.5 12s4-7.5 10.5-7.5S22.5 12 22.5 12s-4 7.5-10.5 7.5S1.5 12 1.5 12Z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        }
+      </button>
+
+    </label>
+
+    @if((isSubmitted || password?.touched) && password?.hasError('required') ){
+    <span class="mt-1 block text-[12px] text-red-600">Enter Valid Password</span>
+    }
+    @if(loginError()){
+    <span class="mt-1 block text-[12px] text-red-600">{{loginError()}}</span>
+    }
+
+
+    <!-- Forgot Password -->
+    <a routerLink="/forgot-password"
+      class="mt-5 self-end text-[14px] font-bold text-[#5944df]">
+      Forgot Password?
+    </a>
+
+    <!-- Login Button -->
+    <button type="submit" [disabled]="isLoggingIn"
+      class="mt-7 flex h-[62px] w-full items-center justify-center gap-3 rounded-[22px] bg-gradient-to-r from-[#9470ff] via-[#6849ed] to-[#4333ca] text-[17px] font-extrabold text-white shadow-[0_12px_25px_rgba(79,70,229,0.28)] transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70">
+
+      {{ isLoggingIn ? 'Please wait...' : 'Login' }}
+
+      @if (!isLoggingIn) {
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6"/>
+      </svg>
+      }
+
+    </button>
+
+  </form>
+
+  <!-- Register -->
+  <p class="relative z-10 pb-8 pt-7 text-center text-[14px] text-slate-600">
+    Don't have an account?
+    <a href="/registration" class="font-extrabold text-[#5944df]">
+      Register
+    </a>
+  </p>
+
+  <!-- Bottom decoration -->
+  <div class="pointer-events-none absolute -bottom-12 -left-12 h-36 w-64 rotate-12 rounded-[50%] bg-gradient-to-r from-[#ddd5ff] to-[#eeeaff] opacity-70 blur-sm"></div>
+
+</main>

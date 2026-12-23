@@ -21,7 +21,10 @@ import { SelectRegistration } from './jobSeekers/select-registration/select-regi
 import { RecruiterRegistration } from './Recruiter/recruiter-registration/recruiter-registration';
 import { RecruiterEmailVerify } from './Recruiter/recruiter-email-verify/recruiter-email-verify';
 import { RecruiterRegistrationSuccessfully } from './Recruiter/recruiter-registration-successfully/recruiter-registration-successfully';
-import { RecruiterApproval } from './Recruiter/recruiter-approval/recruiter-approval';
+import { RecruiterApproval } from './Admin/recruiter-approval/recruiter-approval';
+import { AdminDashboard } from './Admin/admin-dashboard/admin-dashboard';
+import { RecruiterLogin } from './Recruiter/recruiter-login/recruiter-login';
+import { RecruiterDashboard } from './Recruiter/recruiter-dashboard/recruiter-dashboard';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -47,4 +50,7 @@ export const routes: Routes = [
   { path: 'recruiter-email-verify', component: RecruiterEmailVerify },
   { path: 'recruiter-registration-successfully', component: RecruiterRegistrationSuccessfully },
   { path: 'confirm-recruiter-account', component: RecruiterApproval },
+  { path: 'admin-dashboard', component: AdminDashboard },
+  { path: 'recruiter-login', component: RecruiterLogin },
+  { path: 'recruiter-dashboard', component: RecruiterDashboard },
 ];
