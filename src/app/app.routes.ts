@@ -25,6 +25,9 @@ import { RecruiterApproval } from './Admin/recruiter-approval/recruiter-approval
 import { AdminDashboard } from './Admin/admin-dashboard/admin-dashboard';
 import { RecruiterLogin } from './Recruiter/recruiter-login/recruiter-login';
 import { RecruiterDashboard } from './Recruiter/recruiter-dashboard/recruiter-dashboard';
+import { RecruiterForgotPassword } from './Recruiter/recruiter-forgot-password/recruiter-forgot-password';
+import { RecruiterNewForgotPasswordAdd } from './Recruiter/recruiter-new-forgot-password-add/recruiter-new-forgot-password-add';
+import { RecruiterForgotPasswordOTPVerification } from './Recruiter/recruiter-forgot-password-otpverification/recruiter-forgot-password-otpverification';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -53,4 +56,7 @@ export const routes: Routes = [
   { path: 'admin-dashboard', component: AdminDashboard },
   { path: 'recruiter-login', component: RecruiterLogin },
   { path: 'recruiter-dashboard', component: RecruiterDashboard },
+  { path: 'recruiter-forgot-password', component: RecruiterForgotPassword },
+  { path: 'recruiter-forgot-password-otp-verification', component: RecruiterForgotPasswordOTPVerification },
+  { path: 'recruiter-new-forgot-password-add', component: RecruiterNewForgotPasswordAdd },
 ];

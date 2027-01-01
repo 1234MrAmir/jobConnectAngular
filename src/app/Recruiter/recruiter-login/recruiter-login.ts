@@ -1,13 +1,14 @@
 import { Component, signal } from '@angular/core';
 import { CommonService } from '../../services/common-service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { JwtService } from '../../services/jwt-service';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ILoginDto } from '../../services/ICommonInterface';
 import { BrandLogo } from '../../shared/brand-logo/brand-logo';
+import { IRecruiterLoginDto } from '../../services/ICommonInterface';
+import { RecruiterForgotPassword } from '../recruiter-forgot-password/recruiter-forgot-password';
 
 @Component({
-  imports: [ReactiveFormsModule, BrandLogo],
+  imports: [ReactiveFormsModule, BrandLogo, RouterLink, RecruiterForgotPassword],
   selector: 'app-recruiter-login',
   styleUrl: './recruiter-login.css',
   templateUrl: './recruiter-login.html',
@@ -22,15 +23,16 @@ export class RecruiterLogin {
   loginForm = new FormGroup(
     {
       email: new FormControl('', Validators.required),
-      password: new FormControl('', Validators.required)
+      password: new FormControl('', Validators.required),
+      roleName: new FormControl('Recruiter'),
     }
   )
   get email() { return this.loginForm.get('email') };
   get password() { return this.loginForm.get('password') }
+  get roleName() { return this.loginForm.get('roleName') }
 
   loginFormSubmit() {
     this.isSubmitted = true;
-
     if (this.loginForm.invalid || this.isLoggingIn) {
       return;
     }
@@ -38,12 +40,13 @@ export class RecruiterLogin {
     this.isLoggingIn = true;
     const data = this.loginForm.value;
 
-    const loginData: ILoginDto = {
+    const loginData: IRecruiterLoginDto = {
       email: data.email ?? '',
-      passwordHash: data.password ?? ''
+      passwordHash: data.password ?? '',
+      roleName: data.roleName ?? ''
     };
 
-    this.service.userLogin(loginData).subscribe({
+    this.service.recruiterLogin(loginData).subscribe({
       next: (res) => {
         if (res?.jwtToken) {
           this.JwtService.setToken(res.jwtToken);

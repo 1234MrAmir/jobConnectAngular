@@ -109,6 +109,7 @@
     @if((isSubmitted || email?.touched) && email?.hasError('required') ){
     <span class="mt-1 block text-[12px] text-red-600">Enter Valid Email</span>
     }
+    <input type="hidden" formControlName="roleName" />
 
     <!-- Password -->
     <label
@@ -161,7 +162,7 @@
 
 
     <!-- Forgot Password -->
-    <a routerLink="/forgot-password"
+    <a routerLink="/recruiter-forgot-password"
       class="mt-5 self-end text-[14px] font-bold text-[#5944df]">
       Forgot Password?
     </a>

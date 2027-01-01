@@ -292,3 +292,9 @@ export interface IRecruiterRegister {
   companyName: string;
   roleName: string;
 }
+
+export interface IRecruiterLoginDto {
+  email: string,
+  passwordHash: string,
+  roleName : string
+}

@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, isDevMode } from '@angular/core';
-import { CandidateEducation, CandidateExperience, CandidateJobPreference, CandidateProfile, CandidateProfileNew, CandidateResume, IDashboardSummary, IGetApplicationHistoryDto, IGetJobApplicationDto, Ijob, IJobApplicationDto, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IRecruiterRegister, IresetPass, ISavedJobGet, ISavedJobPost, IUserRegister, newAddPassword, VerifyEmailOtpDto } from './ICommonInterface';
+import { CandidateEducation, CandidateExperience, CandidateJobPreference, CandidateProfile, CandidateProfileNew, CandidateResume, IDashboardSummary, IGetApplicationHistoryDto, IGetJobApplicationDto, Ijob, IJobApplicationDto, IjobCategory, IjobDetails, ILoginDto, ILoginResponse, IRecruiterLoginDto, IRecruiterRegister, IresetPass, ISavedJobGet, ISavedJobPost, IUserRegister, newAddPassword, VerifyEmailOtpDto } from './ICommonInterface';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -158,8 +158,7 @@ export class CommonService {
 
 
 
-
-    //==================== Recruiter Regoatration ===========================//
+    //==================== Recruiter Registration ===========================//
 
     // Recruiter Registrataion
     recruiterRegistration(Recruiter: IRecruiterRegister): Observable<IRecruiterRegister> {
@@ -176,5 +175,10 @@ export class CommonService {
         return this.http.post<any>(`${this.apiUrl}/Auth/recruiter-form-approval-by-admin`, null, {
             params: { email }
         });
+    }
+
+    // Recruiter Login Post API
+    recruiterLogin(data: IRecruiterLoginDto):Observable<ILoginResponse>{
+        return this.http.post<ILoginResponse>(`${this.apiUrl}/Auth/recruiter-login`, data)
     }
 }
