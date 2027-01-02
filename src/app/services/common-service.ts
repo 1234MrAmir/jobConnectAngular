@@ -169,16 +169,16 @@ export class CommonService {
     recruiterEmailOtpVerification(emailOTP: VerifyEmailOtpDto) {
         return this.http.post<VerifyEmailOtpDto>(`${this.apiUrl}/Auth/recruiter-email-otp-verification`, emailOTP);
     }
-    
+
     // Recruiter Account Approval API from Admin Side
-    recruiterAccountApprovalByAdmin(email: string){
+    recruiterAccountApprovalByAdmin(email: string) {
         return this.http.post<any>(`${this.apiUrl}/Auth/recruiter-form-approval-by-admin`, null, {
             params: { email }
         });
     }
 
     // Recruiter Login Post API
-    recruiterLogin(data: IRecruiterLoginDto):Observable<ILoginResponse>{
+    recruiterLogin(data: IRecruiterLoginDto): Observable<ILoginResponse> {
         return this.http.post<ILoginResponse>(`${this.apiUrl}/Auth/recruiter-login`, data)
     }
 }

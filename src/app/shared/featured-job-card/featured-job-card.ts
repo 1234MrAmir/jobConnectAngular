@@ -19,7 +19,11 @@ export class FeaturedJobCard {
   ngOnInit() {
     this.getJobs();
   }
-
+getPhotoUrl(url?: string | null): string {
+    if (!url) return '';
+    if (url.startsWith('data:') || url.startsWith('blob:')) return url;
+    return url.replace(/^https?:\/\/find-job\.runasp\.net/i, '');
+  }
   getJob = computed(() => {
 
     const jobs = this.allJobs();
