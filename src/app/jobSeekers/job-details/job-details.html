@@ -15,9 +15,12 @@
   <!-- ============ Hero ============ -->
   <header
     class="relative h-[250px] shrink-0 overflow-hidden bg-gradient-to-br from-[#c9c6f2] via-[#e4e2fb] to-[#a9a4e8]">
-    <img
-      [src]="jobObj()?.companyLogo || 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsLhEaxlijWOFOcZFOEqPfRf18WnQ9GuiRdnLj09MLVQ&s=10'"
+     <img
+      [src]="getPhotoUrl(jobObj()?.companyLogo) || '/images/common-image.jpeg'"
       [alt]="jobObj()?.jobTitle" class="h-full w-full object-cover" />
+    <!-- <img
+      [src]="jobObj()?.companyLogo || 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsLhEaxlijWOFOcZFOEqPfRf18WnQ9GuiRdnLj09MLVQ&s=10'"
+      [alt]="jobObj()?.jobTitle" class="h-full w-full object-cover" /> -->
 
 
     <!-- soft fade into the card -->

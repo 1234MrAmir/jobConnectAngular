@@ -31,6 +31,11 @@ export class JobDetails {
       return this.jobObj.set(data);
     })
   }
+  getPhotoUrl(url?: string | null): string {
+    if (!url) return '';
+    if (url.startsWith('data:') || url.startsWith('blob:')) return url;
+    return url.replace(/^https?:\/\/find-job\.runasp\.net/i, '');
+  }
 
   // JItne days phle job upload ki gyh usko nikalne ka treeka
   getDaysAgo(createdAt?: string | Date | null): string {

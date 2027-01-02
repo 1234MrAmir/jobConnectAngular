@@ -40,13 +40,17 @@ export class JobCard {
     this.getCandidateProfileId();
 
   }
-
+  getPhotoUrl(url?: string | null): string {
+    if (!url) return '';
+    if (url.startsWith('data:') || url.startsWith('blob:')) return url;
+    return url.replace(/^https?:\/\/find-job\.runasp\.net/i, '');
+  }
 
   // Get Candidate profle Id
   getCandidateProfileId() {
     const userId = Number(this.jwtService.getUserData()?.userId);
-    if (!userId) {     
-      console.log('User not logged in From JobsComponent');      
+    if (!userId) {
+      console.log('User not logged in From JobsComponent');
       return;
     }
     this.service.candidateProfile(userId).subscribe({

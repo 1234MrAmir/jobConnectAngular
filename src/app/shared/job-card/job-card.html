@@ -9,8 +9,9 @@
 <article class="relative mb-2 flex gap-3.5 rounded-[22px] bg-white p-4 shadow-[0_6px_20px_rgba(79,70,229,0.10)]">
 
   <!-- Company Logo -->
-  <span class="flex h-[62px] w-[62px] shrink-0 items-center justify-center overflow-hidden rounded-[19px] bg-[#f5f3ff] p-1.5">
-    <img [src]="jobs.companyLogo || '/images/common-image.jpeg'" [alt]="jobs.companyName"
+  <span
+    class="flex h-[62px] w-[62px] shrink-0 items-center justify-center overflow-hidden rounded-[19px] bg-[#f5f3ff] p-1.5">
+    <img [src]="getPhotoUrl(jobs.companyLogo) || '/images/common-image.jpeg'" [alt]="jobs.companyName"
       class="h-full w-full rounded-xl object-contain" />
   </span>
 
@@ -52,7 +53,8 @@
   </div>
 
   <!-- Bookmark -->
-  <button type="button" class="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#f5f3ff] text-slate-800"
+  <button type="button"
+    class="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#f5f3ff] text-slate-800"
     [attr.aria-label]="isSaved(jobs.jobId) ? 'Saved job' : 'Bookmark job'" (click)="jobSave(jobs.jobId)">
 
     <svg width="19" height="19" viewBox="0 0 24 24" [attr.fill]="isSaved(jobs.jobId) ? '#4f46e5' : 'none'"
@@ -67,7 +69,7 @@
 
 }@empty {
 <!-- <p class="text-center mt-5 text-[16px] font-bold text-red-600">Jobs not avialbale..!</p> -->
- <main
+<main
   class="pt-16 pb-[96px] mx-auto flex w-full max-w-md flex-col items-center justify-center overflow-x-hidden  px-6 text-center font-sans text-[#1b1a3a]">
   <div class="relative flex h-44 w-52 items-center justify-center">
     <!-- Scattered floating accents -->
@@ -99,41 +101,34 @@
     </div>
   </div>
 
- <h2 class="mt-2 text-[22px] font-bold tracking-tight text-[#1b1a3a]">
-  No Jobs Found
-</h2>
-<p class="mt-2 max-w-[28ch] text-[14px] leading-relaxed text-slate-500">
-  We couldn't find any jobs matching your search. Try changing your keywords or search filters.
-</p>
+  <h2 class="mt-2 text-[22px] font-bold tracking-tight text-[#1b1a3a]">
+    No Jobs Found
+  </h2>
+  <p class="mt-2 max-w-[28ch] text-[14px] leading-relaxed text-slate-500">
+    We couldn't find any jobs matching your search. Try changing your keywords or search filters.
+  </p>
 </main>
 }
 }
 
 @if (toast(); as msg) {
-  <div
-    (click)="toast.set(null)"
-    class="fixed inset-0 bg-slate-950/50 backdrop-blur-[2px]"
-    style="z-index: 9998;">
-  </div>
+<div (click)="toast.set(null)" class="fixed inset-0 bg-slate-950/50 backdrop-blur-[2px]" style="z-index: 9998;">
+</div>
 
-  <div
-    role="status"
-    style="position: fixed;
+<div role="status" style="position: fixed;
     right: 0;
     width: 65%;
     top: 71px;
     z-index: 9999;"
-    class="flex max-w-sm items-center gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] font-medium text-red-700">
-    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-red-100 text-xs font-bold text-red-600">
-      !
-    </span>
-    <span class="flex-1 leading-snug">{{ msg }}</span>
-    <button
-      type="button"
-      (click)="toast.set(null)"
-      aria-label="Close notification"
-      class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-red-500 hover:bg-red-100 hover:text-red-700">
-      ✕
-    </button>
-  </div>
+  class="flex max-w-sm items-center gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] font-medium text-red-700">
+  <span
+    class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-red-100 text-xs font-bold text-red-600">
+    !
+  </span>
+  <span class="flex-1 leading-snug">{{ msg }}</span>
+  <button type="button" (click)="toast.set(null)" aria-label="Close notification"
+    class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-red-500 hover:bg-red-100 hover:text-red-700">
+    ✕
+  </button>
+</div>
 }
